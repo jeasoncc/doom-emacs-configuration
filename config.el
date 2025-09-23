@@ -123,9 +123,11 @@
            "\\documentclass[12pt]{article}
 
 % ---- 基础宏包 ----
-\\usepackage[utf8]{inputenc}
+\\usepackage{ctex}
 \\usepackage{amsmath,amsfonts,amssymb}
 \\usepackage{geometry}
+\\usepackage{emoji}         % 彩色 emoji（仅 LuaLaTeX 支持）
+\\setemojifont{Noto Color Emoji}
 \\geometry{top=0.8in,bottom=0.8in,left=0.8in,right=0.8in}
 \\setlength{\\parskip}{0.6em}
 \\setlength{\\parindent}{0pt}
