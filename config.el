@@ -117,6 +117,90 @@
       '("xelatex -shell-escape -interaction nonstopmode -output-directory %o %f"
         "xelatex -shell-escape -interaction nonstopmode -output-directory %o %f"))
 
+;; (after! org
+;;   (setq org-latex-classes
+;;         '(("article"
+;;            "\\documentclass[12pt]{article}
+
+;; % ---- 基础宏包 ----
+;; \\usepackage{ctex}
+;; \\usepackage{amsmath,amsfonts,amssymb}
+;; \\usepackage{geometry}
+;; \\geometry{top=0.8in,bottom=0.8in,left=0.8in,right=0.8in}
+;; \\setlength{\\parskip}{0.6em}
+;; \\setlength{\\parindent}{0pt}
+
+;; % ---- 字体 ----
+;; \\usepackage{fontspec}
+;; \\setmainfont{Hack Nerd Font}
+;; \\renewcommand{\\ttfamily}{\\fontspec{Hack Nerd Font}}
+;; % ✅ 添加 Noto Emoji 支持（单色轮廓，完美兼容 xelatex）
+;; \\newfontfamily\\emojifont{Noto Emoji}
+;; % ---- 代码高亮 ----
+;; \\usepackage{minted}
+;; \\usepackage[skins]{tcolorbox}
+;; \\renewcommand{\\theFancyVerbLine}{\\textcolor{gray!40}{\\scriptsize\\arabic{FancyVerbLine}}}
+;; \\BeforeBeginEnvironment{minted}{%
+;;   \\begin{tcolorbox}[colback=gray!4,colframe=gray!40,boxrule=0.4pt,arc=3pt,
+;;                      drop shadow=black!15,left=6pt,right=6pt,top=6pt,bottom=6pt]}
+;; \\AfterEndEnvironment{minted}{\\end{tcolorbox}}
+
+;; % ---- 表格美化 ----
+;; \\usepackage{booktabs}            % \toprule \midrule \bottomrule
+;; \\usepackage{array}               % 自定义列格式
+;; \\usepackage{tabularx}            % 自动宽度列 X
+;; \\usepackage{multirow}            % 跨行
+;; \\usepackage{makecell}            % 单元格换行/多行标题
+;; \\usepackage[table]{xcolor}       % 表格着色
+
+;; \\renewcommand{\\arraystretch}{1.25}          % 行高
+;; \\renewcommand{\\tabularxcolumn}[1]{>{\\small}m{#1}} % TabularX 默认文字大小&垂直居中
+;; \\newcolumntype{Y}{>{\\centering\\arraybackslash}X}   % 自动居中+自适应宽度列
+;; \\definecolor{HeaderGray}{gray!20}{0.9}          % 表头背景
+;; \\newcommand{\\grayhead}{\\rowcolor{HeaderGray}}
+;; \\rowcolors{2}{gray!5}{white}                 % 奇偶行交替颜色
+;; \\newenvironment{prettytable}[1][]{
+;;   \\rowcolors{2}{gray!5}{white}
+;;   \\renewcommand{\\arraystretch}{1.25}
+;;   \\tabularx{\\linewidth}{#1}
+;; }{\\endtabularx}
+
+;; % ---- 超链接 ----
+;; \\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,
+;;             pdfborder={0 0 0},bookmarksnumbered,bookmarksopen]{hyperref}
+
+;; % ---- 封面 ----
+;; \\usepackage{graphicx}
+;; \\newcommand{\\makecover}{%
+;;   \\begin{titlepage}
+;;     \\centering
+;;     \\vspace*{1cm}
+;;     \\includegraphics[width=0.4\\textwidth]{/home/lotus/org-roam/img/adwaita-l.png}\\\\[2cm]
+;;     % 如果定义了 \\coverimage 就插入
+;;     \\ifdefined\\coverimage
+;;       \\includegraphics[width=0.4\\textwidth]{\\coverimage}\\\\[2cm]
+;;     \\fi
+;;     {\\Huge\\bfseries \\thetitle \\\\[1.5cm]}
+;;     {\\Large \\theauthor \\\\[0.8cm]}
+;;     {\\large \\today}
+;;     \\vfill
+;;   \\end{titlepage}
+;; }
+
+;; % ---- 文档信息 ----
+;; \\title{\\thetitle}
+;; \\author{\\theauthor}
+;; \\date{\\today}
+
+;; \\begin{document}
+;; \\makecover
+;; \\tableofcontents
+;; \\newpage"
+;;            ("\\section{%s}" . "\\section*{%s}")
+;;            ("\\subsection{%s}" . "\\subsection*{%s}")
+;;            ("\\subsubsection{%s}" . "\\subsubsection*{%s}")
+;;            ("\\paragraph{%s}" . "\\paragraph*{%s}")
+;;            ("\\subparagraph{%s}" . "\\subparagraph*{%s}")))))
 (after! org
   (setq org-latex-classes
         '(("article"
@@ -126,8 +210,6 @@
 \\usepackage{ctex}
 \\usepackage{amsmath,amsfonts,amssymb}
 \\usepackage{geometry}
-\\usepackage{emoji}         % 彩色 emoji（仅 LuaLaTeX 支持）
-\\setemojifont{Noto Color Emoji}
 \\geometry{top=0.8in,bottom=0.8in,left=0.8in,right=0.8in}
 \\setlength{\\parskip}{0.6em}
 \\setlength{\\parindent}{0pt}
@@ -136,6 +218,9 @@
 \\usepackage{fontspec}
 \\setmainfont{Hack Nerd Font}
 \\renewcommand{\\ttfamily}{\\fontspec{Hack Nerd Font}}
+
+% ✅ 使用 Noto Emoji（单色）
+\\newfontfamily\\emojifont{Noto Emoji}
 
 % ---- 代码高亮 ----
 \\usepackage{minted}
@@ -147,21 +232,21 @@
 \\AfterEndEnvironment{minted}{\\end{tcolorbox}}
 
 % ---- 表格美化 ----
-\\usepackage{booktabs}            % \toprule \midrule \bottomrule
-\\usepackage{array}               % 自定义列格式
-\\usepackage{tabularx}            % 自动宽度列 X
-\\usepackage{multirow}            % 跨行
-\\usepackage{makecell}            % 单元格换行/多行标题
-\\usepackage[table]{xcolor}       % 表格着色
+\\usepackage{booktabs}
+\\usepackage{array}
+\\usepackage{tabularx}
+\\usepackage{multirow}
+\\usepackage{makecell}
+\\usepackage[table]{xcolor}
 
-\\renewcommand{\\arraystretch}{1.25}          % 行高
-\\renewcommand{\\tabularxcolumn}[1]{>{\\small}m{#1}} % TabularX 默认文字大小&垂直居中
-\\newcolumntype{Y}{>{\\centering\\arraybackslash}X}   % 自动居中+自适应宽度列
-\\definecolor{HeaderGray}{gray!20}{0.9}          % 表头背景
+\\renewcommand{\\arraystretch}{1.25}
+\\renewcommand{\\tabularxcolumn}[1]{>{\\small}m{#1}}
+\\newcolumntype{Y}{>{\\centering\\arraybackslash}X}
+\\definecolor{HeaderGray}{rgb}{0.9,0.9,0.9}
 \\newcommand{\\grayhead}{\\rowcolor{HeaderGray}}
-\\rowcolors{2}{gray!10}{white}                 % 奇偶行交替颜色
+\\rowcolors{2}{gray!5}{white}
 \\newenvironment{prettytable}[1][]{
-  \\rowcolors{2}{gray!10}{white}
+  \\rowcolors{2}{gray!5}{white}
   \\renewcommand{\\arraystretch}{1.25}
   \\tabularx{\\linewidth}{#1}
 }{\\endtabularx}
@@ -177,7 +262,6 @@
     \\centering
     \\vspace*{1cm}
     \\includegraphics[width=0.4\\textwidth]{/home/lotus/org-roam/img/adwaita-l.png}\\\\[2cm]
-    % 如果定义了 \\coverimage 就插入
     \\ifdefined\\coverimage
       \\includegraphics[width=0.4\\textwidth]{\\coverimage}\\\\[2cm]
     \\fi
@@ -202,7 +286,6 @@
            ("\\subsubsection{%s}" . "\\subsubsection*{%s}")
            ("\\paragraph{%s}" . "\\paragraph*{%s}")
            ("\\subparagraph{%s}" . "\\subparagraph*{%s}")))))
-
 ;; ============================================================
 ;; minted 选项：行号更淡、背景更浅
 ;; ============================================================
@@ -234,40 +317,3 @@
 ;; ============================================================
 (after! ox-latex
   (add-to-list 'org-latex-minted-langs '(bun "typescript")))
-
-;; ============================================================
-;; 2. 表格全局美化：booktabs + tabularx + xcolor
-;; ============================================================
-;; (after! ox-latex
-;;   ;; 需要的宏包
-;;   (dolist (pkg '(("" "booktabs")
-;;                  ("" "tabularx")
-;;                  ("table" "xcolor")
-;;                  ("most" "tcolorbox")))
-;;     (add-to-list 'org-latex-packages-alist pkg))
-
-;;   ;; 关闭默认垂直线，用 booktabs 细线
-;;   (setq org-latex-tables-booktabs t)
-;;   (setq org-latex-tables-centered t)
-
-;;   ;; “Tailwind-like” 样式
-;;   (setq org-latex-table-default-format
-;; "\\begin{table}[htbp]\\centering
-;; \\renewcommand{\\arraystretch}{1.25}%
-;; \\small
-;; \\begin{tcolorbox}[enhanced,
-;;   colback=white,
-;;   colframe=red!45,
-;;   boxrule=0.6pt,
-;;   outer arc=6pt,
-;;   boxsep=0pt,
-;;   left=0pt,right=0pt,top=2mm,bottom=2mm,
-;; \\setlength\\tabcolsep{12pt}
-;; \\begin{tabularx}{0.95\\linewidth}{>{\\bfseries\\rowcolor{gray!15}}lX}
-;; \\toprule
-;; %s
-;; \\bottomrule
-;; \\end{tabularx}
-;; \\end{tcolorbox}
-;; \\end{table}")
-;; )
