@@ -91,9 +91,9 @@
     % 背景图片（铺满整页）
     \\begin{tikzpicture}[remember picture,overlay]
       % 检查封面图片是否存在
-      \\IfFileExists{/home/lotus/org-roam/img/cover.jpg}{
+      \\IfFileExists{./cover.jpg}{
         \\node[inner sep=0pt] at (current page.center) {
-          \\includegraphics[width=\\paperwidth,height=\\paperheight]{/home/lotus/org-roam/img/cover.jpg}
+          \\includegraphics[width=\\paperwidth,height=\\paperheight]{./cover.jpg}
         };
       }{
         % 如果没有封面图片，使用渐变色背景
