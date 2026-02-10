@@ -112,29 +112,21 @@
                          ("question" "#+begin_question\n❓ 这是一个问题，等待回答。\n#+end_question" "question"))))
 
 ;; ============================================================
-;; Org → LaTeX 导出配置 - 直接调用 xelatex（不使用 latexmk）
+;; Org → LaTeX 导出配置 - 简化版（不使用独立文件）
 ;; ============================================================
 
-;; 方法 1: 直接设置（在 org 加载前）
+;; 直接设置编译器
 (setq org-latex-compiler "xelatex")
-
-;; 直接调用 xelatex，不使用 latexmk
 (setq org-latex-pdf-process
       '("xelatex -shell-escape -interaction=nonstopmode -output-directory=%o %f"
         "xelatex -shell-escape -interaction=nonstopmode -output-directory=%o %f"))
 
-;; 方法 2: 在 org 加载后再次设置
+;; 在 org 加载后再次确认
 (after! org
   (setq org-latex-compiler "xelatex")
   (setq org-latex-pdf-process
         '("xelatex -shell-escape -interaction=nonstopmode -output-directory=%o %f"
           "xelatex -shell-escape -interaction=nonstopmode -output-directory=%o %f")))
 
-;; 方法 3: 使用 hook 确保每次都设置
-(add-hook 'org-mode-hook
-          (lambda ()
-            (setq-local org-latex-compiler "xelatex")))
-
-;; 加载详细的 LaTeX 导出配置（包含模板等）
-;; 详见: org-latex-config.el 和 latex-templates/article-template.tex
-(load! "org-latex-config")
+;; 暂时不加载 org-latex-config.el，直接测试基本功能
+;; (load! "org-latex-config")
