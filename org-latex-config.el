@@ -65,20 +65,61 @@
 \\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,
             pdfborder={0 0 0},bookmarksnumbered,bookmarksopen]{hyperref}
 
-% ---- 封面 ----
+% ---- 封面设计：全页背景图 + 底部黑色方框 ----
 \\usepackage{graphicx}
+\\usepackage{eso-pic}  % 用于添加背景图片
+\\usetikzlibrary{calc}
+
 \\newcommand{\\makecover}{%
   \\begin{titlepage}
-    \\centering
-    \\vspace*{1cm}
-    \\includegraphics[width=0.4\\textwidth]{/home/lotus/org-roam/img/adwaita-l.png}\\\\[2cm]
-    \\ifdefined\\coverimage
-      \\includegraphics[width=0.4\\textwidth]{\\coverimage}\\\\[2cm]
-    \\fi
-    {\\Huge\\bfseries \\thetitle \\\\[1.5cm]}
-    {\\Large \\theauthor \\\\[0.8cm]}
-    {\\large \\today}
-    \\vfill
+    \\newgeometry{margin=0pt}
+    
+    % 背景图片（铺满整页）
+    \\begin{tikzpicture}[remember picture,overlay]
+      % 检查封面图片是否存在
+      \\IfFileExists{/home/lotus/org-roam/img/cover.jpg}{
+        \\node[inner sep=0pt] at (current page.center) {
+          \\includegraphics[width=\\paperwidth,height=\\paperheight]{/home/lotus/org-roam/img/cover.jpg}
+        };
+      }{
+        % 如果没有封面图片，使用渐变色背景
+        \\shade[top color=blue!30,bottom color=blue!60] 
+          (current page.south west) rectangle (current page.north east);
+      }
+      
+      % 底部黑色方框（高度为页面的 1/5）
+      \\fill[black,opacity=0.85] 
+        (current page.south west) rectangle 
+        ($(current page.south east)+(0,0.2\\paperheight)$);
+      
+      % 标题（白色，位于黑色框内）
+      \\node[
+        text=white,
+        text width=0.85\\paperwidth,
+        align=center,
+        font=\\fontsize{32}{38}\\selectfont\\bfseries
+      ] at ($(current page.south)+(0,0.13\\paperheight)$) {
+        \\@title
+      };
+      
+      % 作者（白色，位于标题下方）
+      \\node[
+        text=white,
+        font=\\fontsize{16}{20}\\selectfont
+      ] at ($(current page.south)+(0,0.07\\paperheight)$) {
+        \\@author
+      };
+      
+      % 日期（白色，位于作者下方）
+      \\node[
+        text=white!80,
+        font=\\fontsize{11}{13}\\selectfont
+      ] at ($(current page.south)+(0,0.03\\paperheight)$) {
+        \\@date
+      };
+    \\end{tikzpicture}
+    
+    \\restoregeometry
   \\end{titlepage}
 }
 
