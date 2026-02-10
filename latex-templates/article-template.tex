@@ -92,11 +92,15 @@
 \\titlespacing*{\\subsubsection}{0pt}{1em}{0.5em}
 
 % 设置编号深度：只有 subsubsection 及以下有编号
-\\setcounter{secnumdepth}{3}
-\\counterwithin{subsubsection}{subsection}
+\\setcounter{secnumdepth}{5}
+\\setcounter{tocdepth}{3}
+
+% 一级和二级标题无编号，三级起有编号（连续编号，不重置）
 \\renewcommand{\\thesection}{}
 \\renewcommand{\\thesubsection}{}
 \\renewcommand{\\thesubsubsection}{\\arabic{subsubsection}}
+\\renewcommand{\\theparagraph}{\\thesubsubsection.\\arabic{paragraph}}
+\\renewcommand{\\thesubparagraph}{\\theparagraph.\\arabic{subparagraph}}
 
 % ============================================================
 % 目录美化
