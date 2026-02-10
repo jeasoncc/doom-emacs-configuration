@@ -112,19 +112,23 @@
                          ("question" "#+begin_question\n❓ 这是一个问题，等待回答。\n#+end_question" "question"))))
 
 ;; ============================================================
-;; Org → LaTeX 导出配置 - 多重保险机制
+;; Org → LaTeX 导出配置 - 直接调用 xelatex（不使用 latexmk）
 ;; ============================================================
 
 ;; 方法 1: 直接设置（在 org 加载前）
 (setq org-latex-compiler "xelatex")
+
+;; 直接调用 xelatex，不使用 latexmk
 (setq org-latex-pdf-process
-      '("latexmk -xelatex -shell-escape -interaction=nonstopmode -f -pdf -output-directory=%o %f"))
+      '("xelatex -shell-escape -interaction=nonstopmode -output-directory=%o %f"
+        "xelatex -shell-escape -interaction=nonstopmode -output-directory=%o %f"))
 
 ;; 方法 2: 在 org 加载后再次设置
 (after! org
   (setq org-latex-compiler "xelatex")
   (setq org-latex-pdf-process
-        '("latexmk -xelatex -shell-escape -interaction=nonstopmode -f -pdf -output-directory=%o %f")))
+        '("xelatex -shell-escape -interaction=nonstopmode -output-directory=%o %f"
+          "xelatex -shell-escape -interaction=nonstopmode -output-directory=%o %f")))
 
 ;; 方法 3: 使用 hook 确保每次都设置
 (add-hook 'org-mode-hook
