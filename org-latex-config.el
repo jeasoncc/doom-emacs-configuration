@@ -40,13 +40,6 @@
 
 % ---- 页眉页脚 (scrlayer-scrpage) ----
 \\usepackage{scrlayer-scrpage}
-\\clearpairofpagestyles
-\\ihead{\\leftmark}           % 内侧页眉：章节标题
-\\chead{}                     % 中间页眉：空
-\\ohead{\\@title}             % 外侧页眉：文档标题
-\\ifoot{\\@author}            % 内侧页脚：作者
-\\cfoot{\\pagemark}           % 中间页脚：页码
-\\ofoot{\\today}              % 外侧页脚：日期
 \\setkomafont{pageheadfoot}{\\normalfont\\small\\color{gray}}
 \\setkomafont{pagenumber}{\\normalfont\\small}
 
@@ -287,7 +280,18 @@
 \\setkeys{Gin}{width=\\linewidth,height=0.75\\textheight,keepaspectratio}
 
 % ---- 重定义 maketitle 为自定义封面 ----
-\\renewcommand{\\maketitle}{\\makecover\\pagenumbering{roman}}
+\\renewcommand{\\maketitle}{%
+  \\makecover%
+  \\pagenumbering{roman}%
+  % 在标题设置后配置页眉页脚
+  \\clearpairofpagestyles%
+  \\ihead{\\leftmark}%
+  \\chead{}%
+  \\ohead{\\@title}%
+  \\ifoot{\\@author}%
+  \\cfoot{\\pagemark}%
+  \\ofoot{\\@date}%
+}
 
 % ---- 目录页样式：只显示页码，不显示页眉页脚 ----
 \\AfterTOCHead{\\thispagestyle{plain}\\pagestyle{plain}}
