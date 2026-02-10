@@ -112,11 +112,16 @@
                          ("question" "#+begin_question\n❓ 这是一个问题，等待回答。\n#+end_question" "question"))))
 
 ;; ============================================================
-;; Org → LaTeX 导出配置已移至独立文件
-;; 详见: org-latex-config.el 和 latex-templates/article-template.tex
+;; Org → LaTeX 导出配置
 ;; ============================================================
 
-;; ============================================================
-;; 加载 Org LaTeX 导出配置
-;; ============================================================
+;; 强制使用 xelatex 编译器（必须在 org 加载前设置）
+(setq org-latex-compiler "xelatex")
+
+;; 使用 latexmk 进行智能编译
+(setq org-latex-pdf-process
+      '("latexmk -xelatex -shell-escape -interaction=nonstopmode -f -pdf -output-directory=%o %f"))
+
+;; 加载详细的 LaTeX 导出配置
+;; 详见: org-latex-config.el 和 latex-templates/article-template.tex
 (load! "org-latex-config")
