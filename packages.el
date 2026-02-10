@@ -48,3 +48,6 @@
 ;; ...Or *all* packages (NOT RECOMMENDED; will likely break things)
 ;; (unpin! t)
 
+;; 终端剪贴板支持
+(package! xclip)
+

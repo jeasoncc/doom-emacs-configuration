@@ -135,6 +135,66 @@
 \\setlength{\\parskip}{0.6em}
 \\setlength{\\parindent}{0pt}
 
+% ---- 标题格式设置 ----
+\\usepackage{titlesec}
+\\usepackage{tocloft}
+
+% 一级标题：无编号，有下划线，大字体
+\\titleformat{\\section}
+  {\\normalfont\\LARGE\\bfseries}
+  {}
+  {0em}
+  {}
+  [\\titlerule]
+
+% 二级标题：无编号，无下划线，中等字体
+\\titleformat{\\subsection}
+  {\\normalfont\\Large\\bfseries}
+  {}
+  {0em}
+  {}
+
+% 三级标题：有编号，小字体
+\\titleformat{\\subsubsection}
+  {\\normalfont\\large\\bfseries}
+  {\\thesubsubsection}
+  {1em}
+  {}
+
+% 四级标题：有编号
+\\titleformat{\\paragraph}[hang]
+  {\\normalfont\\normalsize\\bfseries}
+  {\\theparagraph}
+  {1em}
+  {}
+
+% 五级标题：有编号
+\\titleformat{\\subparagraph}[hang]
+  {\\normalfont\\normalsize\\bfseries}
+  {\\thesubparagraph}
+  {1em}
+  {}
+
+% 标题编号设置（从3级开始编号）
+\\setcounter{secnumdepth}{5}  % 设置编号深度到5级
+\\setcounter{tocdepth}{3}     % 目录显示到3级
+
+% 重新定义编号格式（从3级开始编号）
+\\renewcommand{\\thesubsubsection}{\\arabic{subsubsection}}
+\\renewcommand{\\theparagraph}{\\thesubsubsection.\\arabic{paragraph}}
+\\renewcommand{\\thesubparagraph}{\\theparagraph.\\arabic{subparagraph}}
+
+% 目录美化
+\\renewcommand{\\cftsecfont}{\\bfseries\\large}
+\\renewcommand{\\cftsecpagefont}{\\bfseries\\large}
+\\renewcommand{\\cftsubsecfont}{\\normalsize}
+\\renewcommand{\\cftsubsubsecfont}{\\small}
+\\renewcommand{\\cftsecleader}{\\cftdotfill{\\cftdotsep}}
+\\setlength{\\cftbeforesecskip}{0.5em}
+\\setlength{\\cftbeforesubsecskip}{0.3em}
+\\setlength{\\cftbeforesubsubsecskip}{0.2em}
+\\renewcommand{\\contentsname}{\\LARGE\\bfseries 目录}
+
 % ---- 字体 ----
 \\usepackage{fontspec}
 \\setmainfont{Hack Nerd Font}
@@ -153,17 +213,37 @@
 \\usepackage{tabularx}
 \\usepackage{multirow}
 \\usepackage{makecell}
+\\usepackage{longtable}
 \\usepackage[table]{xcolor}
+\\usepackage{caption}
 
-\\renewcommand{\\arraystretch}{1.25}
+% 表格行高设置
+\\renewcommand{\\arraystretch}{1.5}
+
+% 表格列类型定义（确保表头和内容等宽）
 \\renewcommand{\\tabularxcolumn}[1]{>{\\small}m{#1}}
 \\newcolumntype{Y}{>{\\centering\\arraybackslash}X}
+\\newcolumntype{L}[1]{>{\\raggedright\\arraybackslash}p{#1}}
+\\newcolumntype{C}[1]{>{\\centering\\arraybackslash}p{#1}}
+\\newcolumntype{R}[1]{>{\\raggedleft\\arraybackslash}p{#1}}
+
+% 表格颜色定义
 \\definecolor{HeaderGray}{rgb}{0.9,0.9,0.9}
 \\newcommand{\\grayhead}{\\rowcolor{HeaderGray}}
 \\rowcolors{2}{gray!5}{white}
+
+% 表格标题样式
+\\captionsetup[table]{
+  position=top,
+  labelfont=bf,
+  textfont=it,
+  skip=10pt
+}
+
+% 美化表格环境
 \\newenvironment{prettytable}[1][]{
   \\rowcolors{2}{gray!5}{white}
-  \\renewcommand{\\arraystretch}{1.25}
+  \\renewcommand{\\arraystretch}{1.5}
   \\tabularx{\\linewidth}{#1}
 }{\\endtabularx}
 
@@ -171,21 +251,63 @@
 \\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,
             pdfborder={0 0 0},bookmarksnumbered,bookmarksopen]{hyperref}
 
-% ---- 封面 ----
+% ---- 图片设置 ----
 \\usepackage{graphicx}
-\\newcommand{\\makecover}{%
+\\usepackage{float}
+\\usepackage{eso-pic}
+
+% 限制图片最大高度为页面高度的 75%，保持宽高比
+\\setkeys{Gin}{width=\\linewidth,height=0.75\\textheight,keepaspectratio}
+
+% 图片标题样式
+\\captionsetup[figure]{
+  position=bottom,
+  labelfont=bf,
+  textfont=it,
+  skip=10pt
+}
+
+% 封面命令：支持背景图片，标题/作者/日期在底部黑色方框中
+\\newcommand{\\makecover}[3]{%
   \\begin{titlepage}
-    \\centering
-    \\vspace*{1cm}
-    \\includegraphics[width=0.4\\textwidth]{/home/lotus/org-roam/img/adwaita-l.png}\\\\[2cm]
-    \\ifdefined\\coverimage
-      \\includegraphics[width=0.4\\textwidth]{\\coverimage}\\\\[2cm]
-    \\fi
-    {\\Huge\\bfseries \\thetitle \\\\[1.5cm]}
-    {\\Large \\theauthor \\\\[0.8cm]}
-    {\\large \\today}
+    % 背景图片或渐变色
+    \\AddToShipoutPictureBG*{
+      \\ifx\\relax#3\\relax
+        % 如果没有提供背景图，使用渐变色背景
+        \\begin{tikzpicture}[remember picture,overlay]
+          \\fill[top color=blue!30, bottom color=blue!60] 
+            (current page.south west) rectangle (current page.north east);
+        \\end{tikzpicture}
+      \\else
+        % 使用提供的背景图
+        \\includegraphics[width=\\paperwidth,height=\\paperheight]{#3}
+      \\fi
+    }
+    
+    % 底部黑色方框（高度为页面的 1/5）
+    \\AddToShipoutPictureBG*{
+      \\AtPageLowerLeft{
+        \\begin{tikzpicture}
+          \\fill[black,opacity=0.8] 
+            (0,0) rectangle (\\paperwidth,0.2\\paperheight);
+        \\end{tikzpicture}
+      }
+    }
+    
+    % 标题、作者、日期（放在黑色方框内）
+    \\null
     \\vfill
+    \\begin{center}
+      \\color{white}
+      {\\Huge\\bfseries #1\\par}
+      \\vspace{1cm}
+      {\\Large #2\\par}
+      \\vspace{0.5cm}
+      {\\large \\today\\par}
+    \\end{center}
+    \\vspace{0.1\\paperheight}
   \\end{titlepage}
+  \\clearpage
 }
 
 % ===================================================================
@@ -281,10 +403,11 @@
 \\title{\\thetitle}
 \\author{\\theauthor}
 \\date{\\today}
-\\renewcommand{\\thesection}{\\Roman{section}}
-\\renewcommand{\\thesubsection}{\\thesection.\\Alph{subsection}}
+
 \\begin{document}
-\\makecover
+% 调用封面命令：\\makecover{标题}{作者}{背景图片路径}
+% 如果不需要背景图片，第三个参数留空
+\\makecover{\\thetitle}{\\theauthor}{}
 \\tableofcontents
 \\newpage"
            ("\\section{%s}" . "\\section*{%s}")
@@ -326,3 +449,8 @@
 ;; ============================================================
 (after! ox-latex
   (add-to-list 'org-latex-minted-langs '(bun "typescript")))
+
+;; ============================================================
+;; 加载 Org LaTeX 导出配置
+;; ============================================================
+(load! "org-latex-config")

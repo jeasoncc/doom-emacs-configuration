@@ -1,0 +1,113 @@
+#+TITLE: 测试文档标题
+#+AUTHOR: 张三
+#+DATE: 2026-02-10
+#+OPTIONS: toc:t num:nil
+
+# 如果要使用背景图片，在文档中添加以下行（取消注释并修改路径）：
+# #+LATEX_HEADER: \renewcommand{\makecover}[3]{\begin{titlepage}\AddToShipoutPictureBG*{\includegraphics[width=\paperwidth,height=\paperheight]{/path/to/your/image.jpg}}\AddToShipoutPictureBG*{\AtPageLowerLeft{\begin{tikzpicture}\fill[black,opacity=0.8] (0,0) rectangle (\paperwidth,0.2\paperheight);\end{tikzpicture}}}\null\vfill\begin{center}\color{white}{\Huge\bfseries #1\par}\vspace{1cm}{\Large #2\par}\vspace{0.5cm}{\large \today\par}\end{center}\vspace{0.1\paperheight}\end{titlepage}\clearpage}
+
+* 第一章：项目概述
+
+这是一级标题，没有编号，但有下划线。
+
+本文档用于测试新的 PDF 导出配置。
+
+** 1.1 项目背景
+
+这是二级标题，没有编号，也没有下划线。
+
+*** 具体背景一
+
+这是三级标题，从这里开始有编号（显示为 1）。
+
+*** 具体背景二
+
+这是另一个三级标题（编号为 2）。
+
+**** 详细说明
+
+这是四级标题（编号为 2.1）。
+
+***** 更详细的说明
+
+这是五级标题（编号为 2.1.1）。
+
+* 第二章：功能展示
+
+** 2.1 表格功能
+
+下面是一个示例表格：
+
+#+CAPTION: 项目进度表
+| 任务名称 | 负责人 | 开始日期   | 结束日期   | 状态   |
+|----------+--------+------------+------------+--------|
+| 需求分析 | 张三   | 2026-01-01 | 2026-01-15 | 已完成 |
+| 系统设计 | 李四   | 2026-01-16 | 2026-02-01 | 进行中 |
+| 编码实现 | 王五   | 2026-02-02 | 2026-03-15 | 未开始 |
+| 测试验收 | 赵六   | 2026-03-16 | 2026-03-31 | 未开始 |
+
+** 2.2 列表功能
+
+*** 无序列表
+
+- 第一项
+  - 子项 1
+  - 子项 2
+- 第二项
+- 第三项
+
+*** 有序列表
+
+1. 第一步
+   1. 子步骤 A
+   2. 子步骤 B
+2. 第二步
+3. 第三步
+
+** 2.3 代码块
+
+#+BEGIN_SRC python
+def hello_world():
+    """
+    这是一个简单的 Python 函数
+    """
+    print("Hello, World!")
+    return True
+
+if __name__ == "__main__":
+    hello_world()
+#+END_SRC
+
+* 第三章：总结
+
+** 3.1 主要特点
+
+本配置提供了以下主要特点：
+
+*** 美化封面
+
+- 支持自定义背景图片
+- 标题、作者、日期显示在底部黑色方框中
+- 默认使用蓝色渐变背景
+
+*** 灵活的标题编号
+
+- 1-2级标题无编号
+- 3级及以上标题有编号
+- 一级标题有下划线
+
+*** 专业的表格样式
+
+- 使用 booktabs 样式
+- 表头和内容列宽一致
+- 行高适中，易于阅读
+
+*** 智能的图片处理
+
+- 自动限制图片高度不超过页面 75%
+- 保持图片宽高比
+
+*** 美化的目录
+
+- 清晰的层级结构
+- 合适的字体大小
