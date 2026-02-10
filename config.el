@@ -48,17 +48,14 @@
       ;; 执行 bun run -，允许从标准输入读取 TS/JS 代码
       (org-babel-eval cmd body)))
 
-  ;; 注册 org-babel 支持 `bun` 语言
-  (add-to-list 'org-babel-load-languages '(bun . t))
-
+  ;; 注意：不需要添加到 org-babel-load-languages，因为没有 ob-bun.el 文件
+  ;; 函数定义本身就足够了
+  
   ;; 设置 `bun` 语言块的语法高亮使用 `typescript-ts-mode`
   (add-to-list 'org-src-lang-modes '("bun" . typescript-ts))
 
   ;; 当进入 `typescript-ts-mode` 时自动启动 LSP（提供智能补全等功能）
-  (add-hook 'org-src-mode-hook
-            (lambda ()
-              (when (derived-mode-p 'typescript-ts-mode)
-                (lsp-deferred)))))
+  (add-hook 'typescript-ts-mode-hook #'lsp-deferred))
 
 ;; ----------------------------
 ;; 2. 配置拼写检查：使用 Hunspell
