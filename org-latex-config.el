@@ -18,6 +18,9 @@
         '(("article"
            "\\documentclass[12pt]{scrartcl}
 
+% ---- hyperref 选项配置（避免与 Org mode 冲突） ----
+\\PassOptionsToPackage{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,pdfborder={0 0 0},bookmarksnumbered,bookmarksopen}{hyperref}
+
 % ---- 基础宏包 ----
 \\usepackage{ctex}
 \\usepackage{emoji}          % Arch: texlive-emoji 已自带
@@ -73,10 +76,6 @@
   \\renewcommand{\\arraystretch}{1.25}
   \\tabularx{\\linewidth}{#1}
 }{\\endtabularx}
-
-% ---- 超链接 ----
-\\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,
-            pdfborder={0 0 0},bookmarksnumbered,bookmarksopen]{hyperref}
 
 % ---- 封面设计：全页背景图 + 底部黑色方框 ----
 \\usepackage{graphicx}
