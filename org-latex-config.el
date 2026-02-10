@@ -19,7 +19,18 @@
            "\\documentclass[12pt]{scrartcl}
 
 % ---- hyperref 选项配置（避免与 Org mode 冲突） ----
-\\PassOptionsToPackage{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,pdfborder={0 0 0},bookmarksnumbered,bookmarksopen}{hyperref}
+\\PassOptionsToPackage{colorlinks=true,linkcolor=blue!70,urlcolor=blue!70,citecolor=green!60,pdfborder={0 0 0},bookmarksnumbered,bookmarksopen}{hyperref}
+
+% ---- 超链接美化：添加下划线和悬停效果 ----
+\\usepackage{soul}  % 用于文字装饰
+\\usepackage{ulem}  % 用于下划线
+
+% 自定义超链接样式：带下划线的彩色链接
+\\makeatletter
+\\newcommand{\\styledurl}[1]{%
+  \\href{#1}{\\textcolor{blue!70}{\\uline{#1}}}%
+}
+\\makeatother
 
 % ---- 基础宏包 ----
 \\usepackage{ctex}
@@ -413,14 +424,9 @@
 % ===================================================================
 
 % ===================================================================
-% ===  代码块主题：提供多种配色方案                                ===
+% ===  代码块主题：提供多种配色方案（在 minted 包加载后设置）     ===
 % ===================================================================
-% 默认使用 friendly 主题（亮色），可以改为 monokai（暗色）
-% 其他可选主题：vim, tango, autumn, rainbow_dash, etc.
-\\usemintedstyle{friendly}
-
-% 如果想使用暗色主题，取消下面的注释：
-% \\usemintedstyle{monokai}
+% 注意：此部分已移到 minted 包加载之后
 % ===================================================================
 
 % ===================================================================
@@ -438,8 +444,123 @@
 \\setkomafont{pagenumber}{\\normalfont\\small\\color{blue!70}}
 % ===================================================================
 
+% ===================================================================
+% ===  脚注美化：自定义脚注样式和编号                              ===
+% ===================================================================
+\\usepackage[bottom,hang]{footmisc}
+
+% 脚注编号样式：使用彩色圆圈
+\\renewcommand{\\thefootnote}{\\textcolor{blue!70}{\\arabic{footnote}}}
+
+% 脚注文字样式：小字体，灰色
+\\renewcommand{\\footnotelayout}{\\color{gray!80}\\footnotesize}
+
+% 脚注分隔线样式
+\\renewcommand{\\footnoterule}{%
+  \\kern-3pt
+  \\textcolor{blue!30}{\\hrule width 0.4\\columnwidth height 0.4pt}
+  \\kern2.6pt
+}
+
+% 脚注悬挂缩进
+\\setlength{\\footnotemargin}{1em}
+% ===================================================================
+
+% ===================================================================
+% ===  数学公式美化：定理环境和公式样式                            ===
+% ===================================================================
+\\usepackage{amsthm}
+
+% 定义定理环境样式（使用 amsthm 的简单方式，不需要 thmtools）
+\\newtheoremstyle{mytheoremstyle}
+  {1em}                    % 上方间距
+  {1em}                    % 下方间距
+  {\\normalfont}           % 正文字体
+  {}                       % 缩进
+  {\\bfseries\\color{blue!70}} % 标题字体
+  {:}                      % 标题后标点
+  {0.5em}                  % 标题后空格
+  {}                       % 标题格式
+
+\\newtheoremstyle{mydefinitionstyle}
+  {1em}
+  {1em}
+  {\\normalfont}
+  {}
+  {\\bfseries\\color{green!70}}
+  {:}
+  {0.5em}
+  {}
+
+\\newtheoremstyle{myexamplestyle}
+  {1em}
+  {1em}
+  {\\normalfont}
+  {}
+  {\\bfseries\\color{orange!70}}
+  {:}
+  {0.5em}
+  {}
+
+% 应用样式并定义定理环境
+\\theoremstyle{mytheoremstyle}
+\\newtheorem{theorem}{定理}[section]
+\\newtheorem{lemma}[theorem]{引理}
+\\newtheorem{corollary}[theorem]{推论}
+
+\\theoremstyle{mydefinitionstyle}
+\\newtheorem{definition}[theorem]{定义}
+
+\\theoremstyle{myexamplestyle}
+\\newtheorem{example}[theorem]{例子}
+\\newtheorem{exercise}[theorem]{练习}
+
+% 证明环境样式
+\\renewcommand{\\qedsymbol}{\\textcolor{blue!70}{$\\blacksquare$}}
+% ===================================================================
+
+% ===================================================================
+% ===  侧边栏注释：支持边注功能                                    ===
+% ===================================================================
+\\usepackage{marginnote}
+\\usepackage{mparhack}
+
+% 边注样式：小字体，灰色，右对齐
+\\renewcommand*{\\marginfont}{\\footnotesize\\color{gray!70}\\raggedright}
+
+% 边注宽度
+\\setlength{\\marginparwidth}{3cm}
+\\setlength{\\marginparsep}{1em}
+
+% 自定义边注命令（带颜色框）
+\\newcommand{\\sidenote}[1]{%
+  \\marginpar{%
+    \\begin{tcolorbox}[
+      colback=blue!5,
+      colframe=blue!30,
+      boxrule=0.5pt,
+      arc=2pt,
+      left=3pt,
+      right=3pt,
+      top=3pt,
+      bottom=3pt,
+      fontupper=\\footnotesize\\color{gray!80}
+    ]
+    #1
+    \\end{tcolorbox}
+  }%
+}
+% ===================================================================
+
 % ---- 代码高亮 ----
 \\usepackage{minted}
+
+% 代码块主题：默认使用 friendly（亮色）
+\\usemintedstyle{friendly}
+% 如果想使用暗色主题，取消下面的注释：
+% \\usemintedstyle{monokai}
+% 其他可选主题：vim, tango, autumn, rainbow_dash, etc.
+
 \\renewcommand{\\theFancyVerbLine}{\\textcolor{gray!40}{\\scriptsize\\arabic{FancyVerbLine}}}
 \\BeforeBeginEnvironment{minted}{%
   \\begin{tcolorbox}[colback=gray!4,colframe=gray!40,boxrule=0.4pt,arc=3pt,
