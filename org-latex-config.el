@@ -75,6 +75,7 @@
 \\usepackage{eso-pic}  % 用于添加背景图片
 \\usetikzlibrary{calc}
 
+\\makeatletter
 \\newcommand{\\makecover}{%
   \\begin{titlepage}
     \\thispagestyle{empty}
@@ -128,6 +129,7 @@
     \\restoregeometry
   \\end{titlepage}
 }
+\\makeatother
 
 % ===================================================================
 % ===  以 下 是 给 quote 块 加 样 式 （begin_quote / end_quote） ===
@@ -280,6 +282,7 @@
 \\setkeys{Gin}{width=\\linewidth,height=0.75\\textheight,keepaspectratio}
 
 % ---- 重定义 maketitle 为自定义封面 ----
+\\makeatletter
 \\renewcommand{\\maketitle}{%
   \\makecover%
   \\pagenumbering{roman}%
@@ -292,6 +295,7 @@
   \\cfoot{\\pagemark}%
   \\ofoot{\\@date}%
 }
+\\makeatother
 
 % ---- 目录页样式：只显示页码，不显示页眉页脚 ----
 \\AfterTOCHead{\\thispagestyle{plain}\\pagestyle{plain}}
@@ -302,14 +306,16 @@
 \\newcommand{\\mainmatter}{\\clearpage\\pagenumbering{arabic}\\pagestyle{scrheadings}}
 
 % ---- 自动化 mainmatter：第一个 section 自动切换页码 ----
+\\makeatletter
 \\let\\oldsection\\section
 \\renewcommand{\\section}{%
   \\@ifundefined{mainmattercalled}{%
     \\mainmatter%
     \\global\\let\\mainmattercalled\\relax%
   }{}%
-  \\oldsection%
-}"
+  \\oldsection
+}
+\\makeatother"
            ("\\section{%s}" . "\\section*{%s}")
            ("\\subsection{%s}" . "\\subsection*{%s}")
            ("\\subsubsection{%s}" . "\\subsubsection*{%s}")
