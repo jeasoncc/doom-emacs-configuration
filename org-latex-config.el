@@ -295,9 +295,7 @@
 \\date{\\today}
 
 \\begin{document}
-\\makecover
-\\tableofcontents
-\\newpage"
+\\makecover"
            ("\\section{%s}" . "\\section*{%s}")
            ("\\subsection{%s}" . "\\subsection*{%s}")
            ("\\subsubsection{%s}" . "\\subsubsection*{%s}")
