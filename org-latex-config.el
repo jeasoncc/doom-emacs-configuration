@@ -209,6 +209,235 @@
 }
 % ===================================================================
 
+% ===================================================================
+% ===  给 #+begin_warning … #+end_warning 做样式（橙色警告框）  ===
+% ===================================================================
+\\definecolor{warningbg}{RGB}{255,243,224}   % 淡橙背景
+\\definecolor{warningleft}{RGB}{255,152,0}   % 橙色左边条
+
+\\newtcolorbox{warning}{
+  enhanced,
+  breakable,
+  left       = 1em,
+  right      = 1em,
+  top        = 0.8em,
+  bottom     = 0.8em,
+  boxrule    = 0pt,
+  frame hidden,
+  colback    = warningbg,
+  borderline west={4pt}{0pt}{warningleft},
+  sharpish corners,
+  before upper={\\textcolor{warningleft}{\\faIcon{exclamation-triangle}}~\\textbf{Warning:~}}
+}
+% ===================================================================
+
+% ===================================================================
+% ===  给 #+begin_danger … #+end_danger 做样式（红色危险框）    ===
+% ===================================================================
+\\definecolor{dangerbg}{RGB}{255,235,238}    % 淡红背景
+\\definecolor{dangerleft}{RGB}{244,67,54}    % 红色左边条
+
+\\newtcolorbox{danger}{
+  enhanced,
+  breakable,
+  left       = 1em,
+  right      = 1em,
+  top        = 0.8em,
+  bottom     = 0.8em,
+  boxrule    = 0pt,
+  frame hidden,
+  colback    = dangerbg,
+  borderline west={4pt}{0pt}{dangerleft},
+  sharpish corners,
+  before upper={\\textcolor{dangerleft}{\\faIcon{times-circle}}~\\textbf{Danger:~}}
+}
+% ===================================================================
+
+% ===================================================================
+% ===  给 #+begin_success … #+end_success 做样式（绿色成功框）  ===
+% ===================================================================
+\\definecolor{successbg}{RGB}{232,245,233}   % 淡绿背景
+\\definecolor{successleft}{RGB}{76,175,80}   % 绿色左边条
+
+\\newtcolorbox{success}{
+  enhanced,
+  breakable,
+  left       = 1em,
+  right      = 1em,
+  top        = 0.8em,
+  bottom     = 0.8em,
+  boxrule    = 0pt,
+  frame hidden,
+  colback    = successbg,
+  borderline west={4pt}{0pt}{successleft},
+  sharpish corners,
+  before upper={\\textcolor{successleft}{\\faIcon{check-circle}}~\\textbf{Success:~}}
+}
+% ===================================================================
+
+% ===================================================================
+% ===  给 #+begin_tip … #+end_tip 做样式（紫色提示框）          ===
+% ===================================================================
+\\definecolor{tipbg}{RGB}{243,229,245}       % 淡紫背景
+\\definecolor{tipleft}{RGB}{156,39,176}      % 紫色左边条
+
+\\newtcolorbox{tip}{
+  enhanced,
+  breakable,
+  left       = 1em,
+  right      = 1em,
+  top        = 0.8em,
+  bottom     = 0.8em,
+  boxrule    = 0pt,
+  frame hidden,
+  colback    = tipbg,
+  borderline west={4pt}{0pt}{tipleft},
+  sharpish corners,
+  before upper={\\textcolor{tipleft}{\\faIcon{lightbulb}}~\\textbf{Tip:~}}
+}
+% ===================================================================
+
+% ===================================================================
+% ===  给 #+begin_important … #+end_important 做样式（青色重要框）===
+% ===================================================================
+\\definecolor{importantbg}{RGB}{224,247,250} % 淡青背景
+\\definecolor{importantleft}{RGB}{0,188,212} % 青色左边条
+
+\\newtcolorbox{important}{
+  enhanced,
+  breakable,
+  left       = 1em,
+  right      = 1em,
+  top        = 0.8em,
+  bottom     = 0.8em,
+  boxrule    = 0pt,
+  frame hidden,
+  colback    = importantbg,
+  borderline west={4pt}{0pt}{importantleft},
+  sharpish corners,
+  before upper={\\textcolor{importantleft}{\\faIcon{star}}~\\textbf{Important:~}}
+}
+% ===================================================================
+
+% ===================================================================
+% ===  自定义列表样式：美化无序列表和有序列表                      ===
+% ===================================================================
+\\usepackage{enumitem}
+
+% 无序列表：使用彩色图标
+\\setlist[itemize,1]{
+  label={\\textcolor{blue!70}{\\faIcon{circle}}},
+  leftmargin=2em,
+  itemsep=0.3em,
+  parsep=0.2em
+}
+\\setlist[itemize,2]{
+  label={\\textcolor{blue!50}{\\faIcon{angle-right}}},
+  leftmargin=2.5em,
+  itemsep=0.2em
+}
+\\setlist[itemize,3]{
+  label={\\textcolor{blue!30}{\\faIcon{minus}}},
+  leftmargin=3em,
+  itemsep=0.2em
+}
+
+% 有序列表：美化编号样式
+\\setlist[enumerate,1]{
+  label={\\textcolor{blue!70}{\\arabic*.}},
+  leftmargin=2em,
+  itemsep=0.3em,
+  parsep=0.2em
+}
+\\setlist[enumerate,2]{
+  label={\\textcolor{blue!50}{(\\alph*)}},
+  leftmargin=2.5em,
+  itemsep=0.2em
+}
+\\setlist[enumerate,3]{
+  label={\\textcolor{blue!30}{\\roman*.}},
+  leftmargin=3em,
+  itemsep=0.2em
+}
+
+% 描述列表：加粗标签
+\\setlist[description]{
+  font=\\bfseries\\color{blue!70},
+  leftmargin=2em,
+  itemsep=0.3em
+}
+% ===================================================================
+
+% ===================================================================
+% ===  图片和表格标题美化：添加编号和样式                          ===
+% ===================================================================
+\\usepackage{caption}
+\\usepackage{subcaption}
+
+% 图片标题样式
+\\DeclareCaptionFormat{figureformat}{%
+  \\colorbox{blue!10}{%
+    \\parbox{\\dimexpr\\linewidth-2\\fboxsep\\relax}{%
+      \\centering\\small#1#2#3%
+    }%
+  }%
+}
+
+\\captionsetup[figure]{
+  format=figureformat,
+  labelfont={bf,color=blue!70},
+  textfont={it,color=black!80},
+  labelsep=period,
+  justification=centering,
+  skip=10pt
+}
+
+% 表格标题样式
+\\DeclareCaptionFormat{tableformat}{%
+  \\colorbox{gray!10}{%
+    \\parbox{\\dimexpr\\linewidth-2\\fboxsep\\relax}{%
+      \\centering\\small#1#2#3%
+    }%
+  }%
+}
+
+\\captionsetup[table]{
+  format=tableformat,
+  labelfont={bf,color=gray!70},
+  textfont={it,color=black!80},
+  labelsep=period,
+  justification=centering,
+  skip=10pt,
+  position=top
+}
+% ===================================================================
+
+% ===================================================================
+% ===  代码块主题：提供多种配色方案                                ===
+% ===================================================================
+% 默认使用 friendly 主题（亮色），可以改为 monokai（暗色）
+% 其他可选主题：vim, tango, autumn, rainbow_dash, etc.
+\\usemintedstyle{friendly}
+
+% 如果想使用暗色主题，取消下面的注释：
+% \\usemintedstyle{monokai}
+% ===================================================================
+
+% ===================================================================
+% ===  页面装饰：添加页眉装饰线和页脚装饰                          ===
+% ===================================================================
+% 页眉装饰线（已在 scrlayer-scrpage 中配置）
+\\KOMAoptions{headsepline=true}
+\\setkomafont{headsepline}{\\color{blue!30}}
+
+% 页脚装饰线
+\\KOMAoptions{footsepline=false}
+
+% 页眉页脚文字颜色
+\\setkomafont{pageheadfoot}{\\normalfont\\small\\color{gray!70}}
+\\setkomafont{pagenumber}{\\normalfont\\small\\color{blue!70}}
+% ===================================================================
+
 % ---- 代码高亮 ----
 \\usepackage{minted}
 \\renewcommand{\\theFancyVerbLine}{\\textcolor{gray!40}{\\scriptsize\\arabic{FancyVerbLine}}}
