@@ -289,13 +289,8 @@
 % ---- 图片限制：高度不超过页面的 75% ----
 \\setkeys{Gin}{width=\\linewidth,height=0.75\\textheight,keepaspectratio}
 
-% ---- 文档信息 ----
-\\title{\\thetitle}
-\\author{\\theauthor}
-\\date{\\today}
-
-\\begin{document}
-\\makecover"
+% ---- 重定义 maketitle 为自定义封面 ----
+\\renewcommand{\\maketitle}{\\makecover}"
            ("\\section{%s}" . "\\section*{%s}")
            ("\\subsection{%s}" . "\\subsection*{%s}")
            ("\\subsubsection{%s}" . "\\subsubsection*{%s}")
