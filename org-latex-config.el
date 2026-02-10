@@ -214,8 +214,6 @@
 }
 % ===================================================================
 
-% 多选 checkbox：牛仔蓝条 + 淡蓝底 + 方块勾选
-
 % ---- 代码高亮 ----
 \\usepackage{minted}
 \\renewcommand{\\theFancyVerbLine}{\\textcolor{gray!40}{\\scriptsize\\arabic{FancyVerbLine}}}
