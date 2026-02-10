@@ -218,7 +218,6 @@
 
 % ---- 代码高亮 ----
 \\usepackage{minted}
-\\usepackage[skins]{tcolorbox}
 \\renewcommand{\\theFancyVerbLine}{\\textcolor{gray!40}{\\scriptsize\\arabic{FancyVerbLine}}}
 \\BeforeBeginEnvironment{minted}{%
   \\begin{tcolorbox}[colback=gray!4,colframe=gray!40,boxrule=0.4pt,arc=3pt,
