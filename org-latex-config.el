@@ -299,7 +299,17 @@
 % ---- 页码编号方案 ----
 % 封面后使用罗马数字（i, ii, iii...）用于目录
 % 正文开始时切换为阿拉伯数字（1, 2, 3...）
-\\newcommand{\\mainmatter}{\\clearpage\\pagenumbering{arabic}\\pagestyle{scrheadings}}"
+\\newcommand{\\mainmatter}{\\clearpage\\pagenumbering{arabic}\\pagestyle{scrheadings}}
+
+% ---- 自动化 mainmatter：第一个 section 自动切换页码 ----
+\\let\\oldsection\\section
+\\renewcommand{\\section}{%
+  \\@ifundefined{mainmattercalled}{%
+    \\mainmatter%
+    \\global\\let\\mainmattercalled\\relax%
+  }{}%
+  \\oldsection%
+}"
            ("\\section{%s}" . "\\section*{%s}")
            ("\\subsection{%s}" . "\\subsection*{%s}")
            ("\\subsubsection{%s}" . "\\subsubsection*{%s}")
