@@ -290,7 +290,12 @@
 \\setkeys{Gin}{width=\\linewidth,height=0.75\\textheight,keepaspectratio}
 
 % ---- 重定义 maketitle 为自定义封面 ----
-\\renewcommand{\\maketitle}{\\makecover}"
+\\renewcommand{\\maketitle}{\\makecover\\pagenumbering{roman}}
+
+% ---- 页码编号方案 ----
+% 封面后使用罗马数字（i, ii, iii...）用于目录
+% 正文开始时切换为阿拉伯数字（1, 2, 3...）
+\\newcommand{\\mainmatter}{\\clearpage\\pagenumbering{arabic}}"
            ("\\section{%s}" . "\\section*{%s}")
            ("\\subsection{%s}" . "\\subsection*{%s}")
            ("\\subsubsection{%s}" . "\\subsubsection*{%s}")
