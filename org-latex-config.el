@@ -15,8 +15,8 @@
 
 (after! org
   (setq org-latex-classes
-        '(("article"
-           "\\documentclass[12pt]{article}
+        '(           ("article"
+           "\\documentclass[12pt]{scrartcl}
 
 % ---- 基础宏包 ----
 \\usepackage{ctex}
@@ -24,6 +24,7 @@
 \\usepackage{twemojis}
 \\usepackage{fontawesome5}
 \\usepackage{amsmath,amsfonts,amssymb}
+\\usepackage{xcolor}  % 提前加载，供后续宏包使用
 \\usepackage{geometry}
 \\geometry{top=0.8in,bottom=0.8in,left=0.8in,right=0.8in}
 \\setlength{\\parskip}{0.6em}
@@ -59,7 +60,7 @@
 \\usepackage{tabularx}
 \\usepackage{multirow}
 \\usepackage{makecell}
-\\usepackage[table]{xcolor}
+\\usepackage[table]{xcolor}  % 重新加载以启用 table 选项
 
 \\renewcommand{\\arraystretch}{1.25}
 \\renewcommand{\\tabularxcolumn}[1]{>{\\small}m{#1}}
