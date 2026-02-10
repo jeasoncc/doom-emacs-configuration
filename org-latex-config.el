@@ -34,6 +34,18 @@
 \\setmainfont{Hack Nerd Font}
 \\renewcommand{\\ttfamily}{\\fontspec{Hack Nerd Font}}
 
+% ---- 页眉页脚 (scrlayer-scrpage) ----
+\\usepackage{scrlayer-scrpage}
+\\clearpairofpagestyles
+\\ihead{\\leftmark}           % 内侧页眉：章节标题
+\\chead{}                     % 中间页眉：空
+\\ohead{\\@title}             % 外侧页眉：文档标题
+\\ifoot{\\@author}            % 内侧页脚：作者
+\\cfoot{\\pagemark}           % 中间页脚：页码
+\\ofoot{\\today}              % 外侧页脚：日期
+\\setkomafont{pageheadfoot}{\\normalfont\\small\\color{gray}}
+\\setkomafont{pagenumber}{\\normalfont\\small}
+
 % ---- latex绘图 ----
 % ---- \\usepackage{smartdiagram}
 % ---- \\usepackage{dtklogos}
@@ -212,12 +224,79 @@
                      drop shadow=black!15,left=6pt,right=6pt,top=6pt,bottom=6pt]}
 \\AfterEndEnvironment{minted}{\\end{tcolorbox}}
 
+% ---- 标题格式设置 ----
+\\usepackage{titlesec}
+
+% 一级标题：无编号，下方有横线
+\\titleformat{\\section}
+  {\\sffamily\\bfseries\\LARGE\\color{black!85}}
+  {}
+  {0em}
+  {#1\\vspace{0.3em}\\par\\noindent{\\color{black!30}\\rule{\\textwidth}{1.5pt}}}
+
+\\titlespacing*{\\section}{0pt}{2em}{1.5em}
+
+% 二级标题：无编号，无横线
+\\titleformat{\\subsection}
+  {\\sffamily\\bfseries\\Large\\color{blue!70}}
+  {}
+  {0em}
+  {#1}
+
+\\titlespacing*{\\subsection}{0pt}{1.5em}{0.8em}
+
+% 三级标题：有编号
+\\titleformat{\\subsubsection}
+  {\\sffamily\\bfseries\\large\\color{blue!60}}
+  {\\thesubsubsection}
+  {0.5em}
+  {#1}
+
+\\titlespacing*{\\subsubsection}{0pt}{1em}{0.5em}
+
+% 设置编号深度：只有 subsubsection 及以下有编号
+\\setcounter{secnumdepth}{5}
+\\setcounter{tocdepth}{3}
+
+% 一级和二级标题无编号，三级起有编号（连续编号，不重置）
+\\renewcommand{\\thesection}{}
+\\renewcommand{\\thesubsection}{}
+\\renewcommand{\\thesubsubsection}{\\arabic{subsubsection}}
+\\renewcommand{\\theparagraph}{\\thesubsubsection.\\arabic{paragraph}}
+\\renewcommand{\\thesubparagraph}{\\theparagraph.\\arabic{subparagraph}}
+
+% ---- 目录美化 ----
+\\usepackage{tocloft}
+
+% 目录标题
+\\renewcommand{\\contentsname}{\\hfill\\bfseries\\Large 目录\\hfill}
+\\renewcommand{\\cftaftertoctitle}{\\hfill}
+
+% 目录项间距
+\\setlength{\\cftbeforesecskip}{0.8em}
+\\setlength{\\cftbeforesubsecskip}{0.3em}
+\\setlength{\\cftbeforesubsubsecskip}{0.2em}
+
+% 目录字体
+\\renewcommand{\\cftsecfont}{\\sffamily\\bfseries}
+\\renewcommand{\\cftsubsecfont}{\\sffamily}
+\\renewcommand{\\cftsubsubsecfont}{\\small}
+
+% 目录页码
+\\renewcommand{\\cftsecpagefont}{\\sffamily\\bfseries}
+\\renewcommand{\\cftsubsecpagefont}{\\sffamily}
+
+% 目录点线
+\\renewcommand{\\cftsecleader}{\\cftdotfill{\\cftdotsep}}
+
+% ---- 图片限制：高度不超过页面的 75% ----
+\\setkeys{Gin}{width=\\linewidth,height=0.75\\textheight,keepaspectratio}
+
 % ---- 文档信息 ----
 \\title{\\thetitle}
 \\author{\\theauthor}
 \\date{\\today}
-\\renewcommand{\\thesection}{\\Roman{section}}
-\\renewcommand{\\thesubsection}{\\thesection.\\Alph{subsection}}
+
 \\begin{document}
 \\makecover
 \\tableofcontents
