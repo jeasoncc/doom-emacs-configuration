@@ -291,10 +291,13 @@
 % ---- 重定义 maketitle 为自定义封面 ----
 \\renewcommand{\\maketitle}{\\makecover\\pagenumbering{roman}}
 
+% ---- 目录页样式：只显示页码，不显示页眉页脚 ----
+\\AfterTOCHead{\\thispagestyle{plain}\\pagestyle{plain}}
+
 % ---- 页码编号方案 ----
 % 封面后使用罗马数字（i, ii, iii...）用于目录
 % 正文开始时切换为阿拉伯数字（1, 2, 3...）
-\\newcommand{\\mainmatter}{\\clearpage\\pagenumbering{arabic}}"
+\\newcommand{\\mainmatter}{\\clearpage\\pagenumbering{arabic}\\pagestyle{scrheadings}}"
            ("\\section{%s}" . "\\section*{%s}")
            ("\\subsection{%s}" . "\\subsection*{%s}")
            ("\\subsubsection{%s}" . "\\subsubsection*{%s}")
