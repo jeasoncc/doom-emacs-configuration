@@ -115,15 +115,6 @@
 ;; Org → LaTeX 导出配置
 ;; ============================================================
 
-;; 必须在 after! org 块中设置，确保在 org-mode 加载后生效
-(after! org
-  ;; 强制使用 xelatex 编译器
-  (setq org-latex-compiler "xelatex")
-  
-  ;; 使用 latexmk 进行智能编译
-  (setq org-latex-pdf-process
-        '("latexmk -xelatex -shell-escape -interaction=nonstopmode -f -pdf -output-directory=%o %f")))
-
-;; 加载详细的 LaTeX 导出配置
+;; 加载详细的 LaTeX 导出配置（包含编译器设置）
 ;; 详见: org-latex-config.el 和 latex-templates/article-template.tex
 (load! "org-latex-config")
