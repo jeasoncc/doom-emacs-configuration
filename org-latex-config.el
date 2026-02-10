@@ -210,7 +210,7 @@
   colback    = notebg,
   borderline west={4pt}{0pt}{noteleft},
   sharpish corners,
-  before upper={\\textcolor{noteleft1}{\\faIcon{thumbtack}}~\\textbf{Note:~}}
+  before upper={\\textcolor{noteleft}{\\faIcon{thumbtack}}~\\textbf{Note:~}}
 }
 % ===================================================================
 
