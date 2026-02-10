@@ -1,155 +1,155 @@
-\\documentclass[12pt,a4paper]{article}
+\documentclass[12pt,a4paper]{article}
 
 % ============================================================
 % 基础宏包
 % ============================================================
-\\usepackage{ctex}
-\\usepackage{fontawesome5}
-\\usepackage{amsmath,amsfonts,amssymb}
-\\usepackage{geometry}
-\\geometry{top=1in,bottom=1in,left=0.8in,right=0.8in}
-\\setlength{\\parskip}{0.6em}
-\\setlength{\\parindent}{0pt}
+\usepackage{ctex}
+\usepackage{fontawesome5}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{geometry}
+\geometry{top=1in,bottom=1in,left=0.8in,right=0.8in}
+\setlength{\parskip}{0.6em}
+\setlength{\parindent}{0pt}
 
 % ============================================================
 % 字体设置
 % ============================================================
-\\usepackage{fontspec}
-\\setmainfont{Noto Serif CJK SC}[
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK SC}[
   BoldFont=Noto Serif CJK SC Bold,
 ]
-\\setsansfont{Noto Sans CJK SC}[
+\setsansfont{Noto Sans CJK SC}[
   BoldFont=Noto Sans CJK SC Bold,
 ]
-\\setmonofont{Noto Sans Mono CJK SC}[Scale=0.9]
+\setmonofont{Noto Sans Mono CJK SC}[Scale=0.9]
 
-\\setCJKmainfont{Noto Serif CJK SC}[
+\setCJKmainfont{Noto Serif CJK SC}[
   BoldFont=Noto Serif CJK SC Bold,
 ]
-\\setCJKsansfont{Noto Sans CJK SC}[
+\setCJKsansfont{Noto Sans CJK SC}[
   BoldFont=Noto Sans CJK SC Bold,
 ]
-\\setCJKmonofont{Noto Sans Mono CJK SC}[Scale=0.9]
+\setCJKmonofont{Noto Sans Mono CJK SC}[Scale=0.9]
 
 % ============================================================
 % 图片和图形
 % ============================================================
-\\usepackage{graphicx}
-\\usepackage{tikz}
-\\usetikzlibrary{calc}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{calc}
 
 % 限制图片高度不超过页面的 0.75
-\\setkeys{Gin}{width=\\linewidth,height=0.75\\textheight,keepaspectratio}
+\setkeys{Gin}{width=\linewidth,height=0.75\textheight,keepaspectratio}
 
 % ============================================================
 % 表格美化
 % ============================================================
-\\usepackage{booktabs}
-\\usepackage{longtable}
-\\usepackage{array}
-\\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
 
 % 表格样式
-\\setlength{\\arrayrulewidth}{0.8pt}
-\\renewcommand{\\arraystretch}{1.3}
+\setlength{\arrayrulewidth}{0.8pt}
+\renewcommand{\arraystretch}{1.3}
 
 % 定义表格颜色
-\\usepackage{xcolor}
-\\definecolor{tableheader}{RGB}{52,73,94}
-\\definecolor{tableodd}{RGB}{245,247,250}
-\\definecolor{tableeven}{RGB}{255,255,255}
+\usepackage{xcolor}
+\definecolor{tableheader}{RGB}{52,73,94}
+\definecolor{tableodd}{RGB}{245,247,250}
+\definecolor{tableeven}{RGB}{255,255,255}
 
 % ============================================================
 % 标题格式设置
 % ============================================================
-\\usepackage{titlesec}
+\usepackage{titlesec}
 
 % 一级标题：无编号，下方有横线
-\\titleformat{\\section}
-  {\\sffamily\\bfseries\\LARGE\\color{black!85}}
+\titleformat{\section}
+  {\sffamily\bfseries\LARGE\color{black!85}}
   {}
   {0em}
-  {#1\\vspace{0.3em}\\par\\noindent{\\color{black!30}\\rule{\\textwidth}{1.5pt}}}
+  {#1\vspace{0.3em}\par\noindent{\color{black!30}\rule{\textwidth}{1.5pt}}}
 
-\\titlespacing*{\\section}{0pt}{2em}{1.5em}
+\titlespacing*{\section}{0pt}{2em}{1.5em}
 
 % 二级标题：无编号，无横线
-\\titleformat{\\subsection}
-  {\\sffamily\\bfseries\\Large\\color{blue!70}}
+\titleformat{\subsection}
+  {\sffamily\bfseries\Large\color{blue!70}}
   {}
   {0em}
   {#1}
 
-\\titlespacing*{\\subsection}{0pt}{1.5em}{0.8em}
+\titlespacing*{\subsection}{0pt}{1.5em}{0.8em}
 
 % 三级标题：有编号
-\\titleformat{\\subsubsection}
-  {\\sffamily\\bfseries\\large\\color{blue!60}}
-  {\\thesubsubsection}
+\titleformat{\subsubsection}
+  {\sffamily\bfseries\large\color{blue!60}}
+  {\thesubsubsection}
   {0.5em}
   {#1}
 
-\\titlespacing*{\\subsubsection}{0pt}{1em}{0.5em}
+\titlespacing*{\subsubsection}{0pt}{1em}{0.5em}
 
 % 设置编号深度：只有 subsubsection 及以下有编号
-\\setcounter{secnumdepth}{5}
-\\setcounter{tocdepth}{3}
+\setcounter{secnumdepth}{5}
+\setcounter{tocdepth}{3}
 
 % 一级和二级标题无编号，三级起有编号（连续编号，不重置）
-\\renewcommand{\\thesection}{}
-\\renewcommand{\\thesubsection}{}
-\\renewcommand{\\thesubsubsection}{\\arabic{subsubsection}}
-\\renewcommand{\\theparagraph}{\\thesubsubsection.\\arabic{paragraph}}
-\\renewcommand{\\thesubparagraph}{\\theparagraph.\\arabic{subparagraph}}
+\renewcommand{\thesection}{}
+\renewcommand{\thesubsection}{}
+\renewcommand{\thesubsubsection}{\arabic{subsubsection}}
+\renewcommand{\theparagraph}{\thesubsubsection.\arabic{paragraph}}
+\renewcommand{\thesubparagraph}{\theparagraph.\arabic{subparagraph}}
 
 % ============================================================
 % 目录美化
 % ============================================================
-\\usepackage{tocloft}
+\usepackage{tocloft}
 
 % 目录标题
-\\renewcommand{\\contentsname}{\\hfill\\bfseries\\Large 目录\\hfill}
-\\renewcommand{\\cftaftertoctitle}{\\hfill}
+\renewcommand{\contentsname}{\hfill\bfseries\Large 目录\hfill}
+\renewcommand{\cftaftertoctitle}{\hfill}
 
 % 目录项间距
-\\setlength{\\cftbeforesecskip}{0.8em}
-\\setlength{\\cftbeforesubsecskip}{0.3em}
-\\setlength{\\cftbeforesubsubsecskip}{0.2em}
+\setlength{\cftbeforesecskip}{0.8em}
+\setlength{\cftbeforesubsecskip}{0.3em}
+\setlength{\cftbeforesubsubsecskip}{0.2em}
 
 % 目录字体
-\\renewcommand{\\cftsecfont}{\\sffamily\\bfseries}
-\\renewcommand{\\cftsubsecfont}{\\sffamily}
-\\renewcommand{\\cftsubsubsecfont}{\\small}
+\renewcommand{\cftsecfont}{\sffamily\bfseries}
+\renewcommand{\cftsubsecfont}{\sffamily}
+\renewcommand{\cftsubsubsecfont}{\small}
 
 % 目录页码
-\\renewcommand{\\cftsecpagefont}{\\sffamily\\bfseries}
-\\renewcommand{\\cftsubsecpagefont}{\\sffamily}
+\renewcommand{\cftsecpagefont}{\sffamily\bfseries}
+\renewcommand{\cftsubsecpagefont}{\sffamily}
 
 % 目录点线
-\\renewcommand{\\cftsecleader}{\\cftdotfill{\\cftdotsep}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
 
 % ============================================================
 % 列表美化
 % ============================================================
-\\usepackage{enumitem}
+\usepackage{enumitem}
 
-\\definecolor{listcolor1}{RGB}{52,152,219}
-\\definecolor{listcolor2}{RGB}{155,89,182}
-\\definecolor{listcolor3}{RGB}{52,73,94}
+\definecolor{listcolor1}{RGB}{52,152,219}
+\definecolor{listcolor2}{RGB}{155,89,182}
+\definecolor{listcolor3}{RGB}{52,73,94}
 
-\\setlist[itemize,1]{label=\\textcolor{listcolor1}{\\faIcon{chevron-right}},leftmargin=1.5em,itemsep=0.3em}
-\\setlist[itemize,2]{label=\\textcolor{listcolor2}{\\faIcon{angle-right}},leftmargin=2em,itemsep=0.2em}
-\\setlist[enumerate,1]{label=\\textcolor{listcolor1}{\\bfseries\\arabic*.},leftmargin=1.8em,itemsep=0.3em}
+\setlist[itemize,1]{label=\textcolor{listcolor1}{\faIcon{chevron-right}},leftmargin=1.5em,itemsep=0.3em}
+\setlist[itemize,2]{label=\textcolor{listcolor2}{\faIcon{angle-right}},leftmargin=2em,itemsep=0.2em}
+\setlist[enumerate,1]{label=\textcolor{listcolor1}{\bfseries\arabic*.},leftmargin=1.8em,itemsep=0.3em}
 
 % ============================================================
 % 引用块美化
 % ============================================================
-\\usepackage{mdframed}
+\usepackage{mdframed}
 
-\\definecolor{quotebg}{RGB}{236,240,241}
-\\definecolor{quoteleft}{RGB}{52,152,219}
+\definecolor{quotebg}{RGB}{236,240,241}
+\definecolor{quoteleft}{RGB}{52,152,219}
 
-\\newmdenv[
+\newmdenv[
   linewidth=0pt,
   backgroundcolor=quotebg,
   leftline=true,
@@ -163,18 +163,18 @@
   linewidth=4pt
 ]{quotebox}
 
-\\renewenvironment{quote}{\\begin{quotebox}}{\\end{quotebox}}
+\renewenvironment{quote}{\begin{quotebox}}{\end{quotebox}}
 
 % ============================================================
 % 彩色提示框
 % ============================================================
-\\usepackage{tcolorbox}
-\\tcbuselibrary{breakable,skins}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
 
 % Info 框
-\\definecolor{infobg}{RGB}{232,244,253}
-\\definecolor{infoleft}{RGB}{66,133,244}
-\\newtcolorbox{info}{
+\definecolor{infobg}{RGB}{232,244,253}
+\definecolor{infoleft}{RGB}{66,133,244}
+\newtcolorbox{info}{
   enhanced,
   breakable,
   left=1em, right=1em, top=0.8em, bottom=0.8em,
@@ -182,13 +182,13 @@
   colback=infobg,
   borderline west={4pt}{0pt}{infoleft},
   sharpish corners,
-  before upper={\\textcolor{infoleft}{\\faIcon{info-circle}}\\hspace{0.5em}}
+  before upper={\textcolor{infoleft}{\faIcon{info-circle}}\hspace{0.5em}}
 }
 
 % Note 框
-\\definecolor{notebg}{RGB}{255,251,230}
-\\definecolor{noteleft}{RGB}{255,193,7}
-\\newtcolorbox{note}{
+\definecolor{notebg}{RGB}{255,251,230}
+\definecolor{noteleft}{RGB}{255,193,7}
+\newtcolorbox{note}{
   enhanced,
   breakable,
   left=1em, right=1em, top=0.8em, bottom=0.8em,
@@ -196,13 +196,13 @@
   colback=notebg,
   borderline west={4pt}{0pt}{noteleft},
   sharpish corners,
-  before upper={\\textcolor{noteleft}{\\faIcon{thumbtack}}~\\textbf{Note:~}}
+  before upper={\textcolor{noteleft}{\faIcon{thumbtack}}~\textbf{Note:~}}
 }
 
 % Warning 框
-\\definecolor{warningbg}{RGB}{255,243,224}
-\\definecolor{warningleft}{RGB}{255,152,0}
-\\newtcolorbox{warning}{
+\definecolor{warningbg}{RGB}{255,243,224}
+\definecolor{warningleft}{RGB}{255,152,0}
+\newtcolorbox{warning}{
   enhanced,
   breakable,
   left=1em, right=1em, top=0.8em, bottom=0.8em,
@@ -210,13 +210,13 @@
   colback=warningbg,
   borderline west={4pt}{0pt}{warningleft},
   sharpish corners,
-  before upper={\\textcolor{warningleft}{\\faIcon{exclamation-triangle}}~\\textbf{Warning:~}}
+  before upper={\textcolor{warningleft}{\faIcon{exclamation-triangle}}~\textbf{Warning:~}}
 }
 
 % Danger 框
-\\definecolor{dangerbg}{RGB}{255,235,238}
-\\definecolor{dangerleft}{RGB}{244,67,54}
-\\newtcolorbox{danger}{
+\definecolor{dangerbg}{RGB}{255,235,238}
+\definecolor{dangerleft}{RGB}{244,67,54}
+\newtcolorbox{danger}{
   enhanced,
   breakable,
   left=1em, right=1em, top=0.8em, bottom=0.8em,
@@ -224,13 +224,13 @@
   colback=dangerbg,
   borderline west={4pt}{0pt}{dangerleft},
   sharpish corners,
-  before upper={\\textcolor{dangerleft}{\\faIcon{exclamation-circle}}~\\textbf{Danger:~}}
+  before upper={\textcolor{dangerleft}{\faIcon{exclamation-circle}}~\textbf{Danger:~}}
 }
 
 % Tip 框
-\\definecolor{tipbg}{RGB}{232,245,233}
-\\definecolor{tipleft}{RGB}{76,175,80}
-\\newtcolorbox{tip}{
+\definecolor{tipbg}{RGB}{232,245,233}
+\definecolor{tipleft}{RGB}{76,175,80}
+\newtcolorbox{tip}{
   enhanced,
   breakable,
   left=1em, right=1em, top=0.8em, bottom=0.8em,
@@ -238,13 +238,13 @@
   colback=tipbg,
   borderline west={4pt}{0pt}{tipleft},
   sharpish corners,
-  before upper={\\textcolor{tipleft}{\\faIcon{lightbulb}}~\\textbf{Tip:~}}
+  before upper={\textcolor{tipleft}{\faIcon{lightbulb}}~\textbf{Tip:~}}
 }
 
 % Important 框
-\\definecolor{importantbg}{RGB}{243,229,245}
-\\definecolor{importantleft}{RGB}{156,39,176}
-\\newtcolorbox{important}{
+\definecolor{importantbg}{RGB}{243,229,245}
+\definecolor{importantleft}{RGB}{156,39,176}
+\newtcolorbox{important}{
   enhanced,
   breakable,
   left=1em, right=1em, top=0.8em, bottom=0.8em,
@@ -252,13 +252,13 @@
   colback=importantbg,
   borderline west={4pt}{0pt}{importantleft},
   sharpish corners,
-  before upper={\\textcolor{importantleft}{\\faIcon{star}}~\\textbf{Important:~}}
+  before upper={\textcolor{importantleft}{\faIcon{star}}~\textbf{Important:~}}
 }
 
 % Success 框
-\\definecolor{successbg}{RGB}{224,247,250}
-\\definecolor{successleft}{RGB}{0,188,212}
-\\newtcolorbox{success}{
+\definecolor{successbg}{RGB}{224,247,250}
+\definecolor{successleft}{RGB}{0,188,212}
+\newtcolorbox{success}{
   enhanced,
   breakable,
   left=1em, right=1em, top=0.8em, bottom=0.8em,
@@ -266,13 +266,13 @@
   colback=successbg,
   borderline west={4pt}{0pt}{successleft},
   sharpish corners,
-  before upper={\\textcolor{successleft}{\\faIcon{check-circle}}~\\textbf{Success:~}}
+  before upper={\textcolor{successleft}{\faIcon{check-circle}}~\textbf{Success:~}}
 }
 
 % Question 框
-\\definecolor{questionbg}{RGB}{237,231,246}
-\\definecolor{questionleft}{RGB}{103,58,183}
-\\newtcolorbox{question}{
+\definecolor{questionbg}{RGB}{237,231,246}
+\definecolor{questionleft}{RGB}{103,58,183}
+\newtcolorbox{question}{
   enhanced,
   breakable,
   left=1em, right=1em, top=0.8em, bottom=0.8em,
@@ -280,90 +280,90 @@
   colback=questionbg,
   borderline west={4pt}{0pt}{questionleft},
   sharpish corners,
-  before upper={\\textcolor{questionleft}{\\faIcon{question-circle}}~\\textbf{Question:~}}
+  before upper={\textcolor{questionleft}{\faIcon{question-circle}}~\textbf{Question:~}}
 }
 
 % ============================================================
 % 代码高亮
 % ============================================================
-\\usepackage{minted}
-\\setminted{
+\usepackage{minted}
+\setminted{
   bgcolor=gray!5,
-  fontsize=\\small,
+  fontsize=\small,
   linenos=true,
   breaklines=true,
   frame=lines,
   framesep=2mm
 }
 
-\\renewcommand{\\theFancyVerbLine}{\\textcolor{gray!40}{\\scriptsize\\arabic{FancyVerbLine}}}
+\renewcommand{\theFancyVerbLine}{\textcolor{gray!40}{\scriptsize\arabic{FancyVerbLine}}}
 
 % ============================================================
 % 超链接
 % ============================================================
-\\usepackage{hyperref}
+\usepackage{hyperref}
 
 % ============================================================
 % 封面设计
 % ============================================================
-\\newcommand{\\makecover}{
-  \\begin{titlepage}
-    \\newgeometry{margin=0pt}
+\newcommand{\makecover}{
+  \begin{titlepage}
+    \newgeometry{margin=0pt}
     
     % 背景图片（铺满整页）
-    \\begin{tikzpicture}[remember picture,overlay]
+    \begin{tikzpicture}[remember picture,overlay]
       % 检查封面图片是否存在
-      \\IfFileExists{/home/lotus/org-roam/img/cover.jpg}{
-        \\node[inner sep=0pt] at (current page.center) {
-          \\includegraphics[width=\\paperwidth,height=\\paperheight]{/home/lotus/org-roam/img/cover.jpg}
+      \IfFileExists{/home/lotus/org-roam/img/cover.jpg}{
+        \node[inner sep=0pt] at (current page.center) {
+          \includegraphics[width=\paperwidth,height=\paperheight]{/home/lotus/org-roam/img/cover.jpg}
         };
       }{
         % 如果没有封面图片，使用渐变色背景
-        \\shade[top color=blue!30,bottom color=blue!60] 
+        \shade[top color=blue!30,bottom color=blue!60] 
           (current page.south west) rectangle (current page.north east);
       }
       
       % 底部黑色方框（高度为页面的 1/5）
-      \\fill[black,opacity=0.85] 
+      \fill[black,opacity=0.85] 
         (current page.south west) rectangle 
-        ($(current page.south east)+(0,0.2\\paperheight)$);
+        ($(current page.south east)+(0,0.2\paperheight)$);
       
       % 标题（白色，位于黑色框内）
-      \\node[
+      \node[
         text=white,
-        text width=0.85\\paperwidth,
+        text width=0.85\paperwidth,
         align=center,
-        font=\\fontsize{32}{38}\\selectfont\\bfseries
-      ] at ($(current page.south)+(0,0.13\\paperheight)$) {
-        \\@title
+        font=\fontsize{32}{38}\selectfont\bfseries
+      ] at ($(current page.south)+(0,0.13\paperheight)$) {
+        \@title
       };
       
       % 作者（白色，位于标题下方）
-      \\node[
+      \node[
         text=white,
-        font=\\fontsize{16}{20}\\selectfont
-      ] at ($(current page.south)+(0,0.07\\paperheight)$) {
-        \\@author
+        font=\fontsize{16}{20}\selectfont
+      ] at ($(current page.south)+(0,0.07\paperheight)$) {
+        \@author
       };
       
       % 日期（白色，位于作者下方）
-      \\node[
+      \node[
         text=white!80,
-        font=\\fontsize{11}{13}\\selectfont
-      ] at ($(current page.south)+(0,0.03\\paperheight)$) {
-        \\@date
+        font=\fontsize{11}{13}\selectfont
+      ] at ($(current page.south)+(0,0.03\paperheight)$) {
+        \@date
       };
-    \\end{tikzpicture}
+    \end{tikzpicture}
     
-    \\restoregeometry
-  \\end{titlepage}
+    \restoregeometry
+  \end{titlepage}
 }
 
 % ============================================================
 % 文档元数据
 % ============================================================
-\\author{\\theauthor}
-\\date{\\today}
+\author{\theauthor}
+\date{\today}
 
 [NO-DEFAULT-PACKAGES]
 [NO-PACKAGES]
