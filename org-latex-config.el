@@ -15,7 +15,7 @@
 
 (after! org
   (setq org-latex-classes
-        '(           ("article"
+        '(("article"
            "\\documentclass[12pt]{scrartcl}
 
 % ---- 基础宏包 ----
