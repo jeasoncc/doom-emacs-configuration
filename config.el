@@ -109,21 +109,81 @@
                          ("question" "#+begin_question\n❓ 这是一个问题，等待回答。\n#+end_question" "question"))))
 
 ;; ============================================================
-;; Org → LaTeX 导出配置 - 简化版（不使用独立文件）
+;; Org → LaTeX 导出配置（完整版，直接在 config.el 中）
 ;; ============================================================
 
-;; 直接设置编译器
+;; 设置编译器
 (setq org-latex-compiler "xelatex")
 (setq org-latex-pdf-process
       '("xelatex -shell-escape -interaction=nonstopmode -output-directory=%o %f"
         "xelatex -shell-escape -interaction=nonstopmode -output-directory=%o %f"))
 
-;; 在 org 加载后再次确认
+;; 在 org 加载后设置 LaTeX 类
 (after! org
+  ;; 再次确认编译器设置
   (setq org-latex-compiler "xelatex")
   (setq org-latex-pdf-process
         '("xelatex -shell-escape -interaction=nonstopmode -output-directory=%o %f"
-          "xelatex -shell-escape -interaction=nonstopmode -output-directory=%o %f")))
+          "xelatex -shell-escape -interaction=nonstopmode -output-directory=%o %f"))
+  
+  ;; 设置 LaTeX 类
+  (add-to-list 'org-latex-classes
+               '("article"
+                 "\\documentclass[12pt,a4paper]{article}
+\\usepackage{ctex}
+\\usepackage{fontawesome5}
+\\usepackage{amsmath,amsfonts,amssymb}
+\\usepackage{geometry}
+\\geometry{top=1in,bottom=1in,left=0.8in,right=0.8in}
+\\usepackage{fontspec}
+\\usepackage{graphicx}
+\\usepackage{tikz}
+\\usepackage{booktabs}
+\\usepackage{longtable}
+\\usepackage{array}
+\\usepackage{tabularx}
+\\usepackage{xcolor}
+\\usepackage{titlesec}
+\\usepackage{tocloft}
+\\usepackage{hyperref}
+\\usepackage{minted}
 
-;; 暂时不加载 org-latex-config.el，直接测试基本功能
+% 标题格式
+\\titleformat{\\section}{\\sffamily\\bfseries\\LARGE}{}{0em}{#1\\vspace{0.3em}\\par\\noindent{\\color{black!30}\\rule{\\textwidth}{1.5pt}}}
+\\titleformat{\\subsection}{\\sffamily\\bfseries\\Large}{}{0em}{#1}
+\\titleformat{\\subsubsection}{\\sffamily\\bfseries\\large}{\\thesubsubsection}{0.5em}{#1}
+
+% 标题编号
+\\setcounter{secnumdepth}{5}
+\\setcounter{tocdepth}{3}
+\\renewcommand{\\thesection}{}
+\\renewcommand{\\thesubsection}{}
+\\renewcommand{\\thesubsubsection}{\\arabic{subsubsection}}
+
+% 图片限制
+\\setkeys{Gin}{width=\\linewidth,height=0.75\\textheight,keepaspectratio}
+
+% 表格设置
+\\renewcommand{\\arraystretch}{1.3}
+
+[NO-DEFAULT-PACKAGES]
+[NO-PACKAGES]"
+                 ("\\section{%s}" . "\\section*{%s}")
+                 ("\\subsection{%s}" . "\\subsection*{%s}")
+                 ("\\subsubsection{%s}" . "\\subsubsection*{%s}")
+                 ("\\paragraph{%s}" . "\\paragraph*{%s}")
+                 ("\\subparagraph{%s}" . "\\subparagraph*{%s}")))
+  
+  ;; 设置默认类
+  (setq org-latex-default-class "article")
+  
+  ;; 代码高亮
+  (setq org-latex-src-block-backend 'minted)
+  (setq org-latex-minted-options
+        '(("bgcolor" "gray!5")
+          ("fontsize" "\\small")
+          ("linenos" "true")
+          ("breaklines" "true"))))
+
+;; 不加载独立配置文件（暂时禁用）
 ;; (load! "org-latex-config")
