@@ -85,6 +85,7 @@
 
 \\newcommand{\\makecover}{%
   \\begin{titlepage}
+    \\thispagestyle{empty}
     \\newgeometry{margin=0pt}
     
     % 背景图片（铺满整页）
