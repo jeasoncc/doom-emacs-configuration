@@ -572,6 +572,32 @@
 \\setcounter{secnumdepth}{5}
 \\setcounter{tocdepth}{3}
 
+% ===================================================================
+% ===  章节装饰线：简约风格                                        ===
+% ===================================================================
+% 一级标题装饰：下方蓝色细线
+\\renewcommand{\\sectionlinesformat}[4]{%
+  #3#4%
+  \\vspace{0.3em}\\par\\noindent%
+  {\\color{blue!40}\\rule{\\textwidth}{0.8pt}}%
+}
+
+% 二级标题装饰：下方浅蓝色虚线
+\\let\\oldsubsection\\subsection
+\\renewcommand{\\subsection}[1]{%
+  \\oldsubsection{#1}%
+  \\vspace{-0.5em}%
+  \\noindent{\\color{blue!20}\\rule{0.6\\textwidth}{0.5pt}}%
+  \\vspace{0.5em}%
+}
+
+% 三级标题装饰：左侧彩色竖线标记
+\\renewcommand{\\subsubsectionformat}{%
+  \\textcolor{blue!60}{\\rule[-0.2em]{3pt}{1em}}\\hspace{0.5em}%
+  \\thesubsubsection\\autodot\\enskip%
+}
+% ===================================================================
+
 % 一级和二级标题无编号，三级起有编号（连续编号，不重置）
 \\renewcommand{\\thesection}{}
 \\renewcommand{\\thesubsection}{}
@@ -586,9 +612,6 @@
   afterskip=1.5em,
   runin=false
 ]{section}
-\\renewcommand{\\sectionlinesformat}[4]{%
-  #3#4\\vspace{0.3em}\\par\\noindent{\\color{black!30}\\rule{\\textwidth}{1.5pt}}%
-}
 
 % 二级标题：无编号，无横线
 \\setkomafont{subsection}{\\sffamily\\bfseries\\Large\\color{blue!70}}
