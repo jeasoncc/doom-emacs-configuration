@@ -582,14 +582,6 @@
   {\\color{blue!40}\\rule{\\textwidth}{0.8pt}}%
 }
 
-% 二级标题装饰：下方浅蓝色虚线
-\\let\\oldsubsection\\subsection
-\\renewcommand{\\subsection}[1]{%
-  \\oldsubsection{#1}%
-  \\vspace{-0.5em}%
-  \\noindent{\\color{blue!20}\\rule{0.6\\textwidth}{0.5pt}}%
-  \\vspace{0.5em}%
-}
 
 % 三级标题装饰：左侧彩色竖线标记
 \\renewcommand{\\subsubsectionformat}{%
