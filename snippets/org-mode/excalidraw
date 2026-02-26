@@ -1,0 +1,11 @@
+;;; -*- mode: snippet -*-
+;; name: excalidraw
+;; key: excalidraw
+;; --
+#+begin_comment
+Excalidraw diagram: ${1:description}
+#+end_comment
+
+[[file:./images/excalidraw/excalidraw-`(format-time-string "%Y%m%d-%H%M%S")`.svg]]
+
+$0

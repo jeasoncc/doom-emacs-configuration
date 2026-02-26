@@ -1,0 +1,27 @@
+CJK Typography Fixes Applied
+=============================
+
+Modified file: /home/lotus/.config/doom/org-latex-config.el
+
+Changes made:
+
+1. Line 82: Enhanced ctex package configuration
+   - Added 'scheme=chinese' option to force Chinese environment
+   - Added \ctexset{} block with all Chinese names (目录, 图, 表, etc.)
+   
+2. Line 782: Improved table of contents title setting
+   - Wrapped \renewcommand{\contentsname}{目录} in \AtBeginDocument{}
+   - This ensures the setting is applied after all packages initialize
+   
+3. Line 116: Added Chinese line spacing optimization
+   - Added \linespread{1.3} for better readability with Chinese characters
+   - Added \selectfont to apply the setting
+
+Expected results:
+- Table of contents will now display "目录" instead of "Content"
+- Better line spacing for Chinese text
+- All document elements (figures, tables, etc.) will use Chinese names
+- Decorative elements (blue bars, squares) remain unchanged and compatible
+
+Analysis document created at:
+/home/lotus/.config/doom/.agents/council/cjk-expert-analysis.md
