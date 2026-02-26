@@ -1,0 +1,28 @@
+perspectives:
+  - name: cover-structure-expert
+    focus: |
+      分析封面生成机制。检查\makecover命令的定义和调用时机，
+      \maketitle的重定义是否正确，以及封面图片检测逻辑。
+      重点关注为什么封面没有生成。
+      
+  - name: table-overflow-specialist
+    focus: |
+      分析表格溢出问题。检查tabularx配置、列类型定义（L/C/R/Y）、
+      \linewidth使用、以及表格环境的正确性。
+      提供具体的表格溢出解决方案，包括自动换行和宽度控制。
+      
+  - name: list-wrapping-expert
+    focus: |
+      分析列表内容不换行问题。检查enumitem配置、列表宽度设置、
+      leftmargin和itemsep参数。找出为什么长文本不会自动换行。
+      
+  - name: koma-alignment-specialist
+    focus: |
+      分析标题装饰对齐问题。检查\sectionlinesformat的实现、
+      \llap的使用、以及一级二级标题的竖线和方框为什么不对齐。
+      重点关注KOMA-Script的章节格式机制。
+      
+  - name: cjk-typography-expert
+    focus: |
+      分析中文排版和对齐问题。检查ctex配置、中文字体设置、
+      中英文混排时的基线对齐。找出标题装饰与文字不在同一行的根本原因。
