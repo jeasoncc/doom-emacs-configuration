@@ -22,6 +22,32 @@
         "xelatex -shell-escape -interaction nonstopmode -output-directory %o %f"))
 
 ;; ============================================================
+;; 依赖检查：确保必需的工具已安装
+;; ============================================================
+(defun my/check-latex-dependencies ()
+  "检查 LaTeX 导出所需的依赖是否已安装"
+  (let ((issues '()))
+    ;; 检查 XeLaTeX
+    (unless (executable-find "xelatex")
+      (push "XeLaTeX 未找到。请安装 TeX Live: sudo pacman -S texlive-core" issues))
+    
+    ;; 检查 Pygments（minted 需要）
+    (unless (executable-find "pygmentize")
+      (push "Pygments 未安装。代码高亮将不可用。\n  安装方法: pip install Pygments" issues))
+    
+    ;; 如果有问题，显示警告
+    (when issues
+      (display-warning 'org-latex
+                       (format "发现 %d 个依赖问题:\n\n%s\n\n提示: 如果不需要代码高亮，可以忽略 Pygments 警告。"
+                               (length issues)
+                               (mapconcat 'identity issues "\n\n"))
+                       :warning))))
+
+;; 在 org-mode 加载后检查依赖
+(after! org
+  (my/check-latex-dependencies))
+
+;; ============================================================
 ;; Org-mode LaTeX 导出配置
 ;; ============================================================
 (after! org
@@ -72,14 +98,46 @@
   pdflang={Chinese}
 }
 
-% ---- 字体配置 ----
+% ---- 字体配置（带回退机制） ----
 % 说明：ctex 在 XeLaTeX 下会自动加载 fontspec，无需显式加载
-% 直接使用 \\setmainfont 等命令配置字体即可
+% 使用 \\IfFontExistsTF 检查字体是否存在，提供回退方案
 
-% 西文字体配置
-\\setmainfont{TeX Gyre Termes}      % 正文使用衬线字体（类似 Times New Roman）
-\\setsansfont{TeX Gyre Heros}       % 无衬线字体（类似 Helvetica）
-\\setmonofont{Hack Nerd Font}       % 等宽字体用于代码（保留 Hack Nerd Font）
+% 西文正文字体（衬线）
+\\IfFontExistsTF{TeX Gyre Termes}{
+  \\setmainfont{TeX Gyre Termes}
+}{
+  \\IfFontExistsTF{Liberation Serif}{
+    \\setmainfont{Liberation Serif}
+    \\typeout{Warning: TeX Gyre Termes not found, using Liberation Serif}
+  }{
+    \\setmainfont{Times New Roman}  % Windows 回退
+    \\typeout{Warning: Using Times New Roman as fallback}
+  }
+}
+
+% 西文无衬线字体
+\\IfFontExistsTF{TeX Gyre Heros}{
+  \\setsansfont{TeX Gyre Heros}
+}{
+  \\IfFontExistsTF{Liberation Sans}{
+    \\setsansfont{Liberation Sans}
+  }{
+    \\setsansfont{Arial}  % Windows 回退
+  }
+}
+
+% 等宽字体（用于代码）
+\\IfFontExistsTF{Hack Nerd Font}{
+  \\setmonofont{Hack Nerd Font}
+}{
+  \\IfFontExistsTF{DejaVu Sans Mono}{
+    \\setmonofont{DejaVu Sans Mono}
+    \\typeout{Warning: Hack Nerd Font not found, using DejaVu Sans Mono}
+  }{
+    \\setmonofont{Courier New}  % Windows 回退
+    \\typeout{Warning: Using Courier New as fallback}
+  }
+}
 
 % 中文字体配置（可选，ctex 会使用系统默认中文字体）
 % 如果需要指定特定中文字体，取消下面的注释：
