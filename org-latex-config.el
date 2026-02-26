@@ -141,18 +141,10 @@
 % 等宽字体（用于代码）
 \\setmonofont{DejaVu Sans Mono}
 
-% 中文字体配置 - 显式配置粗体变体以确保粗体正常显示
-\\setCJKmainfont{Noto Serif CJK SC}[
-  BoldFont={Noto Serif CJK SC Bold},
-  ItalicFont={Noto Serif CJK SC},
-  BoldItalicFont={Noto Serif CJK SC Bold}
-]
-\\setCJKsansfont{Noto Sans CJK SC}[
-  BoldFont={Noto Sans CJK SC Bold}
-]
-\\setCJKmonofont{Noto Sans Mono CJK SC}[
-  BoldFont={Noto Sans Mono CJK SC Bold}
-]
+% 中文字体配置 - 使用自动检测的粗体样式
+\\setCJKmainfont{Noto Serif CJK SC}
+\\setCJKsansfont{Noto Sans CJK SC}
+\\setCJKmonofont{Noto Sans Mono CJK SC}
 
 % ---- 页眉页脚 (scrlayer-scrpage) ----
 \\usepackage{scrlayer-scrpage}
