@@ -2,6 +2,25 @@
 #+AUTHOR: 系统文档
 #+DATE: 2026-02-27
 
+* ⚠️ 重要提示
+
+#+begin_warning
+如果你的表格列数较多（3列以上）或包含长文本，*必须*添加 =#+ATTR_LATEX:= 属性，否则会溢出页面边界！
+
+正确示例：
+#+begin_example
+#+ATTR_LATEX: :environment tabularx :width \linewidth :align LCC
+| 列1 | 列2 | 列3 |
+| 长文本内容 | 数据 | 数据 |
+#+end_example
+
+错误示例（会溢出）：
+#+begin_example
+| 列1 | 列2 | 列3 |
+| 长文本内容 | 数据 | 数据 |
+#+end_example
+#+end_warning
+
 * 表格自动换行配置
 
 本文档说明如何在 Org-mode 导出 LaTeX/PDF 时让表格内容自动换行。

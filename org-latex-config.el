@@ -659,6 +659,11 @@
 % 如果编译速度慢，可以添加 cache=true 选项：\\usepackage[cache=true]{minted}
 \\usepackage{minted}
 
+% ---- Verbatim 环境自动换行 ----
+% 说明：fvextra 已通过 minted 加载，这里配置 verbatim 支持自动换行
+\\usepackage{fvextra}
+\\fvset{breaklines=true,breakanywhere=true}
+
 % 代码块主题：默认使用 friendly（亮色）
 \\usemintedstyle{friendly}
 % 如果想使用暗色主题，取消下面的注释：
@@ -674,6 +679,12 @@
 % ---- 超链接支持（必须在大多数包之后加载） ----
 % 说明：hyperref 应该在接近文档末尾的位置加载
 \\usepackage{hyperref}
+
+% ---- URL 断行支持 ----
+% 说明：允许 URL 在多个位置断行，避免长 URL 溢出页面
+\\usepackage{url}
+\\urlstyle{same}
+\\def\\UrlBreaks{\\do\\/\\do\\-\\do\\.\\do\\=\\do\\?\\do\\&}
 
 % ---- 图表标题包（必须在 hyperref 之后加载） ----
 % 说明：caption 和 subcaption 在 hyperref 之后加载可避免潜在冲突
