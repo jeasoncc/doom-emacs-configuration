@@ -96,14 +96,13 @@
 }
 
 % ---- 中文标点优化 ----
-% 使用 xeCJK 的标点压缩和行首行尾规则
-\xeCJKsetup{
-  PunctStyle = quanjiao,        % 标点压缩：全角标点
-  CheckSingle = true,           % 避免单字成行
-  CJKecglue = {\hskip 0.15em plus 0.05em minus 0.05em},  % 中英文间距
+\\xeCJKsetup{
+  PunctStyle = quanjiao,
+  CheckSingle = true,
+  CJKecglue = {\\hskip 0.15em plus 0.05em minus 0.05em},
 }
 
-\usepackage{fontawesome5}
+\\usepackage{fontawesome5}
 \\usepackage{amsmath,amsfonts,amssymb}
 \\usepackage[table]{xcolor}  % 一次性加载 xcolor 并启用 table 选项
 \\usepackage{geometry}
@@ -142,10 +141,18 @@
 % 等宽字体（用于代码）
 \\setmonofont{DejaVu Sans Mono}
 
-% 中文字体配置 - 使用自动检测的粗体样式
-\\setCJKmainfont{Noto Serif CJK SC}
-\\setCJKsansfont{Noto Sans CJK SC}
-\\setCJKmonofont{Noto Sans Mono CJK SC}
+% 中文字体配置 - 显式配置粗体变体以确保粗体正常显示
+\\setCJKmainfont{Noto Serif CJK SC}[
+  BoldFont={Noto Serif CJK SC Bold},
+  ItalicFont={Noto Serif CJK SC},
+  BoldItalicFont={Noto Serif CJK SC Bold}
+]
+\\setCJKsansfont{Noto Sans CJK SC}[
+  BoldFont={Noto Sans CJK SC Bold}
+]
+\\setCJKmonofont{Noto Sans Mono CJK SC}[
+  BoldFont={Noto Sans Mono CJK SC Bold}
+]
 
 % ---- 页眉页脚 (scrlayer-scrpage) ----
 \\usepackage{scrlayer-scrpage}
@@ -160,13 +167,13 @@
 
 
 % ---- 表格美化 ----
-\usepackage{booktabs}
-\usepackage{array}
-\usepackage{tabularx}
-\usepackage{longtable}        % 跨页表格支持
-\usepackage{multirow}
-\usepackage{makecell}
-\usepackage{pdflscape}        % 横向页面支持
+\\usepackage{booktabs}
+\\usepackage{array}
+\\usepackage{tabularx}
+\\usepackage{longtable}
+\\usepackage{multirow}
+\\usepackage{makecell}
+\\usepackage{pdflscape}
 % 注意：xcolor[table] 已在前面加载，此处不再重复
 
 % 基础表格样式
@@ -199,31 +206,25 @@
   \\tabularx{\\linewidth}{#1}
 }{\\endtabularx}
 
-% ============================================================
-% 预设表格样式（简化 org-mode 使用）
-% ============================================================
-% 三列表格：长-短-短
+% ---- 预设表格样式 ----
 \\newenvironment{table3lcc}{
   \\rowcolors{2}{gray!5}{white}
   \\renewcommand{\\arraystretch}{1.25}
   \\tabularx{\\linewidth}{Lcc}
 }{\\endtabularx}
 
-% 两列表格：长-长
 \\newenvironment{table2ll}{
   \\rowcolors{2}{gray!5}{white}
   \\renewcommand{\\arraystretch}{1.25}
   \\tabularx{\\linewidth}{LL}
 }{\\endtabularx}
 
-% 四列表格：短-长-短-短
 \\newenvironment{table4clcc}{
   \\rowcolors{2}{gray!5}{white}
   \\renewcommand{\\arraystretch}{1.25}
   \\tabularx{\\linewidth}{clLcc}
 }{\\endtabularx}
 
-% 宽表格（所有列自动换行）
 \\newenvironment{widetable}[1]{
   \\rowcolors{2}{gray!5}{white}
   \\renewcommand{\\arraystretch}{1.25}
@@ -245,13 +246,10 @@
 % ============================================================
 
 % ---- URL 和长单词自动断行配置 ----
-% 允许 URL 在任意字符处断行，防止表格溢出
-\usepackage{url}
-\def\UrlBreaks{\do\/\do-\do.\do=\do?\do&\do_\do\%\do\a\do\b\do\c\do\d\do\e\do\f\do\g\do\h\do\i\do\j\do\k\do\l\do\m\do\n\do\o\do\p\do\q\do\r\do\s\do\t\do\u\do\v\do\w\do\x\do\y\do\z\do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M\do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z}
-
-% 长单词断行优化
-\usepackage[none]{hyphenat}  % 禁用连字符
-\sloppy  % 允许更宽松的断行规则
+\\usepackage{url}
+\\def\\UrlBreaks{\\do\\\\/\\\\do-\\\\do.\\\\do=\\\\do?\\\\do&\\\\do_\\\\do\\\\%\\\\do\\\\a\\\\do\\\\b\\\\do\\\\c\\\\do\\\\d\\\\do\\\\e\\\\do\\\\f\\\\do\\\\g\\\\do\\\\h\\\\do\\\\i\\\\do\\\\j\\\\do\\\\k\\\\do\\\\l\\\\do\\\\m\\\\do\\\\n\\\\do\\\\o\\\\do\\\\p\\\\do\\\\q\\\\do\\\\r\\\\do\\\\s\\\\do\\\\t\\\\do\\\\u\\\\do\\\\v\\\\do\\\\w\\\\do\\\\x\\\\do\\\\y\\\\do\\\\z\\\\do\\\\A\\\\do\\\\B\\\\do\\\\C\\\\do\\\\D\\\\do\\\\E\\\\do\\\\F\\\\do\\\\G\\\\do\\\\H\\\\do\\\\I\\\\do\\\\J\\\\do\\\\K\\\\do\\\\L\\\\do\\\\M\\\\do\\\\N\\\\do\\\\O\\\\do\\\\P\\\\do\\\\Q\\\\do\\\\R\\\\do\\\\S\\\\do\\\\T\\\\do\\\\U\\\\do\\\\V\\\\do\\\\W\\\\do\\\\X\\\\do\\\\Y\\\\do\\\\Z}
+\\usepackage[none]{hyphenat}
+\\sloppy
 
 % ---- 封面设计：全页背景图 + 底部黑色方框 ----
 \\usepackage{graphicx}
@@ -526,20 +524,17 @@
 \\setlist[itemize,1]{
   label={\\textcolor{blue!70}{\\faIcon{circle}}},
   leftmargin=2em,
-  rightmargin=1em,
   itemsep=0.3em,
   parsep=0.2em
 }
 \\setlist[itemize,2]{
   label={\\textcolor{blue!50}{\\faIcon{angle-right}}},
   leftmargin=2.5em,
-  rightmargin=1em,
   itemsep=0.2em
 }
 \\setlist[itemize,3]{
   label={\\textcolor{blue!30}{\\faIcon{minus}}},
   leftmargin=3em,
-  rightmargin=1em,
   itemsep=0.2em
 }
 
@@ -547,20 +542,17 @@
 \\setlist[enumerate,1]{
   label={\\textcolor{blue!70}{\\arabic*.}},
   leftmargin=2em,
-  rightmargin=1em,
   itemsep=0.3em,
   parsep=0.2em
 }
 \\setlist[enumerate,2]{
   label={\\textcolor{blue!50}{(\\alph*)}},
   leftmargin=2.5em,
-  rightmargin=1em,
   itemsep=0.2em
 }
 \\setlist[enumerate,3]{
   label={\\textcolor{blue!30}{\\roman*.}},
   leftmargin=3em,
-  rightmargin=1em,
   itemsep=0.2em
 }
 
@@ -568,7 +560,6 @@
 \\setlist[description]{
   font=\\bfseries\\color{blue!70},
   leftmargin=2em,
-  rightmargin=1em,
   itemsep=0.3em
 }
 % ===================================================================
@@ -773,8 +764,8 @@
 \\usepackage{subcaption}
 
 % ---- 标题格式设置（KOMA-Script 原生） ----
-% 设置编号深度：所有标题都无编号
-\\setcounter{secnumdepth}{-1}
+% 设置编号深度：只有 subsubsection 及以下有编号
+\\setcounter{secnumdepth}{5}
 \\setcounter{tocdepth}{3}
 
 % ===================================================================
@@ -782,10 +773,13 @@
 % ===================================================================
 % 说明：一级标题左侧竖条、二级标题方块、三级标题无装饰
 % 字号：huge → LARGE → Large，颜色：black!90 → blue!85 → blue!60
-% 修复：使用条件判断区分不同级别，使用\\llap实现左对齐装饰
 
-% 需要 etoolbox 包来使用 \\ifstr 条件判断
-\\usepackage{etoolbox}
+% 一级和二级标题无编号，三级起有编号（连续编号，不重置）
+\\renewcommand{\\thesection}{}
+\\renewcommand{\\thesubsection}{}
+\\renewcommand{\\thesubsubsection}{\\arabic{subsubsection}}
+\\renewcommand{\\theparagraph}{\\thesubsubsection.\\arabic{paragraph}}
+\\renewcommand{\\thesubparagraph}{\\theparagraph.\\arabic{subparagraph}}
 
 % 一级标题：无编号，左侧蓝色竖条装饰
 \\setkomafont{section}{\\sffamily\\bfseries\\huge\\color{black!90}}
@@ -795,6 +789,16 @@
   runin=false
 ]{section}
 
+% 一级标题装饰：左侧蓝色竖条（CJK优化）
+\\renewcommand{\\sectionlinesformat}[4]{%
+  \\ifstr{#1}{section}{%
+    \\llap{\\raisebox{-0.15em}{{\\color{blue!70}\\rule{3pt}{1.2em}}}\\hspace{0.5em}}%
+    \\strut#3#4%
+  }{%
+    #3#4%
+  }%
+}
+
 % 二级标题：无编号，蓝色方块装饰
 \\setkomafont{subsection}{\\sffamily\\bfseries\\LARGE\\color{blue!85}}
 \\RedeclareSectionCommand[
@@ -802,33 +806,18 @@
   afterskip=0.7em
 ]{subsection}
 
-% 三级标题：无编号，无装饰
+% 二级标题装饰：蓝色方块（CJK优化）
+\\renewcommand{\\subsectionformat}{%
+  \\llap{\\raisebox{0.1em}{{\\color{blue!85}\\rule{0.6em}{0.6em}}}\\hspace{0.4em}}%
+  \\strut%
+}
+
+% 三级标题：有编号，常规字重
 \\setkomafont{subsubsection}{\\sffamily\\mdseries\\Large\\color{blue!60}}
 \\RedeclareSectionCommand[
   beforeskip=1.2em,
   afterskip=0.5em
 ]{subsubsection}
-
-% 统一的章节装饰格式（CJK优化版本）
-% 使用 raisebox 和 strut 实现精确的中英文混排对齐
-\renewcommand{\sectionlinesformat}[4]{%
-  \ifstr{#1}{section}{%
-    % 一级标题：左侧蓝色竖条
-    % raisebox 向下调整 0.15em 以匹配 CJK 字符的视觉中心
-    \llap{\raisebox{-0.15em}{{\color{blue!70}\rule{3pt}{1.2em}}}\hspace{0.5em}}%
-    \strut#3#4%
-  }{%
-    \ifstr{#1}{subsection}{%
-      % 二级标题：蓝色方块
-      % raisebox 向上调整 0.1em 以匹配基线
-      \llap{\raisebox{0.1em}{{\color{blue!85}\rule{0.6em}{0.6em}}}\hspace{0.4em}}%
-      \strut#3#4%
-    }{%
-      % 三级及以下：无装饰
-      \strut#3#4%
-    }%
-  }%
-}
 
 % ---- 目录美化（KOMA-Script 原生） ----
 \\setkomafont{sectionentry}{\\sffamily\\bfseries}
@@ -883,10 +872,17 @@
 % 正文开始时切换为阿拉伯数字（1, 2, 3...）
 \\newcommand{\\mainmatter}{\\clearpage\\pagenumbering{arabic}\\pagestyle{scrheadings}}
 
-% ---- 自动化 mainmatter：目录后自动切换页码 ----
-% 修复：在目录后立即切换页码，而不是等到第一个section
-% 这样可以确保目录页码正确记录到.toc文件中
-\\appto\\tableofcontents{\\mainmatter}"
+% ---- 自动化 mainmatter：第一个 section 自动切换页码 ----
+\\makeatletter
+\\let\\oldsection\\section
+\\renewcommand{\\section}{%
+  \\@ifundefined{mainmattercalled}{%
+    \\mainmatter%
+    \\global\\let\\mainmattercalled\\relax%
+  }{}%
+  \\oldsection
+}
+\\makeatother"
            ("\\section{%s}" . "\\addsec{%s}")
            ("\\subsection{%s}" . "\\addsubsec{%s}")
            ("\\subsubsection{%s}" . "\\subsubsection*{%s}")
