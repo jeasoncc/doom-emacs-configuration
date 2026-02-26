@@ -123,12 +123,6 @@
 \\linespread{1.3}
 \\selectfont
 
-% ---- PDF 元数据语言设置 ----
-% 说明：设置 PDF 文档语言为中文，影响 PDF 阅读器的文本提取和屏幕阅读器
-\\hypersetup{
-  pdflang={Chinese}
-}
-
 % ---- 字体配置 ----
 % 说明：ctex 在 XeLaTeX 下会自动加载 fontspec，现在可以安全地设置字体
 
