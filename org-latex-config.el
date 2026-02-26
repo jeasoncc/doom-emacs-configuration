@@ -95,13 +95,6 @@
   bibname = {参考文献}
 }
 
-% ---- 中文标点优化 ----
-\\xeCJKsetup{
-  PunctStyle = quanjiao,
-  CheckSingle = true,
-  CJKecglue = {\\hskip 0.15em plus 0.05em minus 0.05em},
-}
-
 \\usepackage{fontawesome5}
 \\usepackage{amsmath,amsfonts,amssymb}
 \\usepackage[table]{xcolor}  % 一次性加载 xcolor 并启用 table 选项
@@ -123,6 +116,12 @@
 \\linespread{1.3}
 \\selectfont
 
+% ---- PDF 元数据语言设置 ----
+% 说明：设置 PDF 文档语言为中文，影响 PDF 阅读器的文本提取和屏幕阅读器
+\\hypersetup{
+  pdflang={Chinese}
+}
+
 % ---- 字体配置 ----
 % 说明：ctex 在 XeLaTeX 下会自动加载 fontspec，现在可以安全地设置字体
 
@@ -135,10 +134,18 @@
 % 等宽字体（用于代码）
 \\setmonofont{DejaVu Sans Mono}
 
-% 中文字体配置 - 使用自动检测的粗体样式
-\\setCJKmainfont{Noto Serif CJK SC}
-\\setCJKsansfont{Noto Sans CJK SC}
-\\setCJKmonofont{Noto Sans Mono CJK SC}
+% 中文字体配置 - 显式配置粗体变体以确保粗体正常显示
+\\setCJKmainfont{Noto Serif CJK SC}[
+  BoldFont={Noto Serif CJK SC Bold},
+  ItalicFont={Noto Serif CJK SC},
+  BoldItalicFont={Noto Serif CJK SC Bold}
+]
+\\setCJKsansfont{Noto Sans CJK SC}[
+  BoldFont={Noto Sans CJK SC Bold}
+]
+\\setCJKmonofont{Noto Sans Mono CJK SC}[
+  BoldFont={Noto Sans Mono CJK SC Bold}
+]
 
 % ---- 页眉页脚 (scrlayer-scrpage) ----
 \\usepackage{scrlayer-scrpage}
@@ -156,10 +163,8 @@
 \\usepackage{booktabs}
 \\usepackage{array}
 \\usepackage{tabularx}
-\\usepackage{longtable}
 \\usepackage{multirow}
 \\usepackage{makecell}
-\\usepackage{pdflscape}
 % 注意：xcolor[table] 已在前面加载，此处不再重复
 
 % 基础表格样式
@@ -192,31 +197,6 @@
   \\tabularx{\\linewidth}{#1}
 }{\\endtabularx}
 
-% ---- 预设表格样式 ----
-\\newenvironment{table3lcc}{
-  \\rowcolors{2}{gray!5}{white}
-  \\renewcommand{\\arraystretch}{1.25}
-  \\tabularx{\\linewidth}{Lcc}
-}{\\endtabularx}
-
-\\newenvironment{table2ll}{
-  \\rowcolors{2}{gray!5}{white}
-  \\renewcommand{\\arraystretch}{1.25}
-  \\tabularx{\\linewidth}{LL}
-}{\\endtabularx}
-
-\\newenvironment{table4clcc}{
-  \\rowcolors{2}{gray!5}{white}
-  \\renewcommand{\\arraystretch}{1.25}
-  \\tabularx{\\linewidth}{clLcc}
-}{\\endtabularx}
-
-\\newenvironment{widetable}[1]{
-  \\rowcolors{2}{gray!5}{white}
-  \\renewcommand{\\arraystretch}{1.25}
-  \\tabularx{\\linewidth}{#1}
-}{\\endtabularx}
-
 % ============================================================
 % 使用说明（注释）
 % ============================================================
@@ -230,11 +210,6 @@
 % R = 右对齐+自动换行    适用于：数字、金额
 % l/c/r = 不换行         适用于：确定很短的内容
 % ============================================================
-
-% ---- URL 和长单词自动断行配置 ----
-\\usepackage{xurl}
-\\usepackage[none]{hyphenat}
-\\sloppy
 
 % ---- 封面设计：全页背景图 + 底部黑色方框 ----
 \\usepackage{graphicx}
@@ -774,14 +749,9 @@
   runin=false
 ]{section}
 
-% 一级标题装饰：左侧蓝色竖条（CJK优化）
+% 一级标题装饰：左侧蓝色竖条
 \\renewcommand{\\sectionlinesformat}[4]{%
-  \\ifstr{#1}{section}{%
-    \\llap{\\raisebox{-0.15em}{{\\color{blue!70}\\rule{3pt}{1.2em}}}\\hspace{0.5em}}%
-    \\strut#3#4%
-  }{%
-    #3#4%
-  }%
+  \\hspace*{-1em}{\\color{blue!70}\\rule{3pt}{1.2em}}\\hspace{0.5em}#3#4%
 }
 
 % 二级标题：无编号，蓝色方块装饰
@@ -791,10 +761,9 @@
   afterskip=0.7em
 ]{subsection}
 
-% 二级标题装饰：蓝色方块（CJK优化）
+% 二级标题装饰：蓝色方块
 \\renewcommand{\\subsectionformat}{%
-  \\llap{\\raisebox{0.1em}{{\\color{blue!85}\\rule{0.6em}{0.6em}}}\\hspace{0.4em}}%
-  \\strut%
+  {\\color{blue!85}\\rule{0.6em}{0.6em}}\\hspace{0.4em}%
 }
 
 % 三级标题：有编号，常规字重
