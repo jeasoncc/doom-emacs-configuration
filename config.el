@@ -183,7 +183,23 @@
 ;; ============================================================
 ;; Org → LaTeX 导出配置
 ;; ============================================================
-(load! "org-latex-config")
+(defun my/ensure-org-latex-config-loaded ()
+  "Ensure org-latex-config is loaded before exporting."
+  (interactive)
+  (unless (featurep 'org-latex-config)
+    (require 'org)
+    (require 'ox-latex)
+    (load (expand-file-name "org-latex-config.el" "~/.config/doom/"))
+    (message "org-latex-config loaded successfully")))
+
+;; Load configuration when org-mode is first used
+(with-eval-after-load 'org
+  (my/ensure-org-latex-config-loaded))
+
+;; Bind to a key for manual loading if needed
+(map! :leader
+      :desc "Load org-latex-config"
+      "o L" #'my/ensure-org-latex-config-loaded)
 
 ;; ============================================================
 ;; Spiritual AI - 从当前 org-mode 文件生成核心观点和配图

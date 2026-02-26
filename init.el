@@ -193,3 +193,9 @@
        :config
        ;;literate
        (default +bindings +smartparens))
+
+;; ============================================================
+;; Load org-latex-config during Doom initialization
+;; ============================================================
+(after! ox-latex
+  (load (expand-file-name "org-latex-config.el" doom-private-dir)))
