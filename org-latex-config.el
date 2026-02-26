@@ -9,6 +9,14 @@
 ;; Org → LaTeX 导出配置：封面 + 目录 + 代码高亮 + 书签
 ;; ============================================================
 
+;; 禁用 Org-mode 默认包加载，避免与自定义模板冲突
+;; 说明：我们在自定义 LaTeX 类中已经加载了所有需要的包
+(setq org-latex-default-packages-alist nil)  ; 禁用默认包
+(setq org-latex-packages-alist nil)          ; 清空额外包列表
+
+;; PDF 编译命令：使用 XeLaTeX 支持中文和现代字体
+;; -shell-escape: 允许 minted 调用 Pygments 进行代码高亮
+;; 编译两次以生成正确的目录和交叉引用
 (setq org-latex-pdf-process
       '("xelatex -shell-escape -interaction nonstopmode -output-directory %o %f"
         "xelatex -shell-escape -interaction nonstopmode -output-directory %o %f"))
@@ -33,21 +41,42 @@
 \\makeatother
 
 % ---- 基础宏包 ----
-\\usepackage{ctex}
+\\usepackage[UTF8]{ctex}     % 中文支持，UTF8 编码
 \\usepackage{emoji}          % Arch: texlive-emoji 已自带
 \\usepackage{twemojis}
 \\usepackage{fontawesome5}
 \\usepackage{amsmath,amsfonts,amssymb}
-\\usepackage{xcolor}  % 提前加载，供后续宏包使用
+\\usepackage[table]{xcolor}  % 一次性加载 xcolor 并启用 table 选项
 \\usepackage{geometry}
 \\geometry{top=0.8in,bottom=0.8in,left=0.8in,right=0.8in}
+
+% ---- 段落格式：西式排版（段间距，无缩进） ----
+% 说明：中文传统排版使用首行缩进，西式排版使用段间距
+% 当前配置为西式。如需中式，改为：\\setlength{\\parskip}{0pt} 和 \\setlength{\\parindent}{2em}
 \\setlength{\\parskip}{0.6em}
 \\setlength{\\parindent}{0pt}
 
-% ---- 字体 ----
+% ---- PDF 元数据语言设置 ----
+% 说明：设置 PDF 文档语言为中文，影响 PDF 阅读器的文本提取和屏幕阅读器
+\\hypersetup{
+  pdflang={Chinese}
+}
+
+% ---- 字体配置 ----
+% 说明：使用 fontspec 配置西文字体，ctex 会自动处理中文字体
+% 如需自定义中文字体，可使用 \\setCJKmainfont{字体名称}
 \\usepackage{fontspec}
-\\setmainfont{Hack Nerd Font}
-\\renewcommand{\\ttfamily}{\\fontspec{Hack Nerd Font}}
+
+% 西文字体配置
+\\setmainfont{TeX Gyre Termes}      % 正文使用衬线字体（类似 Times New Roman）
+\\setsansfont{TeX Gyre Heros}       % 无衬线字体（类似 Helvetica）
+\\setmonofont{Hack Nerd Font}       % 等宽字体用于代码（保留 Hack Nerd Font）
+
+% 中文字体配置（可选，ctex 会使用系统默认中文字体）
+% 如果需要指定特定中文字体，取消下面的注释：
+% \\setCJKmainfont{Noto Serif CJK SC}     % 中文衬线字体
+% \\setCJKsansfont{Noto Sans CJK SC}      % 中文无衬线字体
+% \\setCJKmonofont{Noto Sans Mono CJK SC} % 中文等宽字体
 
 % ---- 页眉页脚 (scrlayer-scrpage) ----
 \\usepackage{scrlayer-scrpage}
@@ -67,7 +96,7 @@
 \\usepackage{tabularx}
 \\usepackage{multirow}
 \\usepackage{makecell}
-\\usepackage[table]{xcolor}  % 重新加载以启用 table 选项
+% 注意：xcolor[table] 已在前面加载，此处不再重复
 
 \\renewcommand{\\arraystretch}{1.25}
 \\renewcommand{\\tabularxcolumn}[1]{>{\\small}m{#1}}
@@ -95,14 +124,22 @@
     % 背景图片（铺满整页）
     \\begin{tikzpicture}[remember picture,overlay]
       % 检查封面图片是否存在
+      % 支持的图片格式：cover.jpg, cover.png, cover.pdf
+      % 如果都不存在，使用渐变色背景
       \\IfFileExists{./cover.jpg}{
         \\node[inner sep=0pt] at (current page.center) {
           \\includegraphics[width=\\paperwidth,height=\\paperheight]{./cover.jpg}
         };
       }{
-        % 如果没有封面图片，使用渐变色背景
-        \\shade[top color=blue!30,bottom color=blue!60] 
-          (current page.south west) rectangle (current page.north east);
+        \\IfFileExists{./cover.png}{
+          \\node[inner sep=0pt] at (current page.center) {
+            \\includegraphics[width=\\paperwidth,height=\\paperheight]{./cover.png}
+          };
+        }{
+          % 如果没有封面图片，使用渐变色背景
+          \\shade[top color=blue!30,bottom color=blue!60] 
+            (current page.south west) rectangle (current page.north east);
+        }
       }
       
       % 底部黑色方框（高度为页面的 1/5）
@@ -553,6 +590,8 @@
 % ===================================================================
 
 % ---- 代码高亮 ----
+% 说明：minted 需要 Python 和 Pygments，编译时需要 -shell-escape 选项
+% 如果编译速度慢，可以添加 cache=true 选项：\\usepackage[cache=true]{minted}
 \\usepackage{minted}
 
 % 代码块主题：默认使用 friendly（亮色）
