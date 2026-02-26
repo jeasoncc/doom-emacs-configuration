@@ -192,7 +192,7 @@
     \\begin{tikzpicture}[remember picture,overlay]
       % 检查封面图片是否存在
       % 支持的图片格式：cover.jpg, cover.png, cover.pdf
-      % 如果都不存在，使用渐变色背景
+      % 按优先级检查：jpg > png > pdf，如果都不存在则使用渐变色背景
       \\IfFileExists{./cover.jpg}{
         \\node[inner sep=0pt] at (current page.center) {
           \\includegraphics[width=\\paperwidth,height=\\paperheight]{./cover.jpg}
@@ -203,9 +203,16 @@
             \\includegraphics[width=\\paperwidth,height=\\paperheight]{./cover.png}
           };
         }{
-          % 如果没有封面图片，使用渐变色背景
-          \\shade[top color=blue!30,bottom color=blue!60] 
-            (current page.south west) rectangle (current page.north east);
+          \\IfFileExists{./cover.pdf}{
+            \\node[inner sep=0pt] at (current page.center) {
+              \\includegraphics[width=\\paperwidth,height=\\paperheight]{./cover.pdf}
+            };
+          }{
+            % 如果没有封面图片，使用渐变色背景
+            \\shade[top color=blue!30,bottom color=blue!60] 
+              (current page.south west) rectangle (current page.north east);
+            \\typeout{Info: No cover image found (cover.jpg/png/pdf), using gradient background}
+          }
         }
       }
       
@@ -486,8 +493,8 @@
 % ===================================================================
 % ===  图片和表格标题美化：添加编号和样式                          ===
 % ===================================================================
-\\usepackage{caption}
-\\usepackage{subcaption}
+% 注意：caption 和 subcaption 包已移到 hyperref 之后加载（见文件末尾）
+% 这里仅保留配置代码，包加载在 hyperref 之后
 
 % 图片标题样式
 \\DeclareCaptionFormat{figureformat}{%
@@ -674,8 +681,13 @@
 \\AfterEndEnvironment{minted}{\\end{tcolorbox}}
 
 % ---- 超链接支持（必须在大多数包之后加载） ----
-% 说明：hyperref 应该在接近文档末尾的位置加载，但要在 caption 等包之前
+% 说明：hyperref 应该在接近文档末尾的位置加载
 \\usepackage{hyperref}
+
+% ---- 图表标题包（必须在 hyperref 之后加载） ----
+% 说明：caption 和 subcaption 在 hyperref 之后加载可避免潜在冲突
+\\usepackage{caption}
+\\usepackage{subcaption}
 
 % ---- 标题格式设置（KOMA-Script 原生） ----
 % 设置编号深度：只有 subsubsection 及以下有编号
