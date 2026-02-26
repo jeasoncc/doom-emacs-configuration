@@ -116,12 +116,6 @@
 \\linespread{1.3}
 \\selectfont
 
-% ---- PDF 元数据语言设置 ----
-% 说明：设置 PDF 文档语言为中文，影响 PDF 阅读器的文本提取和屏幕阅读器
-\\hypersetup{
-  pdflang={Chinese}
-}
-
 % ---- 字体配置 ----
 % 说明：ctex 在 XeLaTeX 下会自动加载 fontspec，现在可以安全地设置字体
 
@@ -525,47 +519,10 @@
 % ===================================================================
 
 % ===================================================================
-% ===  图片和表格标题美化：添加编号和样式                          ===
+% ===  图片和表格标题美化:添加编号和样式                          ===
 % ===================================================================
-% 注意：caption 和 subcaption 包已移到 hyperref 之后加载（见文件末尾）
-% 这里仅保留配置代码，包加载在 hyperref 之后
-
-% 图片标题样式
-\\DeclareCaptionFormat{figureformat}{%
-  \\colorbox{blue!10}{%
-    \\parbox{\\dimexpr\\linewidth-2\\fboxsep\\relax}{%
-      \\centering\\small#1#2#3%
-    }%
-  }%
-}
-
-\\captionsetup[figure]{
-  format=figureformat,
-  labelfont={bf,color=blue!70},
-  textfont={it,color=black!80},
-  labelsep=period,
-  justification=centering,
-  skip=10pt
-}
-
-% 表格标题样式
-\\DeclareCaptionFormat{tableformat}{%
-  \\colorbox{gray!10}{%
-    \\parbox{\\dimexpr\\linewidth-2\\fboxsep\\relax}{%
-      \\centering\\small#1#2#3%
-    }%
-  }%
-}
-
-\\captionsetup[table]{
-  format=tableformat,
-  labelfont={bf,color=gray!70},
-  textfont={it,color=black!80},
-  labelsep=period,
-  justification=centering,
-  skip=10pt,
-  position=top
-}
+% 注意:caption 和 subcaption 包已移到 hyperref 之后加载(见文件末尾)
+% 配置代码也移到包加载之后(见文件末尾 hyperref 之后的配置部分)
 % ===================================================================
 
 % ===================================================================
@@ -723,10 +680,51 @@
 \\usepackage{caption}
 \\usepackage{subcaption}
 
+% ===================================================================
+% ===  图表标题配置（必须在 caption 包加载之后）                    ===
+% ===================================================================
+% 图片标题样式
+\\DeclareCaptionFormat{figureformat}{%
+  \\colorbox{blue!10}{%
+    \\parbox{\\dimexpr\\linewidth-2\\fboxsep\\relax}{%
+      \\centering\\small#1#2#3%
+    }%
+  }%
+}
+
+\\captionsetup[figure]{
+  format=figureformat,
+  labelfont={bf,color=blue!70},
+  textfont={it,color=black!80},
+  labelsep=period,
+  justification=centering,
+  skip=10pt
+}
+
+% 表格标题样式
+\\DeclareCaptionFormat{tableformat}{%
+  \\colorbox{gray!10}{%
+    \\parbox{\\dimexpr\\linewidth-2\\fboxsep\\relax}{%
+      \\centering\\small#1#2#3%
+    }%
+  }%
+}
+
+\\captionsetup[table]{
+  format=tableformat,
+  labelfont={bf,color=gray!70},
+  textfont={it,color=black!80},
+  labelsep=period,
+  justification=centering,
+  skip=10pt,
+  position=top
+}
+% ===================================================================
+
 % ---- 标题格式设置（KOMA-Script 原生） ----
 % 设置编号深度：只有 subsubsection 及以下有编号
 \\setcounter{secnumdepth}{5}
-\\setcounter{tocdepth}{3}
+\\setcounter{tocdepth}{2}
 
 % ===================================================================
 % ===  章节装饰：专家优化的视觉层次系统                              ===
@@ -745,38 +743,46 @@
 \\setkomafont{section}{\\sffamily\\bfseries\\huge\\color{black!90}}
 \\RedeclareSectionCommand[
   beforeskip=2.5em,
-  afterskip=1em,
+  afterskip=1.25em,
   runin=false
 ]{section}
 
-% 一级标题装饰：左侧蓝色竖条
-\\renewcommand{\\sectionlinesformat}[4]{%
-  \\hspace*{-1em}{\\color{blue!70}\\rule{3pt}{1.2em}}\\hspace{0.5em}#3#4%
-}
-
-% 二级标题：无编号，蓝色方块装饰
+% 二级标题：无编号，蓝色竖条装饰
 \\setkomafont{subsection}{\\sffamily\\bfseries\\LARGE\\color{blue!85}}
 \\RedeclareSectionCommand[
   beforeskip=1.8em,
-  afterskip=0.7em
+  afterskip=0.9em
 ]{subsection}
-
-% 二级标题装饰：蓝色方块
-\\renewcommand{\\subsectionformat}{%
-  {\\color{blue!85}\\rule{0.6em}{0.6em}}\\hspace{0.4em}%
-}
 
 % 三级标题：有编号，常规字重
 \\setkomafont{subsubsection}{\\sffamily\\mdseries\\Large\\color{blue!60}}
 \\RedeclareSectionCommand[
   beforeskip=1.2em,
-  afterskip=0.5em
+  afterskip=0.6em
 ]{subsubsection}
+
+% 统一的标题装饰：竖条系统
+\\makeatletter
+\\renewcommand{\\sectionlinesformat}[4]{%
+  \\@hangfrom{%
+    \\Ifstr{#1}{section}{%
+      % 一级标题：4pt宽、1.5em高的蓝色竖条
+      \\hspace*{-0.8em}{\\color{blue!70}\\rule{4pt}{1.5em}}\\hspace{0.8em}#3%
+    }{%
+      \\Ifstr{#1}{subsection}{%
+        % 二级标题：4pt宽、0.9em高的浅蓝色竖条
+        \\hspace*{-0.8em}{\\color{blue!50}\\rule{4pt}{0.9em}}\\hspace{0.8em}#3%
+      }{%
+        % 三级及以下：无装饰
+        #3%
+      }%
+    }%
+  }#4%
+}
+\\makeatother
 
 % ---- 目录美化（KOMA-Script 原生） ----
 \\setkomafont{sectionentry}{\\sffamily\\bfseries}
-\\setkomafont{subsectionentry}{\\sffamily}
-\\setkomafont{subsubsectionentry}{\\small}
 
 % 目录标题居中（双重保险：在文档开始时再次设置）
 \\AtBeginDocument{%
@@ -789,15 +795,11 @@
 ]{section}
 
 % 目录项间距
-\\RedeclareSectionCommands[
-  tocdynskip=0.8em
-]{section}
-\\RedeclareSectionCommands[
-  tocdynskip=0.3em
-]{subsection}
-\\RedeclareSectionCommands[
-  tocdynskip=0.2em
-]{subsubsection}
+% 注意：tocdynskip 选项在新版 KOMA-Script 中已移除或更改
+% 如需调整目录间距，使用 tocindent 或其他有效选项
+% \\RedeclareSectionCommands[tocdynskip=0.8em]{section}
+% \\RedeclareSectionCommands[tocdynskip=0.3em]{subsection}
+% \\RedeclareSectionCommands[tocdynskip=0.2em]{subsubsection}
 
 % ---- 图片限制：高度不超过页面的 75% ----
 \\setkeys{Gin}{width=\\linewidth,height=0.75\\textheight,keepaspectratio}
@@ -805,21 +807,24 @@
 % ---- 重定义 maketitle 为自定义封面 ----
 \\makeatletter
 \\renewcommand{\\maketitle}{%
-  \makecover%
-  \pagenumbering{roman}%
+  \\makecover%
+  \\pagenumbering{roman}%
   % 在标题设置后配置页眉页脚（添加宽度约束防止溢出）
-  \clearpairofpagestyles%
-  \ihead{\parbox[t]{0.4\textwidth}{\raggedright\leftmark}}%
-  \chead{}%
-  \ohead{\parbox[t]{0.4\textwidth}{\raggedleft\@title}}%
-  \ifoot{\parbox[t]{0.3\textwidth}{\raggedright\@author}}%
-  \cfoot{\pagemark}%
-  \ofoot{\parbox[t]{0.3\textwidth}{\raggedleft\@date}}%
+  \\clearpairofpagestyles%
+  \\ihead{\\parbox[t]{0.4\\textwidth}{\\raggedright\\leftmark}}%
+  \\chead{}%
+  \\ohead{\\parbox[t]{0.4\\textwidth}{\\raggedleft\\@title}}%
+  \\ifoot{\\parbox[t]{0.3\\textwidth}{\\raggedright\\@author}}%
+  \\cfoot{\\pagemark}%
+  \\ofoot{\\parbox[t]{0.3\\textwidth}{\\raggedleft\\@date}}%
+  % 注意：不在这里调用 \\tableofcontents，让 Org-mode 自动插入
+  % 页码切换在 \\AfterTOCHead 中处理
 }
 \\makeatother
 
-% ---- 目录页样式：只显示页码，不显示页眉页脚 ----
-\\AfterTOCHead{\\thispagestyle{plain}\\pagestyle{plain}}
+% ---- 目录页样式和页码切换 ----
+% 目录结束后切换到阿拉伯数字页码并启用页眉页脚
+\\AfterTOCHead{\\clearpage\\pagenumbering{arabic}\\pagestyle{scrheadings}}
 
 % ---- 页码编号方案 ----
 % 封面后使用罗马数字（i, ii, iii...）用于目录
