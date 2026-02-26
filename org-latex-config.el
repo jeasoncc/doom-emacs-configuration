@@ -79,7 +79,22 @@
 \\makeatother
 
 % ---- 基础宏包 ----
-\\usepackage[UTF8]{ctex}     % 中文支持，UTF8 编码（会自动加载 fontspec）
+\\usepackage[UTF8,scheme=chinese]{ctex}     % 中文支持，UTF8 编码，中文排版方案
+
+% 强制设置中文环境和名称
+\\ctexset{
+  contentsname = {目录},
+  listfigurename = {插图目录},
+  listtablename = {表格目录},
+  figurename = {图},
+  tablename = {表},
+  abstractname = {摘要},
+  indexname = {索引},
+  appendixname = {附录},
+  proofname = {证明},
+  bibname = {参考文献}
+}
+
 \\usepackage{fontawesome5}
 \\usepackage{amsmath,amsfonts,amssymb}
 \\usepackage[table]{xcolor}  % 一次性加载 xcolor 并启用 table 选项
@@ -96,6 +111,10 @@
 % 当前配置为西式。如需中式，改为：\\setlength{\\parskip}{0pt} 和 \\setlength{\\parindent}{2em}
 \\setlength{\\parskip}{0.6em}
 \\setlength{\\parindent}{0pt}
+
+% 中文文档行距优化
+\\linespread{1.3}
+\\selectfont
 
 % ---- PDF 元数据语言设置 ----
 % 说明：设置 PDF 文档语言为中文，影响 PDF 阅读器的文本提取和屏幕阅读器
@@ -148,17 +167,49 @@
 \\usepackage{makecell}
 % 注意：xcolor[table] 已在前面加载，此处不再重复
 
-\\renewcommand{\\arraystretch}{1.25}
-\\renewcommand{\\tabularxcolumn}[1]{>{\\small}m{#1}}
-\\newcolumntype{Y}{>{\\centering\\arraybackslash}X}
+% 基础表格样式
+\\renewcommand{\\arraystretch}{1.25}                    % 行高拉伸
+\\renewcommand{\\tabularxcolumn}[1]{>{\\small}m{#1}}   % X列基础定义
+
+% ============================================================
+% 自动换行列类型定义（解决内容溢出问题）
+% ============================================================
+% 基于tabularx的X列，自动分配宽度并支持换行
+\\newcolumntype{L}{>{\\raggedright\\arraybackslash}X}   % 左对齐，自动换行
+\\newcolumntype{C}{>{\\centering\\arraybackslash}X}     % 居中，自动换行
+\\newcolumntype{R}{>{\\raggedleft\\arraybackslash}X}    % 右对齐，自动换行
+\\newcolumntype{Y}{>{\\centering\\arraybackslash}X}     % 向后兼容（同C）
+
+% 固定宽度换行列（需要时使用）
+\\newcolumntype{P}[1]{>{\\raggedright\\arraybackslash}p{#1}}  % 左对齐，固定宽度
+\\newcolumntype{M}[1]{>{\\centering\\arraybackslash}m{#1}}    % 居中，固定宽度
+\\newcolumntype{B}[1]{>{\\raggedleft\\arraybackslash}b{#1}}   % 右对齐，固定宽度
+
+% 表格颜色定义
 \\definecolor{HeaderGray}{rgb}{0.9,0.9,0.9}
 \\newcommand{\\grayhead}{\\rowcolor{HeaderGray}}
 \\rowcolors{2}{gray!5}{white}
+
+% prettytable环境：自动美化表格
 \\newenvironment{prettytable}[1][]{
   \\rowcolors{2}{gray!5}{white}
   \\renewcommand{\\arraystretch}{1.25}
   \\tabularx{\\linewidth}{#1}
 }{\\endtabularx}
+
+% ============================================================
+% 使用说明（注释）
+% ============================================================
+% 在org-mode中使用：
+% #+ATTR_LATEX: :environment tabularx :width \\linewidth :align LCC
+% | 长文本列 | 短列 | 短列 |
+%
+% 列类型说明：
+% L = 左对齐+自动换行    适用于：描述、长文本
+% C = 居中+自动换行      适用于：标题、需要居中的长文本
+% R = 右对齐+自动换行    适用于：数字、金额
+% l/c/r = 不换行         适用于：确定很短的内容
+% ============================================================
 
 % ---- 封面设计：全页背景图 + 底部黑色方框 ----
 \\usepackage{graphicx}
@@ -673,8 +724,8 @@
 \\usepackage{subcaption}
 
 % ---- 标题格式设置（KOMA-Script 原生） ----
-% 设置编号深度：只有 subsubsection 及以下有编号
-\\setcounter{secnumdepth}{5}
+% 设置编号深度：所有标题都无编号
+\\setcounter{secnumdepth}{-1}
 \\setcounter{tocdepth}{3}
 
 % ===================================================================
@@ -682,13 +733,10 @@
 % ===================================================================
 % 说明：一级标题左侧竖条、二级标题方块、三级标题无装饰
 % 字号：huge → LARGE → Large，颜色：black!90 → blue!85 → blue!60
+% 修复：使用条件判断区分不同级别，使用\\llap实现左对齐装饰
 
-% 一级和二级标题无编号，三级起有编号（连续编号，不重置）
-\\renewcommand{\\thesection}{}
-\\renewcommand{\\thesubsection}{}
-\\renewcommand{\\thesubsubsection}{\\arabic{subsubsection}}
-\\renewcommand{\\theparagraph}{\\thesubsubsection.\\arabic{paragraph}}
-\\renewcommand{\\thesubparagraph}{\\theparagraph.\\arabic{subparagraph}}
+% 需要 etoolbox 包来使用 \\ifstr 条件判断
+\\usepackage{etoolbox}
 
 % 一级标题：无编号，左侧蓝色竖条装饰
 \\setkomafont{section}{\\sffamily\\bfseries\\huge\\color{black!90}}
@@ -698,11 +746,6 @@
   runin=false
 ]{section}
 
-% 一级标题装饰：左侧蓝色竖条
-\\renewcommand{\\sectionlinesformat}[4]{%
-  \\hspace*{-1em}{\\color{blue!70}\\rule{3pt}{1.2em}}\\hspace{0.5em}#3#4%
-}
-
 % 二级标题：无编号，蓝色方块装饰
 \\setkomafont{subsection}{\\sffamily\\bfseries\\LARGE\\color{blue!85}}
 \\RedeclareSectionCommand[
@@ -710,25 +753,38 @@
   afterskip=0.7em
 ]{subsection}
 
-% 二级标题装饰：蓝色方块
-\\renewcommand{\\subsectionformat}{%
-  {\\color{blue!85}\\rule{0.6em}{0.6em}}\\hspace{0.4em}%
-}
-
-% 三级标题：有编号，常规字重
+% 三级标题：无编号，无装饰
 \\setkomafont{subsubsection}{\\sffamily\\mdseries\\Large\\color{blue!60}}
 \\RedeclareSectionCommand[
   beforeskip=1.2em,
   afterskip=0.5em
 ]{subsubsection}
 
+% 统一的章节装饰格式（根据级别条件判断）
+\\renewcommand{\\sectionlinesformat}[4]{%
+  \\ifstr{#1}{section}{%
+    % 一级标题：左侧蓝色竖条（使用\\llap避免影响对齐）
+    \\llap{{\\color{blue!70}\\rule{3pt}{1.2em}}\\hspace{0.5em}}#3#4%
+  }{%
+    \\ifstr{#1}{subsection}{%
+      % 二级标题：蓝色方块
+      \\llap{{\\color{blue!85}\\rule{0.6em}{0.6em}}\\hspace{0.4em}}#3#4%
+    }{%
+      % 三级及以下：无装饰
+      #3#4%
+    }%
+  }%
+}
+
 % ---- 目录美化（KOMA-Script 原生） ----
 \\setkomafont{sectionentry}{\\sffamily\\bfseries}
 \\setkomafont{subsectionentry}{\\sffamily}
 \\setkomafont{subsubsectionentry}{\\small}
 
-% 目录标题居中
-\\renewcommand{\\contentsname}{目录}
+% 目录标题居中（双重保险：在文档开始时再次设置）
+\\AtBeginDocument{%
+  \\renewcommand{\\contentsname}{目录}%
+}
 \\RedeclareSectionCommand[
   beforeskip=0pt,
   afterskip=1em,
@@ -773,17 +829,10 @@
 % 正文开始时切换为阿拉伯数字（1, 2, 3...）
 \\newcommand{\\mainmatter}{\\clearpage\\pagenumbering{arabic}\\pagestyle{scrheadings}}
 
-% ---- 自动化 mainmatter：第一个 section 自动切换页码 ----
-\\makeatletter
-\\let\\oldsection\\section
-\\renewcommand{\\section}{%
-  \\@ifundefined{mainmattercalled}{%
-    \\mainmatter%
-    \\global\\let\\mainmattercalled\\relax%
-  }{}%
-  \\oldsection
-}
-\\makeatother"
+% ---- 自动化 mainmatter：目录后自动切换页码 ----
+% 修复：在目录后立即切换页码，而不是等到第一个section
+% 这样可以确保目录页码正确记录到.toc文件中
+\\appto\\tableofcontents{\\mainmatter}"
            ("\\section{%s}" . "\\addsec{%s}")
            ("\\subsection{%s}" . "\\addsubsec{%s}")
            ("\\subsubsection{%s}" . "\\subsubsection*{%s}")
