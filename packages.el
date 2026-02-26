@@ -51,3 +51,6 @@
 ;; 终端剪贴板支持
 (package! xclip)
 
+;; Mermaid 图表支持
+(package! ob-mermaid)
+

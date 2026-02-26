@@ -111,6 +111,103 @@
 ;; ============================================================
 
 ;; ============================================================
+;; PlantUML AI 集成 - 智能分析文档生成PlantUML图表
+;; ============================================================
+(load! "plantuml-ai-simple")
+
+;; PlantUML AI 快捷键绑定
+(map! :leader
+      :prefix ("n P" . "PlantUML AI")
+      :desc "Auto-detect diagram type" "a" #'plantuml-ai-simple-generate
+      :desc "Generate mindmap" "m" #'plantuml-ai-generate-mindmap
+      :desc "Generate WBS diagram" "w" #'plantuml-ai-generate-wbs
+      :desc "Generate JSON diagram" "j" #'plantuml-ai-generate-json
+      :desc "Generate object diagram" "o" #'plantuml-ai-generate-object
+      :desc "Generate sequence diagram" "s" #'plantuml-ai-generate-sequence
+      :desc "Generate activity diagram" "A" #'plantuml-ai-generate-activity
+      :desc "Generate class diagram" "c" #'plantuml-ai-generate-class
+      :desc "Generate state diagram" "t" #'plantuml-ai-generate-state
+      :desc "Generate usecase diagram" "u" #'plantuml-ai-generate-usecase)
+
+;; ============================================================
+;; Mermaid AI 集成 - 智能分析文档生成Mermaid图表
+;; ============================================================
+(load! "mermaid-ai")
+
+;; Mermaid AI 快捷键绑定
+(map! :leader
+      :prefix ("n M" . "Mermaid AI")
+      :desc "Auto-detect diagram type" "a" #'mermaid-ai-generate
+      :desc "Generate flowchart" "f" #'mermaid-ai-generate-flowchart
+      :desc "Generate sequence diagram" "s" #'mermaid-ai-generate-sequence
+      :desc "Generate class diagram" "c" #'mermaid-ai-generate-class
+      :desc "Generate state diagram" "t" #'mermaid-ai-generate-state
+      :desc "Generate ER diagram" "e" #'mermaid-ai-generate-er
+      :desc "Generate gantt chart" "g" #'mermaid-ai-generate-gantt
+      :desc "Generate pie chart" "p" #'mermaid-ai-generate-pie
+      :desc "Generate mindmap" "m" #'mermaid-ai-generate-mindmap
+      :desc "Convert to Excalidraw" "x" #'mermaid-to-excalidraw-convert-block)
+
+;; 基础 PlantUML 配置
+(after! org
+  ;; 启用 PlantUML 和 Mermaid 支持
+  (org-babel-do-load-languages
+   'org-babel-load-languages
+   '((plantuml . t)
+     (mermaid . t)))
+  
+  ;; 使用系统安装的 plantuml 命令
+  (setq org-plantuml-exec-mode 'plantuml)
+  
+  ;; 设置默认输出格式
+  (setq org-plantuml-output-type "png")
+  
+  ;; Mermaid 配置 - 使用标准 mmdc（快速可靠）
+  ;; 如需 Excalidraw 风格，使用 SPC n M x 手动转换
+  (setq ob-mermaid-cli-path (executable-find "mmdc"))
+  
+  ;; 自动显示生成的图片
+  (add-hook 'org-babel-after-execute-hook 'org-display-inline-images))
+
+;; ============================================================
+;; 剪贴板配置 - 确保 Emacs 与系统剪贴板同步
+;; ============================================================
+(setq select-enable-clipboard t          ; 启用系统剪贴板
+      select-enable-primary nil          ; 禁用 X11 primary selection（鼠标中键粘贴）
+      save-interprogram-paste-before-kill t)  ; 保存外部剪贴板内容到 kill-ring
+
+;; 确保 Evil mode 使用系统剪贴板
+(after! evil
+  (setq evil-kill-on-visual-paste nil))  ; visual mode 粘贴后不删除被替换的文本到剪贴板
+
+;; ============================================================
 ;; Org → LaTeX 导出配置
 ;; ============================================================
 (load! "org-latex-config")
+
+;; ============================================================
+;; Spiritual AI - 从当前 org-mode 文件生成核心观点和配图
+;; ============================================================
+;; 
+;; 使用方法:
+;;   1. 打开任意 org-mode 文件
+;;   2. 按 SPC n i
+;;   3. 等待 30-60 秒
+;;   4. 核心观点和配图会自动插入到文件底部
+;;
+;; 快捷键: SPC n i (与其他 AI 插件保持一致)
+;; ============================================================
+
+;; 加载插件
+(load! "~/Projects/personal/SpiritualContentAI/emacs/spiritual-ai.el")
+
+;; 配置 Python 脚本路径
+(setq spiritual-ai-python-script
+      (expand-file-name "~/Projects/personal/SpiritualContentAI/scripts/generate_from_buffer.py"))
+
+;; 配置图片宽度 (默认 400px)
+(setq spiritual-ai-image-width 400)
+
+;; 设置快捷键: SPC n i
+(map! :leader
+      :desc "Generate spiritual insights" "n i" #'spiritual-ai-generate-insights)
