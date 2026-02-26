@@ -734,22 +734,10 @@
 \\setcounter{tocdepth}{3}
 
 % ===================================================================
-% ===  章节装饰线：简约风格                                        ===
+% ===  章节装饰：专家优化的视觉层次系统                              ===
 % ===================================================================
-% 一级标题装饰：下方蓝色细线
-\\renewcommand{\\sectionlinesformat}[4]{%
-  #3#4%
-  \\vspace{0.3em}\\par\\noindent%
-  {\\color{blue!40}\\rule{\\textwidth}{0.8pt}}%
-}
-
-
-% 三级标题装饰：左侧彩色竖线标记
-\\renewcommand{\\subsubsectionformat}{%
-  \\textcolor{blue!60}{\\rule[-0.2em]{3pt}{1em}}\\hspace{0.5em}%
-  \\thesubsubsection\\autodot\\enskip%
-}
-% ===================================================================
+% 说明：一级标题左侧竖条、二级标题方块、三级标题无装饰
+% 字号：huge → LARGE → Large，颜色：black!90 → blue!85 → blue!60
 
 % 一级和二级标题无编号，三级起有编号（连续编号，不重置）
 \\renewcommand{\\thesection}{}
@@ -758,25 +746,35 @@
 \\renewcommand{\\theparagraph}{\\thesubsubsection.\\arabic{paragraph}}
 \\renewcommand{\\thesubparagraph}{\\theparagraph.\\arabic{subparagraph}}
 
-% 一级标题：无编号，下方有横线
-\setkomafont{section}{\sffamily\bfseries\LARGE\color{black!85}}
+% 一级标题：无编号，左侧蓝色竖条装饰
+\setkomafont{section}{\sffamily\bfseries\huge\color{black!90}}
 \RedeclareSectionCommand[
-  beforeskip=2em,
-  afterskip=0.6em,  % 从 1.5em 减少到 0.6em，减少下划线与文字间距
+  beforeskip=2.5em,
+  afterskip=1em,
   runin=false
 ]{section}
 
-% 二级标题：无编号，无横线
-\\setkomafont{subsection}{\\sffamily\\bfseries\\Large\\color{blue!70}}
-\\RedeclareSectionCommand[
-  beforeskip=1.5em,
-  afterskip=0.8em
+% 一级标题装饰：左侧蓝色竖条
+\renewcommand{\sectionlinesformat}[4]{%
+  \hspace*{-1em}{\color{blue!70}\rule{3pt}{1.2em}}\hspace{0.5em}#3#4%
+}
+
+% 二级标题：无编号，蓝色方块装饰
+\setkomafont{subsection}{\sffamily\bfseries\LARGE\color{blue!85}}
+\RedeclareSectionCommand[
+  beforeskip=1.8em,
+  afterskip=0.7em
 ]{subsection}
 
-% 三级标题：有编号
-\\setkomafont{subsubsection}{\\sffamily\\bfseries\\large\\color{blue!60}}
-\\RedeclareSectionCommand[
-  beforeskip=1em,
+% 二级标题装饰：蓝色方块
+\renewcommand{\subsectionformat}{%
+  {\color{blue!85}\rule{0.6em}{0.6em}}\hspace{0.4em}%
+}
+
+% 三级标题：有编号，常规字重
+\setkomafont{subsubsection}{\sffamily\mdseries\Large\color{blue!60}}
+\RedeclareSectionCommand[
+  beforeskip=1.2em,
   afterskip=0.5em
 ]{subsubsection}
 
@@ -842,8 +840,8 @@
   \\oldsection
 }
 \\makeatother"
-           ("\\section{%s}" . "\\section*{%s}")
-           ("\\subsection{%s}" . "\\subsection*{%s}")
+           ("\\section{%s}" . "\\addsec{%s}")
+           ("\\subsection{%s}" . "\\addsubsec{%s}")
            ("\\subsubsection{%s}" . "\\subsubsection*{%s}")
            ("\\paragraph{%s}" . "\\paragraph*{%s}")
            ("\\subparagraph{%s}" . "\\subparagraph*{%s}")))))
