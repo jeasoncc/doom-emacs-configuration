@@ -21,8 +21,18 @@
       '("xelatex -shell-escape -interaction nonstopmode -output-directory %o %f"
         "xelatex -shell-escape -interaction nonstopmode -output-directory %o %f"))
 
+;; ============================================================
+;; Org-mode LaTeX 导出配置
+;; ============================================================
 (after! org
-  (setq org-latex-classes
+  ;; 禁用 Org-mode 默认包加载，避免与自定义模板冲突
+  ;; 说明：我们在自定义 LaTeX 类中已经加载了所有需要的包
+  (setq org-latex-default-packages-alist nil)  ; 禁用默认包
+  (setq org-latex-packages-alist nil)          ; 清空额外包列表
+  
+  ;; 定义自定义 LaTeX 类
+  ;; 使用 add-to-list 而不是 setq，保留其他可能的 LaTeX 类
+  (add-to-list 'org-latex-classes
         '(("article"
            "\\documentclass[12pt]{scrartcl}
 
@@ -31,7 +41,7 @@
 
 % ---- 超链接美化：添加下划线和悬停效果 ----
 \\usepackage{soul}  % 用于文字装饰
-\\usepackage{ulem}  % 用于下划线
+\\usepackage[normalem]{ulem}  % 用于下划线（normalem保持\\emph为斜体）
 
 % 自定义超链接样式：带下划线的彩色链接
 \\makeatletter
@@ -63,9 +73,8 @@
 }
 
 % ---- 字体配置 ----
-% 说明：使用 fontspec 配置西文字体，ctex 会自动处理中文字体
-% 如需自定义中文字体，可使用 \\setCJKmainfont{字体名称}
-\\usepackage{fontspec}
+% 说明：ctex 在 XeLaTeX 下会自动加载 fontspec，无需显式加载
+% 直接使用 \\setmainfont 等命令配置字体即可
 
 % 西文字体配置
 \\setmainfont{TeX Gyre Termes}      % 正文使用衬线字体（类似 Times New Roman）
@@ -605,6 +614,10 @@
   \\begin{tcolorbox}[colback=gray!4,colframe=gray!40,boxrule=0.4pt,arc=3pt,
                      drop shadow=black!15,left=6pt,right=6pt,top=6pt,bottom=6pt]}
 \\AfterEndEnvironment{minted}{\\end{tcolorbox}}
+
+% ---- 超链接支持（必须在大多数包之后加载） ----
+% 说明：hyperref 应该在接近文档末尾的位置加载，但要在 caption 等包之前
+\\usepackage{hyperref}
 
 % ---- 标题格式设置（KOMA-Script 原生） ----
 % 设置编号深度：只有 subsubsection 及以下有编号
