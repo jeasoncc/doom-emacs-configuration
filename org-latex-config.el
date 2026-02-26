@@ -72,7 +72,7 @@
 % 自定义超链接样式：带下划线的彩色链接
 \\makeatletter
 \\newcommand{\\styledurl}[1]{%
-  \\href{#1}{\\textcolor{blue!70}{\\uline{#1}}}%
+  \\href{#1}{\\textcolor{blue!70}{\\\\uline{#1}}}%
 }
 \\makeatother
 
@@ -83,13 +83,13 @@
 \\usepackage{fontawesome5}
 \\usepackage{amsmath,amsfonts,amssymb}
 \\usepackage[table]{xcolor}  % 一次性加载 xcolor 并启用 table 选项
-\usepackage{geometry}
-\geometry{top=0.8in,bottom=0.8in,left=0.8in,right=0.8in}
+\\usepackage{geometry}
+\\geometry{top=0.8in,bottom=0.8in,left=0.8in,right=0.8in}
 
 % ---- 页眉页脚高度设置 ----
 % 说明：KOMA-Script 需要显式设置 headheight 以避免溢出警告
-\setlength{\headheight}{1.5\baselineskip}
-\setlength{\footskip}{2\baselineskip}
+\\setlength{\\headheight}{1.5\\baselineskip}
+\\setlength{\\footskip}{2\\baselineskip}
 
 % ---- 段落格式：西式排版（段间距，无缩进） ----
 % 说明：中文传统排版使用首行缩进，西式排版使用段间距
@@ -108,79 +108,82 @@
 % 使用 \\IfFontExistsTF 检查字体是否存在，提供回退方案
 
 % 西文正文字体（衬线）- 添加显式粗体配置
-\IfFontExistsTF{TeX Gyre Termes}{
-  \setmainfont{TeX Gyre Termes}[
+\\IfFontExistsTF{TeX Gyre Termes}{
+  \\setmainfont{TeX Gyre Termes}[
     BoldFont={TeX Gyre Termes Bold},
     ItalicFont={TeX Gyre Termes Italic},
     BoldItalicFont={TeX Gyre Termes Bold Italic}
   ]
 }{
-  \IfFontExistsTF{Liberation Serif}{
-    \setmainfont{Liberation Serif}[
+  \\IfFontExistsTF{Liberation Serif}{
+    \\setmainfont{Liberation Serif}[
       BoldFont={Liberation Serif Bold},
       ItalicFont={Liberation Serif Italic},
       BoldItalicFont={Liberation Serif Bold Italic}
     ]
-    \typeout{Warning: TeX Gyre Termes not found, using Liberation Serif}
+    \\typeout{Warning: TeX Gyre Termes not found, using Liberation Serif}
   }{
-    \setmainfont{Times New Roman}  % Windows 回退
-    \typeout{Warning: Using Times New Roman as fallback}
+    \\setmainfont{Times New Roman}  % Windows 回退
+    \\typeout{Warning: Using Times New Roman as fallback}
   }
+}
 }
 }
 
 % 西文无衬线字体 - 添加显式粗体配置
-\IfFontExistsTF{TeX Gyre Heros}{
-  \setsansfont{TeX Gyre Heros}[
+\\IfFontExistsTF{TeX Gyre Heros}{
+  \\setsansfont{TeX Gyre Heros}[
     BoldFont={TeX Gyre Heros Bold},
     ItalicFont={TeX Gyre Heros Italic},
     BoldItalicFont={TeX Gyre Heros Bold Italic}
   ]
 }{
-  \IfFontExistsTF{Liberation Sans}{
-    \setsansfont{Liberation Sans}[
+  \\IfFontExistsTF{Liberation Sans}{
+    \\setsansfont{Liberation Sans}[
       BoldFont={Liberation Sans Bold},
       ItalicFont={Liberation Sans Italic},
       BoldItalicFont={Liberation Sans Bold Italic}
     ]
   }{
-    \setsansfont{Arial}  % Windows 回退
+    \\setsansfont{Arial}  % Windows 回退
   }
+}
 }
 }
 
 % 等宽字体（用于代码）- 添加显式粗体配置
-\IfFontExistsTF{Hack Nerd Font}{
-  \setmonofont{Hack Nerd Font}[
+\\IfFontExistsTF{Hack Nerd Font}{
+  \\setmonofont{Hack Nerd Font}[
     BoldFont={Hack Nerd Font Bold},
     ItalicFont={Hack Nerd Font Italic},
     BoldItalicFont={Hack Nerd Font Bold Italic}
   ]
 }{
-  \IfFontExistsTF{DejaVu Sans Mono}{
-    \setmonofont{DejaVu Sans Mono}[
+  \\IfFontExistsTF{DejaVu Sans Mono}{
+    \\setmonofont{DejaVu Sans Mono}[
       BoldFont={DejaVu Sans Mono Bold},
       ItalicFont={DejaVu Sans Mono Oblique},
       BoldItalicFont={DejaVu Sans Mono Bold Oblique}
     ]
-    \typeout{Warning: Hack Nerd Font not found, using DejaVu Sans Mono}
+    \\typeout{Warning: Hack Nerd Font not found, using DejaVu Sans Mono}
   }{
-    \setmonofont{Courier New}  % Windows 回退
-    \typeout{Warning: Using Courier New as fallback}
+    \\setmonofont{Courier New}  % Windows 回退
+    \\typeout{Warning: Using Courier New as fallback}
   }
+}
 }
 }
 
 % 中文字体配置 - 显式配置粗体变体以确保粗体正常显示
-\setCJKmainfont{Noto Serif CJK SC}[
+\\setCJKmainfont{Noto Serif CJK SC}[
   BoldFont={Noto Serif CJK SC Bold},
   ItalicFont={Noto Serif CJK SC},
   BoldItalicFont={Noto Serif CJK SC Bold}
 ]
-\setCJKsansfont{Noto Sans CJK SC}[
+\\setCJKsansfont{Noto Sans CJK SC}[
   BoldFont={Noto Sans CJK SC Bold}
 ]
-\setCJKmonofont{Noto Sans Mono CJK SC}[
+\\setCJKmonofont{Noto Sans Mono CJK SC}[
   BoldFont={Noto Sans Mono CJK SC Bold}
 ]
 
@@ -747,33 +750,33 @@
 \\renewcommand{\\thesubparagraph}{\\theparagraph.\\arabic{subparagraph}}
 
 % 一级标题：无编号，左侧蓝色竖条装饰
-\setkomafont{section}{\sffamily\bfseries\huge\color{black!90}}
-\RedeclareSectionCommand[
+\\setkomafont{section}{\\sffamily\\bfseries\\huge\\color{black!90}}
+\\RedeclareSectionCommand[
   beforeskip=2.5em,
   afterskip=1em,
   runin=false
 ]{section}
 
 % 一级标题装饰：左侧蓝色竖条
-\renewcommand{\sectionlinesformat}[4]{%
-  \hspace*{-1em}{\color{blue!70}\rule{3pt}{1.2em}}\hspace{0.5em}#3#4%
+\\renewcommand{\\sectionlinesformat}[4]{%
+  \\hspace*{-1em}{\\color{blue!70}\\rule{3pt}{1.2em}}\\hspace{0.5em}#3#4%
 }
 
 % 二级标题：无编号，蓝色方块装饰
-\setkomafont{subsection}{\sffamily\bfseries\LARGE\color{blue!85}}
-\RedeclareSectionCommand[
+\\setkomafont{subsection}{\\sffamily\\bfseries\\LARGE\\color{blue!85}}
+\\RedeclareSectionCommand[
   beforeskip=1.8em,
   afterskip=0.7em
 ]{subsection}
 
 % 二级标题装饰：蓝色方块
-\renewcommand{\subsectionformat}{%
-  {\color{blue!85}\rule{0.6em}{0.6em}}\hspace{0.4em}%
+\\renewcommand{\\subsectionformat}{%
+  {\\color{blue!85}\\rule{0.6em}{0.6em}}\\hspace{0.4em}%
 }
 
 % 三级标题：有编号，常规字重
-\setkomafont{subsubsection}{\sffamily\mdseries\Large\color{blue!60}}
-\RedeclareSectionCommand[
+\\setkomafont{subsubsection}{\\sffamily\\mdseries\\Large\\color{blue!60}}
+\\RedeclareSectionCommand[
   beforeskip=1.2em,
   afterskip=0.5em
 ]{subsubsection}
