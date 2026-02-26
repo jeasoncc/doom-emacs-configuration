@@ -6,6 +6,8 @@
 
 ;;; Code:
 
+(message ">>> org-latex-config.el is being loaded <<<")
+
 ;; Org → LaTeX 导出配置：封面 + 目录 + 代码高亮 + 书签
 ;; ============================================================
 
@@ -44,13 +46,13 @@
                        :warning))))
 
 ;; 在 org-mode 加载后检查依赖
-(after! org
+(with-eval-after-load 'org
   (my/check-latex-dependencies))
 
 ;; ============================================================
 ;; Org-mode LaTeX 导出配置
 ;; ============================================================
-(after! org
+(with-eval-after-load 'ox-latex
   ;; 禁用 Org-mode 默认包加载，避免与自定义模板冲突
   ;; 说明：我们在自定义 LaTeX 类中已经加载了所有需要的包
   (setq org-latex-default-packages-alist nil)  ; 禁用默认包
@@ -59,7 +61,7 @@
   ;; 定义自定义 LaTeX 类
   ;; 使用 add-to-list 而不是 setq，保留其他可能的 LaTeX 类
   (add-to-list 'org-latex-classes
-        '(("article"
+        '("article"
            "\\documentclass[12pt]{scrartcl}
 
 % ---- hyperref 选项配置（避免与 Org mode 冲突） ----
@@ -77,9 +79,7 @@
 \\makeatother
 
 % ---- 基础宏包 ----
-\\usepackage[UTF8]{ctex}     % 中文支持，UTF8 编码
-\\usepackage{emoji}          % Arch: texlive-emoji 已自带
-\\usepackage{twemojis}
+\\usepackage[UTF8]{ctex}     % 中文支持，UTF8 编码（会自动加载 fontspec）
 \\usepackage{fontawesome5}
 \\usepackage{amsmath,amsfonts,amssymb}
 \\usepackage[table]{xcolor}  % 一次性加载 xcolor 并启用 table 选项
@@ -103,76 +103,17 @@
   pdflang={Chinese}
 }
 
-% ---- 字体配置（带回退机制） ----
-% 说明：ctex 在 XeLaTeX 下会自动加载 fontspec，无需显式加载
-% 使用 \\IfFontExistsTF 检查字体是否存在，提供回退方案
+% ---- 字体配置 ----
+% 说明：ctex 在 XeLaTeX 下会自动加载 fontspec，现在可以安全地设置字体
 
-% 西文正文字体（衬线）- 添加显式粗体配置
-\\IfFontExistsTF{TeX Gyre Termes}{
-  \\setmainfont{TeX Gyre Termes}[
-    BoldFont={TeX Gyre Termes Bold},
-    ItalicFont={TeX Gyre Termes Italic},
-    BoldItalicFont={TeX Gyre Termes Bold Italic}
-  ]
-}{
-  \\IfFontExistsTF{Liberation Serif}{
-    \\setmainfont{Liberation Serif}[
-      BoldFont={Liberation Serif Bold},
-      ItalicFont={Liberation Serif Italic},
-      BoldItalicFont={Liberation Serif Bold Italic}
-    ]
-    \\typeout{Warning: TeX Gyre Termes not found, using Liberation Serif}
-  }{
-    \\setmainfont{Times New Roman}  % Windows 回退
-    \\typeout{Warning: Using Times New Roman as fallback}
-  }
-}
-}
-}
+% 西文正文字体（衬线）
+\\setmainfont{DejaVu Serif}
 
-% 西文无衬线字体 - 添加显式粗体配置
-\\IfFontExistsTF{TeX Gyre Heros}{
-  \\setsansfont{TeX Gyre Heros}[
-    BoldFont={TeX Gyre Heros Bold},
-    ItalicFont={TeX Gyre Heros Italic},
-    BoldItalicFont={TeX Gyre Heros Bold Italic}
-  ]
-}{
-  \\IfFontExistsTF{Liberation Sans}{
-    \\setsansfont{Liberation Sans}[
-      BoldFont={Liberation Sans Bold},
-      ItalicFont={Liberation Sans Italic},
-      BoldItalicFont={Liberation Sans Bold Italic}
-    ]
-  }{
-    \\setsansfont{Arial}  % Windows 回退
-  }
-}
-}
-}
+% 西文无衬线字体
+\\setsansfont{DejaVu Sans}
 
-% 等宽字体（用于代码）- 添加显式粗体配置
-\\IfFontExistsTF{Hack Nerd Font}{
-  \\setmonofont{Hack Nerd Font}[
-    BoldFont={Hack Nerd Font Bold},
-    ItalicFont={Hack Nerd Font Italic},
-    BoldItalicFont={Hack Nerd Font Bold Italic}
-  ]
-}{
-  \\IfFontExistsTF{DejaVu Sans Mono}{
-    \\setmonofont{DejaVu Sans Mono}[
-      BoldFont={DejaVu Sans Mono Bold},
-      ItalicFont={DejaVu Sans Mono Oblique},
-      BoldItalicFont={DejaVu Sans Mono Bold Oblique}
-    ]
-    \\typeout{Warning: Hack Nerd Font not found, using DejaVu Sans Mono}
-  }{
-    \\setmonofont{Courier New}  % Windows 回退
-    \\typeout{Warning: Using Courier New as fallback}
-  }
-}
-}
-}
+% 等宽字体（用于代码）
+\\setmonofont{DejaVu Sans Mono}
 
 % 中文字体配置 - 显式配置粗体变体以确保粗体正常显示
 \\setCJKmainfont{Noto Serif CJK SC}[
@@ -847,7 +788,22 @@
            ("\\subsection{%s}" . "\\addsubsec{%s}")
            ("\\subsubsection{%s}" . "\\subsubsection*{%s}")
            ("\\paragraph{%s}" . "\\paragraph*{%s}")
-           ("\\subparagraph{%s}" . "\\subparagraph*{%s}")))))
+           ("\\subparagraph{%s}" . "\\subparagraph*{%s}")))
+
+  ;; ============================================================
+  ;; Export filter: Convert *text* to \textbf{text} in lists
+  ;; ============================================================
+  (defun my/org-latex-bold-in-lists (text backend info)
+    "Convert *text* to \\textbf{text} in LaTeX export."
+    (when (org-export-derived-backend-p backend 'latex)
+      (replace-regexp-in-string
+       "\\*\\([^*]+\\)\\*"
+       "\\\\textbf{\\1}"
+       text)))
+
+  (add-to-list 'org-export-filter-plain-list-functions
+               'my/org-latex-bold-in-lists))
+
 ;; ============================================================
 ;; minted 选项：行号更淡、背景更浅
 ;; ============================================================
@@ -880,7 +836,7 @@
 ;; ============================================================
 ;; 自定义语言映射：bun -> typescript
 ;; ============================================================
-(after! ox-latex
+(with-eval-after-load 'ox-latex
   (add-to-list 'org-latex-minted-langs '(bun "typescript")))
 
 (provide 'org-latex-config)
