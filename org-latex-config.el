@@ -83,8 +83,13 @@
 \\usepackage{fontawesome5}
 \\usepackage{amsmath,amsfonts,amssymb}
 \\usepackage[table]{xcolor}  % 一次性加载 xcolor 并启用 table 选项
-\\usepackage{geometry}
-\\geometry{top=0.8in,bottom=0.8in,left=0.8in,right=0.8in}
+\usepackage{geometry}
+\geometry{top=0.8in,bottom=0.8in,left=0.8in,right=0.8in}
+
+% ---- 页眉页脚高度设置 ----
+% 说明：KOMA-Script 需要显式设置 headheight 以避免溢出警告
+\setlength{\headheight}{1.5\baselineskip}
+\setlength{\footskip}{2\baselineskip}
 
 % ---- 段落格式：西式排版（段间距，无缩进） ----
 % 说明：中文传统排版使用首行缩进，西式排版使用段间距
@@ -102,48 +107,82 @@
 % 说明：ctex 在 XeLaTeX 下会自动加载 fontspec，无需显式加载
 % 使用 \\IfFontExistsTF 检查字体是否存在，提供回退方案
 
-% 西文正文字体（衬线）
-\\IfFontExistsTF{TeX Gyre Termes}{
-  \\setmainfont{TeX Gyre Termes}
+% 西文正文字体（衬线）- 添加显式粗体配置
+\IfFontExistsTF{TeX Gyre Termes}{
+  \setmainfont{TeX Gyre Termes}[
+    BoldFont={TeX Gyre Termes Bold},
+    ItalicFont={TeX Gyre Termes Italic},
+    BoldItalicFont={TeX Gyre Termes Bold Italic}
+  ]
 }{
-  \\IfFontExistsTF{Liberation Serif}{
-    \\setmainfont{Liberation Serif}
-    \\typeout{Warning: TeX Gyre Termes not found, using Liberation Serif}
+  \IfFontExistsTF{Liberation Serif}{
+    \setmainfont{Liberation Serif}[
+      BoldFont={Liberation Serif Bold},
+      ItalicFont={Liberation Serif Italic},
+      BoldItalicFont={Liberation Serif Bold Italic}
+    ]
+    \typeout{Warning: TeX Gyre Termes not found, using Liberation Serif}
   }{
-    \\setmainfont{Times New Roman}  % Windows 回退
-    \\typeout{Warning: Using Times New Roman as fallback}
+    \setmainfont{Times New Roman}  % Windows 回退
+    \typeout{Warning: Using Times New Roman as fallback}
   }
 }
-
-% 西文无衬线字体
-\\IfFontExistsTF{TeX Gyre Heros}{
-  \\setsansfont{TeX Gyre Heros}
-}{
-  \\IfFontExistsTF{Liberation Sans}{
-    \\setsansfont{Liberation Sans}
-  }{
-    \\setsansfont{Arial}  % Windows 回退
-  }
 }
 
-% 等宽字体（用于代码）
-\\IfFontExistsTF{Hack Nerd Font}{
-  \\setmonofont{Hack Nerd Font}
+% 西文无衬线字体 - 添加显式粗体配置
+\IfFontExistsTF{TeX Gyre Heros}{
+  \setsansfont{TeX Gyre Heros}[
+    BoldFont={TeX Gyre Heros Bold},
+    ItalicFont={TeX Gyre Heros Italic},
+    BoldItalicFont={TeX Gyre Heros Bold Italic}
+  ]
 }{
-  \\IfFontExistsTF{DejaVu Sans Mono}{
-    \\setmonofont{DejaVu Sans Mono}
-    \\typeout{Warning: Hack Nerd Font not found, using DejaVu Sans Mono}
+  \IfFontExistsTF{Liberation Sans}{
+    \setsansfont{Liberation Sans}[
+      BoldFont={Liberation Sans Bold},
+      ItalicFont={Liberation Sans Italic},
+      BoldItalicFont={Liberation Sans Bold Italic}
+    ]
   }{
-    \\setmonofont{Courier New}  % Windows 回退
-    \\typeout{Warning: Using Courier New as fallback}
+    \setsansfont{Arial}  % Windows 回退
   }
 }
+}
 
-% 中文字体配置（可选，ctex 会使用系统默认中文字体）
-% 如果需要指定特定中文字体，取消下面的注释：
-% \\setCJKmainfont{Noto Serif CJK SC}     % 中文衬线字体
-% \\setCJKsansfont{Noto Sans CJK SC}      % 中文无衬线字体
-% \\setCJKmonofont{Noto Sans Mono CJK SC} % 中文等宽字体
+% 等宽字体（用于代码）- 添加显式粗体配置
+\IfFontExistsTF{Hack Nerd Font}{
+  \setmonofont{Hack Nerd Font}[
+    BoldFont={Hack Nerd Font Bold},
+    ItalicFont={Hack Nerd Font Italic},
+    BoldItalicFont={Hack Nerd Font Bold Italic}
+  ]
+}{
+  \IfFontExistsTF{DejaVu Sans Mono}{
+    \setmonofont{DejaVu Sans Mono}[
+      BoldFont={DejaVu Sans Mono Bold},
+      ItalicFont={DejaVu Sans Mono Oblique},
+      BoldItalicFont={DejaVu Sans Mono Bold Oblique}
+    ]
+    \typeout{Warning: Hack Nerd Font not found, using DejaVu Sans Mono}
+  }{
+    \setmonofont{Courier New}  % Windows 回退
+    \typeout{Warning: Using Courier New as fallback}
+  }
+}
+}
+
+% 中文字体配置 - 显式配置粗体变体以确保粗体正常显示
+\setCJKmainfont{Noto Serif CJK SC}[
+  BoldFont={Noto Serif CJK SC Bold},
+  ItalicFont={Noto Serif CJK SC},
+  BoldItalicFont={Noto Serif CJK SC Bold}
+]
+\setCJKsansfont{Noto Sans CJK SC}[
+  BoldFont={Noto Sans CJK SC Bold}
+]
+\setCJKmonofont{Noto Sans Mono CJK SC}[
+  BoldFont={Noto Sans Mono CJK SC Bold}
+]
 
 % ---- 页眉页脚 (scrlayer-scrpage) ----
 \\usepackage{scrlayer-scrpage}
@@ -720,10 +759,10 @@
 \\renewcommand{\\thesubparagraph}{\\theparagraph.\\arabic{subparagraph}}
 
 % 一级标题：无编号，下方有横线
-\\setkomafont{section}{\\sffamily\\bfseries\\LARGE\\color{black!85}}
-\\RedeclareSectionCommand[
+\setkomafont{section}{\sffamily\bfseries\LARGE\color{black!85}}
+\RedeclareSectionCommand[
   beforeskip=2em,
-  afterskip=1.5em,
+  afterskip=0.6em,  % 从 1.5em 减少到 0.6em，减少下划线与文字间距
   runin=false
 ]{section}
 
@@ -771,16 +810,16 @@
 % ---- 重定义 maketitle 为自定义封面 ----
 \\makeatletter
 \\renewcommand{\\maketitle}{%
-  \\makecover%
-  \\pagenumbering{roman}%
-  % 在标题设置后配置页眉页脚
-  \\clearpairofpagestyles%
-  \\ihead{\\leftmark}%
-  \\chead{}%
-  \\ohead{\\@title}%
-  \\ifoot{\\@author}%
-  \\cfoot{\\pagemark}%
-  \\ofoot{\\@date}%
+  \makecover%
+  \pagenumbering{roman}%
+  % 在标题设置后配置页眉页脚（添加宽度约束防止溢出）
+  \clearpairofpagestyles%
+  \ihead{\parbox[t]{0.4\textwidth}{\raggedright\leftmark}}%
+  \chead{}%
+  \ohead{\parbox[t]{0.4\textwidth}{\raggedleft\@title}}%
+  \ifoot{\parbox[t]{0.3\textwidth}{\raggedright\@author}}%
+  \cfoot{\pagemark}%
+  \ofoot{\parbox[t]{0.3\textwidth}{\raggedleft\@date}}%
 }
 \\makeatother
 
