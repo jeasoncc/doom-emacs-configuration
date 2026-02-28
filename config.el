@@ -227,3 +227,10 @@
 ;; 设置快捷键: SPC n i
 (map! :leader
       :desc "Generate spiritual insights" "n i" #'spiritual-ai-generate-insights)
+
+;; ============================================================
+;; LaTeX PDF 导出：主题和封面配置
+;; ============================================================
+(setq my/latex-theme 'ocean)  ;; 可选：ocean, forest, sunset, lavender, monochrome, nord
+(setq my/unsplash-access-key "kO03sjoVxVzXclr41CZmtbvAkpKQX-BZxlLMMFlEKYo")
+(setq my/cover-query "nature,landscape")  ;; Unsplash 搜索关键词

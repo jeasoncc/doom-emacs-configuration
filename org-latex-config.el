@@ -18,9 +18,11 @@
 
 ;; PDF 编译命令：使用 XeLaTeX 支持中文和现代字体
 ;; -shell-escape: 允许 minted 调用 Pygments 进行代码高亮
-;; 编译两次以生成正确的目录和交叉引用
+;; 编译流程：xelatex → biber → xelatex × 2（生成正确的目录、交叉引用和参考文献）
 (setq org-latex-pdf-process
       '("xelatex -shell-escape -interaction nonstopmode -output-directory %o %f"
+        "biber %b"
+        "xelatex -shell-escape -interaction nonstopmode -output-directory %o %f"
         "xelatex -shell-escape -interaction nonstopmode -output-directory %o %f"))
 
 ;; ============================================================
@@ -65,7 +67,7 @@
            "\\documentclass[12pt]{scrartcl}
 
 % ---- hyperref 选项配置（避免与 Org mode 冲突） ----
-\\PassOptionsToPackage{colorlinks=true,linkcolor=blue!70,urlcolor=blue!70,citecolor=green!60,pdfborder={0 0 0},bookmarksnumbered,bookmarksopen}{hyperref}
+\\PassOptionsToPackage{colorlinks=true,linkcolor=ThemePrimary,urlcolor=ThemeSecondary,citecolor=ThemeAccent,pdfborder={0 0 0},bookmarksnumbered,bookmarksopen}{hyperref}
 
 % ---- 超链接美化：添加下划线和悬停效果 ----
 \\usepackage{soul}  % 用于文字装饰
@@ -74,7 +76,7 @@
 % 自定义超链接样式：带下划线的彩色链接
 \\makeatletter
 \\newcommand{\\styledurl}[1]{%
-  \\href{#1}{\\textcolor{blue!70}{\\\\uline{#1}}}%
+  \\href{#1}{\\textcolor{ThemePrimary}{\\\\uline{#1}}}%
 }
 \\makeatother
 
@@ -98,6 +100,27 @@
 \\usepackage{fontawesome5}
 \\usepackage{amsmath,amsfonts,amssymb}
 \\usepackage[table]{xcolor}  % 一次性加载 xcolor 并启用 table 选项
+
+% ============================================================
+% 主题颜色变量系统
+% ============================================================
+% 默认值（ocean 主题），通过 Elisp 注入 \\renewcommand 覆盖
+\\definecolor{ThemePrimary}{HTML}{1B3A5C}       % 深海蓝 - 一级标题、链接
+\\definecolor{ThemeSecondary}{HTML}{2E6B9E}      % 皇家蓝 - 二级标题、列表图标
+\\definecolor{ThemeAccent}{HTML}{D4A843}         % 金色 - 强调色、页码
+\\definecolor{ThemeTertiary}{HTML}{4A90B8}       % 天蓝 - 三级标题
+\\definecolor{ThemeBg}{HTML}{F8F9FA}             % 极淡灰 - 代码块/表格背景
+\\definecolor{ThemeHeaderBg}{HTML}{E8EDF2}       % 淡蓝灰 - 表头背景
+\\definecolor{ThemeQuoteBorder}{HTML}{2E6B9E}    % 引用框左边条
+\\definecolor{ThemeText}{HTML}{1A1A2E}           % 深墨色 - 正文
+\\definecolor{ThemeSubtle}{HTML}{6B7B8D}         % 灰蓝 - 页眉页脚
+\\definecolor{ThemeCoverA}{HTML}{0D1B2A}         % 封面渐变起始（深）
+\\definecolor{ThemeCoverB}{HTML}{1B3A5C}         % 封面渐变结束（浅）
+\\definecolor{ThemeHeadRule}{HTML}{D4A843}        % 页眉装饰线
+\\definecolor{ThemeFootnote}{HTML}{2E6B9E}       % 脚注颜色
+\\definecolor{ThemeTableStripe}{HTML}{F0F4F8}    % 表格斑马纹
+% ============================================================
+
 \\usepackage{geometry}
 \\geometry{top=0.8in,bottom=0.8in,left=0.8in,right=0.8in}
 
@@ -143,8 +166,6 @@
 
 % ---- 页眉页脚 (scrlayer-scrpage) ----
 \\usepackage{scrlayer-scrpage}
-\\setkomafont{pageheadfoot}{\\normalfont\\small\\color{gray}}
-\\setkomafont{pagenumber}{\\normalfont\\small}
 
 % ---- latex绘图 ----
 % ---- \\usepackage{smartdiagram}
@@ -157,6 +178,8 @@
 \\usepackage{booktabs}
 \\usepackage{array}
 \\usepackage{tabularx}
+\\usepackage{longtable}
+\\usepackage{xltabular}  % longtable + tabularx 结合体：跨页 + 自动换行
 \\usepackage{multirow}
 \\usepackage{makecell}
 % 注意：xcolor[table] 已在前面加载，此处不再重复
@@ -179,17 +202,23 @@
 \\newcolumntype{M}[1]{>{\\centering\\arraybackslash}m{#1}}    % 居中，固定宽度
 \\newcolumntype{B}[1]{>{\\raggedleft\\arraybackslash}b{#1}}   % 右对齐，固定宽度
 
-% 表格颜色定义
-\\definecolor{HeaderGray}{rgb}{0.9,0.9,0.9}
-\\newcommand{\\grayhead}{\\rowcolor{HeaderGray}}
-\\rowcolors{2}{gray!5}{white}
+% 表格颜色定义（使用主题变量）
+\\newcommand{\\grayhead}{\\rowcolor{ThemeHeaderBg}}
+\\rowcolors{2}{ThemeTableStripe}{white}
 
 % prettytable环境：自动美化表格
 \\newenvironment{prettytable}[1][]{
-  \\rowcolors{2}{gray!5}{white}
+  \\rowcolors{2}{ThemeTableStripe}{white}
   \\renewcommand{\\arraystretch}{1.25}
   \\tabularx{\\linewidth}{#1}
 }{\\endtabularx}
+
+% xltabular 跨页表格环境：支持自动换行 + 跨页 + 表头重复
+\\newenvironment{longtabularx}[1]{
+  \\rowcolors{2}{ThemeTableStripe}{white}
+  \\renewcommand{\\arraystretch}{1.25}
+  \\xltabular{\\linewidth}{#1}
+}{\\endxltabular}
 
 % ============================================================
 % 使用说明（注释）
@@ -205,10 +234,10 @@
 % l/c/r = 不换行         适用于：确定很短的内容
 % ============================================================
 
-% ---- 封面设计：全页背景图 + 底部黑色方框 ----
+% ---- 封面设计：全页背景图 + 半透明渐变遮罩 + 装饰线 ----
 \\usepackage{graphicx}
 \\usepackage{eso-pic}  % 用于添加背景图片
-\\usetikzlibrary{calc}
+\\usetikzlibrary{calc,fadings}
 
 \\makeatletter
 \\newcommand{\\makecover}{%
@@ -216,11 +245,8 @@
     \\thispagestyle{empty}
     \\newgeometry{margin=0pt}
     
-    % 背景图片（铺满整页）
     \\begin{tikzpicture}[remember picture,overlay]
-      % 检查封面图片是否存在
-      % 支持的图片格式：cover.jpg, cover.png, cover.pdf
-      % 按优先级检查：jpg > png > pdf，如果都不存在则使用渐变色背景
+      % === 背景层 ===
       \\IfFileExists{./cover.jpg}{
         \\node[inner sep=0pt] at (current page.center) {
           \\includegraphics[width=\\paperwidth,height=\\paperheight]{./cover.jpg}
@@ -236,44 +262,71 @@
               \\includegraphics[width=\\paperwidth,height=\\paperheight]{./cover.pdf}
             };
           }{
-            % 如果没有封面图片，使用渐变色背景
-            \\shade[top color=blue!30,bottom color=blue!60] 
+            % 无封面图片时：主题色渐变背景 + 装饰图案
+            \\shade[top color=ThemeCoverB,bottom color=ThemeCoverA]
               (current page.south west) rectangle (current page.north east);
+            % 装饰圆形（半透明）
+            \\fill[white,opacity=0.03] 
+              ($(current page.north east)+(-5cm,-4cm)$) circle (8cm);
+            \\fill[white,opacity=0.02] 
+              ($(current page.south west)+(3cm,6cm)$) circle (6cm);
+            \\fill[white,opacity=0.04] 
+              ($(current page.center)+(7cm,2cm)$) circle (4cm);
             \\typeout{Info: No cover image found (cover.jpg/png/pdf), using gradient background}
           }
         }
       }
       
-      % 底部黑色方框（高度为页面的 1/5）
-      \\fill[black,opacity=0.85] 
-        (current page.south west) rectangle 
-        ($(current page.south east)+(0,0.2\\paperheight)$);
+      % === 底部渐变遮罩（从透明到深色） ===
+      \\shade[top color=black!0,bottom color=black!90]
+        (current page.south west) rectangle
+        ($(current page.south east)+(0,0.38\\paperheight)$);
       
-      % 标题（白色，位于黑色框内）
+      % === 顶部轻微暗角 ===
+      \\shade[bottom color=black!0,top color=black!30]
+        ($(current page.north west)+(0,-0.08\\paperheight)$) rectangle
+        (current page.north east);
+      
+      % === 装饰线（主题强调色） ===
+      \\fill[ThemeAccent]
+        ($(current page.south west)+(0,0.28\\paperheight)$) rectangle
+        ($(current page.south west)+(\\paperwidth,0.28\\paperheight+2pt)$);
+      
+      % === 标题区域 ===
       \\node[
         text=white,
-        text width=0.85\\paperwidth,
+        text width=0.82\\paperwidth,
         align=center,
-        font=\\fontsize{32}{38}\\selectfont\\bfseries
-      ] at ($(current page.south)+(0,0.13\\paperheight)$) {
+        font=\\fontsize{34}{42}\\selectfont\\sffamily\\bfseries
+      ] at ($(current page.south)+(0,0.20\\paperheight)$) {
         \\@title
       };
       
-      % 作者（白色，位于标题下方）
+      % === 副标题装饰线 ===
+      \\fill[ThemeAccent,opacity=0.8]
+        ($(current page.south)+(-4cm,0.155\\paperheight)$) rectangle
+        ($(current page.south)+(4cm,0.155\\paperheight+1pt)$);
+      
+      % === 作者 ===
       \\node[
         text=white,
-        font=\\fontsize{16}{20}\\selectfont
-      ] at ($(current page.south)+(0,0.07\\paperheight)$) {
+        font=\\fontsize{16}{22}\\selectfont\\sffamily
+      ] at ($(current page.south)+(0,0.11\\paperheight)$) {
         \\@author
       };
       
-      % 日期（白色，位于作者下方）
+      % === 日期 ===
       \\node[
-        text=white!80,
-        font=\\fontsize{11}{13}\\selectfont
-      ] at ($(current page.south)+(0,0.03\\paperheight)$) {
+        text=white!70,
+        font=\\fontsize{11}{14}\\selectfont\\sffamily
+      ] at ($(current page.south)+(0,0.06\\paperheight)$) {
         \\@date
       };
+      
+      % === 底部装饰条 ===
+      \\fill[ThemeAccent]
+        (current page.south west) rectangle
+        ($(current page.south east)+(0,3pt)$);
     \\end{tikzpicture}
     
     \\restoregeometry
@@ -286,8 +339,8 @@
 % ===================================================================
 \\usepackage{tcolorbox}   % 彩色盒子
 \\tcbuselibrary{breakable,skins}
-\\definecolor{quoteleft}{RGB}{66,133,244} % Google 蓝
-\\definecolor{quotefill}{RGB}{245,247,250} % 极淡灰蓝背景
+\\definecolor{quoteleft}{named}{ThemeSecondary} % 主题色引用边条
+\\definecolor{quotefill}{HTML}{F5F7FA} % 极淡灰蓝背景
 
 % 重定义 quote 环境：左侧 4 pt 彩条 + 圆角 + 内边距
 \\renewenvironment{quote}{
@@ -474,45 +527,45 @@
 % ===================================================================
 \\usepackage{enumitem}
 
-% 无序列表：使用彩色图标
+% 无序列表：使用主题色图标
 \\setlist[itemize,1]{
-  label={\\textcolor{blue!70}{\\faIcon{circle}}},
+  label={\\textcolor{ThemePrimary}{\\faIcon{circle}}},
   leftmargin=2em,
   itemsep=0.3em,
   parsep=0.2em
 }
 \\setlist[itemize,2]{
-  label={\\textcolor{blue!50}{\\faIcon{angle-right}}},
+  label={\\textcolor{ThemeSecondary}{\\faIcon{angle-right}}},
   leftmargin=2.5em,
   itemsep=0.2em
 }
 \\setlist[itemize,3]{
-  label={\\textcolor{blue!30}{\\faIcon{minus}}},
+  label={\\textcolor{ThemeTertiary}{\\faIcon{minus}}},
   leftmargin=3em,
   itemsep=0.2em
 }
 
 % 有序列表：美化编号样式
 \\setlist[enumerate,1]{
-  label={\\textcolor{blue!70}{\\arabic*.}},
+  label={\\textcolor{ThemePrimary}{\\arabic*.}},
   leftmargin=2em,
   itemsep=0.3em,
   parsep=0.2em
 }
 \\setlist[enumerate,2]{
-  label={\\textcolor{blue!50}{(\\alph*)}},
+  label={\\textcolor{ThemeSecondary}{(\\alph*)}},
   leftmargin=2.5em,
   itemsep=0.2em
 }
 \\setlist[enumerate,3]{
-  label={\\textcolor{blue!30}{\\roman*.}},
+  label={\\textcolor{ThemeTertiary}{\\roman*.}},
   leftmargin=3em,
   itemsep=0.2em
 }
 
 % 描述列表：加粗标签
 \\setlist[description]{
-  font=\\bfseries\\color{blue!70},
+  font=\\bfseries\\color{ThemePrimary},
   leftmargin=2em,
   itemsep=0.3em
 }
@@ -536,14 +589,14 @@
 % ===================================================================
 % 页眉装饰线（已在 scrlayer-scrpage 中配置）
 \\KOMAoptions{headsepline=true}
-\\setkomafont{headsepline}{\\color{blue!30}}
+\\setkomafont{headsepline}{\\color{ThemeHeadRule}}
 
 % 页脚装饰线
 \\KOMAoptions{footsepline=false}
 
 % 页眉页脚文字颜色
-\\setkomafont{pageheadfoot}{\\normalfont\\small\\color{gray!70}}
-\\setkomafont{pagenumber}{\\normalfont\\small\\color{blue!70}}
+\\setkomafont{pageheadfoot}{\\normalfont\\small\\color{ThemeSubtle}}
+\\setkomafont{pagenumber}{\\normalfont\\small\\color{ThemeAccent}}
 % ===================================================================
 
 % ===================================================================
@@ -551,16 +604,16 @@
 % ===================================================================
 \\usepackage[bottom,hang]{footmisc}
 
-% 脚注编号样式：使用彩色圆圈
-\\renewcommand{\\thefootnote}{\\textcolor{blue!70}{\\arabic{footnote}}}
+% 脚注编号样式：使用主题色
+\\renewcommand{\\thefootnote}{\\textcolor{ThemeFootnote}{\\arabic{footnote}}}
 
 % 脚注文字样式：小字体，灰色
-\\renewcommand{\\footnotelayout}{\\color{gray!80}\\footnotesize}
+\\renewcommand{\\footnotelayout}{\\color{ThemeSubtle}\\footnotesize}
 
 % 脚注分隔线样式
 \\renewcommand{\\footnoterule}{%
   \\kern-3pt
-  \\textcolor{blue!30}{\\hrule width 0.4\\columnwidth height 0.4pt}
+  \\textcolor{ThemeHeadRule}{\\hrule width 0.4\\columnwidth height 0.4pt}
   \\kern2.6pt
 }
 
@@ -579,7 +632,7 @@
   {1em}                    % 下方间距
   {\\normalfont}           % 正文字体
   {}                       % 缩进
-  {\\bfseries\\color{blue!70}} % 标题字体
+  {\\bfseries\\color{ThemePrimary}} % 标题字体
   {:}                      % 标题后标点
   {0.5em}                  % 标题后空格
   {}                       % 标题格式
@@ -589,7 +642,7 @@
   {1em}
   {\\normalfont}
   {}
-  {\\bfseries\\color{green!70}}
+  {\\bfseries\\color{successleft}}
   {:}
   {0.5em}
   {}
@@ -599,7 +652,7 @@
   {1em}
   {\\normalfont}
   {}
-  {\\bfseries\\color{orange!70}}
+  {\\bfseries\\color{ThemeAccent}}
   {:}
   {0.5em}
   {}
@@ -618,7 +671,7 @@
 \\newtheorem{exercise}[theorem]{练习}
 
 % 证明环境样式
-\\renewcommand{\\qedsymbol}{\\textcolor{blue!70}{$\\blacksquare$}}
+\\renewcommand{\\qedsymbol}{\\textcolor{ThemePrimary}{$\\blacksquare$}}
 % ===================================================================
 
 % ===================================================================
@@ -627,8 +680,8 @@
 \\usepackage{marginnote}
 \\usepackage{mparhack}
 
-% 边注样式：小字体，灰色，右对齐
-\\renewcommand*{\\marginfont}{\\footnotesize\\color{gray!70}\\raggedright}
+% 边注样式：小字体，主题色，右对齐
+\\renewcommand*{\\marginfont}{\\footnotesize\\color{ThemeSubtle}\\raggedright}
 
 % 边注宽度
 \\setlength{\\marginparwidth}{3cm}
@@ -638,15 +691,15 @@
 \\newcommand{\\sidenote}[1]{%
   \\marginpar{%
     \\begin{tcolorbox}[
-      colback=blue!5,
-      colframe=blue!30,
+      colback=ThemeBg,
+      colframe=ThemeSecondary!30,
       boxrule=0.5pt,
       arc=2pt,
       left=3pt,
       right=3pt,
       top=3pt,
       bottom=3pt,
-      fontupper=\\footnotesize\\color{gray!80}
+      fontupper=\\footnotesize\\color{ThemeSubtle}
     ]
     #1
     \\end{tcolorbox}
@@ -670,9 +723,9 @@
 % \\usemintedstyle{monokai}
 % 其他可选主题：vim, tango, autumn, rainbow_dash, etc.
 
-\\renewcommand{\\theFancyVerbLine}{\\textcolor{gray!40}{\\scriptsize\\arabic{FancyVerbLine}}}
+\\renewcommand{\\theFancyVerbLine}{\\textcolor{ThemeSubtle!50}{\\scriptsize\\arabic{FancyVerbLine}}}
 \\BeforeBeginEnvironment{minted}{%
-  \\begin{tcolorbox}[colback=gray!4,colframe=gray!40,boxrule=0.4pt,arc=3pt,
+  \\begin{tcolorbox}[colback=ThemeBg,colframe=ThemeSubtle!40,boxrule=0.4pt,arc=3pt,
                      drop shadow=black!15,left=6pt,right=6pt,top=6pt,bottom=6pt]}
 \\AfterEndEnvironment{minted}{\\end{tcolorbox}}
 
@@ -686,6 +739,23 @@
 \\urlstyle{same}
 \\def\\UrlBreaks{\\do\\/\\do\\-\\do\\.\\do\\=\\do\\?\\do\\&}
 
+% ---- BibLaTeX 参考文献支持 ----
+% 说明：biblatex 必须在 hyperref 之后加载以获得正确的超链接
+% 使用 GB/T 7714-2015 中文文献标准样式
+% 如需切换样式，修改 style= 为 apa, ieee, numeric 等
+\\usepackage[backend=biber,
+            style=gb7714-2015,
+            sorting=none,
+            gbpub=false,
+            url=true,
+            doi=true,
+            gbnamefmt=lowercase]{biblatex}
+% 参考文献标题样式
+\\defbibheading{bibliography}[\\bibname]{%
+  \\addsec{#1}%
+  \\markboth{#1}{#1}%
+}
+
 % ---- 图表标题包（必须在 hyperref 之后加载） ----
 % 说明：caption 和 subcaption 在 hyperref 之后加载可避免潜在冲突
 \\usepackage{caption}
@@ -696,7 +766,7 @@
 % ===================================================================
 % 图片标题样式
 \\DeclareCaptionFormat{figureformat}{%
-  \\colorbox{blue!10}{%
+  \\colorbox{ThemeSecondary!10}{%
     \\parbox{\\dimexpr\\linewidth-2\\fboxsep\\relax}{%
       \\centering\\small#1#2#3%
     }%
@@ -705,8 +775,8 @@
 
 \\captionsetup[figure]{
   format=figureformat,
-  labelfont={bf,color=blue!70},
-  textfont={it,color=black!80},
+  labelfont={bf,color=ThemePrimary},
+  textfont={it,color=ThemeText!80},
   labelsep=period,
   justification=centering,
   skip=10pt
@@ -714,7 +784,7 @@
 
 % 表格标题样式
 \\DeclareCaptionFormat{tableformat}{%
-  \\colorbox{gray!10}{%
+  \\colorbox{ThemeHeaderBg}{%
     \\parbox{\\dimexpr\\linewidth-2\\fboxsep\\relax}{%
       \\centering\\small#1#2#3%
     }%
@@ -723,8 +793,8 @@
 
 \\captionsetup[table]{
   format=tableformat,
-  labelfont={bf,color=gray!70},
-  textfont={it,color=black!80},
+  labelfont={bf,color=ThemeSubtle},
+  textfont={it,color=ThemeText!80},
   labelsep=period,
   justification=centering,
   skip=10pt,
@@ -740,8 +810,8 @@
 % ===================================================================
 % ===  章节装饰：专家优化的视觉层次系统                              ===
 % ===================================================================
-% 说明：一级标题左侧竖条、二级标题方块、三级标题无装饰
-% 字号：huge → LARGE → Large，颜色：black!90 → blue!85 → blue!60
+% 说明：一级标题左侧竖条、二级标题竖条、三级标题无装饰
+% 字号：huge → LARGE → Large，颜色：ThemeText → ThemePrimary → ThemeSecondary
 
 % 一级和二级标题无编号，三级起有编号（连续编号，不重置）
 \\renewcommand{\\thesection}{}
@@ -751,25 +821,37 @@
 \\renewcommand{\\thesubparagraph}{\\theparagraph.\\arabic{subparagraph}}
 
 % 一级标题：无编号，左侧蓝色竖条装饰
-\\setkomafont{section}{\\sffamily\\bfseries\\huge\\color{black!90}}
+\\setkomafont{section}{\\sffamily\\bfseries\\huge\\color{ThemeText}}
 \\RedeclareSectionCommand[
   beforeskip=2.5em,
   afterskip=1.25em,
-  runin=false
+  runin=false,
+  tocindent=0pt,
+  tocnumwidth=0pt,
+  tocentryformat=\\sffamily\\bfseries,
+  tocpagenumberformat=\\sffamily\\bfseries\\color{ThemeAccent}
 ]{section}
 
 % 二级标题：无编号，蓝色竖条装饰
-\\setkomafont{subsection}{\\sffamily\\bfseries\\LARGE\\color{blue!85}}
+\\setkomafont{subsection}{\\sffamily\\bfseries\\LARGE\\color{ThemePrimary}}
 \\RedeclareSectionCommand[
   beforeskip=1.8em,
-  afterskip=0.9em
+  afterskip=0.9em,
+  tocindent=1.5em,
+  tocnumwidth=0pt,
+  tocentryformat=\\sffamily,
+  tocpagenumberformat=\\sffamily\\color{ThemeSecondary}
 ]{subsection}
 
 % 三级标题：有编号，常规字重
-\\setkomafont{subsubsection}{\\sffamily\\mdseries\\Large\\color{blue!60}}
+\\setkomafont{subsubsection}{\\sffamily\\mdseries\\Large\\color{ThemeSecondary}}
 \\RedeclareSectionCommand[
   beforeskip=1.2em,
-  afterskip=0.6em
+  afterskip=0.6em,
+  tocindent=3em,
+  tocnumwidth=2.5em,
+  tocentryformat=\\sffamily\\small,
+  tocpagenumberformat=\\sffamily\\small\\color{ThemeSubtle}
 ]{subsubsection}
 
 % 统一的标题装饰：竖条系统
@@ -777,12 +859,12 @@
 \\renewcommand{\\sectionlinesformat}[4]{%
   \\@hangfrom{%
     \\Ifstr{#1}{section}{%
-      % 一级标题：4pt宽、1.5em高的蓝色竖条
-      \\hspace*{-0.8em}{\\color{blue!70}\\rule{4pt}{1.5em}}\\hspace{0.8em}#3%
+      % 一级标题：4pt宽、1.5em高的主题色竖条
+      \\hspace*{-0.8em}{\\color{ThemePrimary}\\rule{4pt}{1.5em}}\\hspace{0.8em}#3%
     }{%
       \\Ifstr{#1}{subsection}{%
-        % 二级标题：4pt宽、0.9em高的浅蓝色竖条
-        \\hspace*{-0.8em}{\\color{blue!50}\\rule{4pt}{0.9em}}\\hspace{0.8em}#3%
+        % 二级标题：4pt宽、0.9em高的次要色竖条
+        \\hspace*{-0.8em}{\\color{ThemeSecondary}\\rule{4pt}{0.9em}}\\hspace{0.8em}#3%
       }{%
         % 三级及以下：无装饰
         #3%
@@ -792,25 +874,22 @@
 }
 \\makeatother
 
-% ---- 目录美化（KOMA-Script 原生） ----
-\\setkomafont{sectionentry}{\\sffamily\\bfseries}
+% ---- 目录美化（KOMA-Script 原生 + tocbasic） ----
+\\setkomafont{sectionentry}{\\sffamily\\bfseries\\color{ThemePrimary}}
 
-% 目录标题居中（双重保险：在文档开始时再次设置）
+% 目录标题居中，带装饰线
 \\AtBeginDocument{%
-  \\renewcommand{\\contentsname}{目录}%
+  \\renewcommand{\\contentsname}{%
+    \\hfill{\\color{ThemePrimary}\\rule{2cm}{2pt}}\\hspace{0.8em}%
+    {\\sffamily\\bfseries\\color{ThemeText} 目录}%
+    \\hspace{0.8em}{\\color{ThemePrimary}\\rule{2cm}{2pt}}\\hfill%
+  }%
 }
-\\RedeclareSectionCommand[
-  beforeskip=0pt,
-  afterskip=1em,
-  tocindent=0pt
-]{section}
 
-% 目录项间距
-% 注意：tocdynskip 选项在新版 KOMA-Script 中已移除或更改
-% 如需调整目录间距，使用 tocindent 或其他有效选项
-% \\RedeclareSectionCommands[tocdynskip=0.8em]{section}
-% \\RedeclareSectionCommands[tocdynskip=0.3em]{subsection}
-% \\RedeclareSectionCommands[tocdynskip=0.2em]{subsubsection}
+% 目录点线引导样式（使用主题色）
+\\makeatletter
+\\renewcommand{\\@dotsep}{1.5}
+\\makeatother
 
 % ---- 图片限制：高度不超过页面的 75% ----
 \\setkeys{Gin}{width=\\linewidth,height=0.75\\textheight,keepaspectratio}
@@ -879,8 +958,8 @@
 (setq org-latex-src-block-backend 'minted)
 (setq org-latex-minted-options
       '(("framesep"     "3mm")
-        ("rulecolor"    "\\color{gray!50}")
-        ("bgcolor"      "gray!4")
+        ("rulecolor"    "\\color{ThemeSubtle}")
+        ("bgcolor"      "ThemeBg")
         ("xleftmargin"  "1.4em")
         ("xrightmargin" "1.4em")
         ("baselinestretch" "1.1")
@@ -908,5 +987,216 @@
 (with-eval-after-load 'ox-latex
   (add-to-list 'org-latex-minted-langs '(bun "typescript")))
 
+;; ============================================================
+;; 主题系统：6 套精美配色方案
+;; ============================================================
+;; 使用方式：(setq my/latex-theme 'ocean)
+;; 可选主题：ocean, forest, sunset, lavender, monochrome, nord
+
+(defvar my/latex-theme 'ocean
+  "当前 LaTeX 导出主题。可选值：ocean, forest, sunset, lavender, monochrome, nord")
+
+(defvar my/latex-themes
+  '((ocean
+     . ((ThemePrimary    . "1B3A5C")    ; 深海蓝
+        (ThemeSecondary  . "2E6B9E")    ; 皇家蓝
+        (ThemeAccent     . "D4A843")    ; 金色
+        (ThemeTertiary   . "4A90B8")    ; 天蓝
+        (ThemeBg         . "F8F9FA")    ; 极淡灰
+        (ThemeHeaderBg   . "E8EDF2")    ; 淡蓝灰
+        (ThemeQuoteBorder . "2E6B9E")   ; 引用边条
+        (ThemeText       . "1A1A2E")    ; 深墨
+        (ThemeSubtle     . "6B7B8D")    ; 灰蓝
+        (ThemeCoverA     . "0D1B2A")    ; 封面渐变深
+        (ThemeCoverB     . "1B3A5C")    ; 封面渐变浅
+        (ThemeHeadRule   . "D4A843")    ; 页眉线
+        (ThemeFootnote   . "2E6B9E")    ; 脚注
+        (ThemeTableStripe . "F0F4F8"))) ; 斑马纹
+
+    (forest
+     . ((ThemePrimary    . "2D5016")    ; 深森林绿
+        (ThemeSecondary  . "4A7C2E")    ; 橄榄绿
+        (ThemeAccent     . "C17817")    ; 暖棕橙
+        (ThemeTertiary   . "6B8E4E")    ; 苔藓绿
+        (ThemeBg         . "F7F9F4")    ; 极淡绿
+        (ThemeHeaderBg   . "E8EDE2")    ; 淡绿灰
+        (ThemeQuoteBorder . "4A7C2E")
+        (ThemeText       . "1C2B12")    ; 深绿墨
+        (ThemeSubtle     . "7A8B6F")    ; 灰绿
+        (ThemeCoverA     . "1A2E0D")    ; 封面深绿
+        (ThemeCoverB     . "2D5016")
+        (ThemeHeadRule   . "C17817")
+        (ThemeFootnote   . "4A7C2E")
+        (ThemeTableStripe . "F0F4EC")))
+
+    (sunset
+     . ((ThemePrimary    . "8B2500")    ; 深红棕
+        (ThemeSecondary  . "C4541A")    ; 暖橙红
+        (ThemeAccent     . "D4943A")    ; 金橙
+        (ThemeTertiary   . "D97B4A")    ; 珊瑚橙
+        (ThemeBg         . "FDF8F4")    ; 极淡暖白
+        (ThemeHeaderBg   . "F5E6D8")    ; 淡杏色
+        (ThemeQuoteBorder . "C4541A")
+        (ThemeText       . "2C1810")    ; 深棕墨
+        (ThemeSubtle     . "8C7B6B")    ; 灰棕
+        (ThemeCoverA     . "1A0A04")    ; 封面深棕
+        (ThemeCoverB     . "8B2500")
+        (ThemeHeadRule   . "D4943A")
+        (ThemeFootnote   . "C4541A")
+        (ThemeTableStripe . "FAF0E8")))
+
+    (lavender
+     . ((ThemePrimary    . "5B2C6F")    ; 深紫罗兰
+        (ThemeSecondary  . "7D3C98")    ; 玫瑰紫
+        (ThemeAccent     . "C39BD3")    ; 淡紫粉
+        (ThemeTertiary   . "A569BD")    ; 兰花紫
+        (ThemeBg         . "FBF5FF")    ; 极淡紫
+        (ThemeHeaderBg   . "F0E4F5")    ; 淡紫灰
+        (ThemeQuoteBorder . "7D3C98")
+        (ThemeText       . "1C0F26")    ; 深紫墨
+        (ThemeSubtle     . "8B7B96")    ; 灰紫
+        (ThemeCoverA     . "1A0826")    ; 封面深紫
+        (ThemeCoverB     . "5B2C6F")
+        (ThemeHeadRule   . "C39BD3")
+        (ThemeFootnote   . "7D3C98")
+        (ThemeTableStripe . "F5EEF8")))
+
+    (monochrome
+     . ((ThemePrimary    . "1A1A1A")    ; 纯黑
+        (ThemeSecondary  . "404040")    ; 深灰
+        (ThemeAccent     . "C0392B")    ; 一点红（唯一彩色）
+        (ThemeTertiary   . "606060")    ; 中灰
+        (ThemeBg         . "FAFAFA")    ; 极淡灰
+        (ThemeHeaderBg   . "EEEEEE")    ; 浅灰
+        (ThemeQuoteBorder . "404040")
+        (ThemeText       . "111111")    ; 近黑
+        (ThemeSubtle     . "888888")    ; 灰
+        (ThemeCoverA     . "000000")    ; 纯黑
+        (ThemeCoverB     . "333333")
+        (ThemeHeadRule   . "C0392B")
+        (ThemeFootnote   . "404040")
+        (ThemeTableStripe . "F5F5F5")))
+
+    (nord
+     . ((ThemePrimary    . "2E3440")    ; Nord Polar Night
+        (ThemeSecondary  . "5E81AC")    ; Nord Frost Blue
+        (ThemeAccent     . "EBCB8B")    ; Nord Aurora Yellow
+        (ThemeTertiary   . "81A1C1")    ; Nord Frost Light
+        (ThemeBg         . "ECEFF4")    ; Nord Snow Storm
+        (ThemeHeaderBg   . "D8DEE9")    ; Nord Snow Storm 2
+        (ThemeQuoteBorder . "5E81AC")
+        (ThemeText       . "2E3440")    ; Nord Polar Night
+        (ThemeSubtle     . "4C566A")    ; Nord Polar Night 3
+        (ThemeCoverA     . "2E3440")
+        (ThemeCoverB     . "3B4252")
+        (ThemeHeadRule   . "EBCB8B")
+        (ThemeFootnote   . "5E81AC")
+        (ThemeTableStripe . "E5E9F0"))))
+  "LaTeX 主题配色方案定义。每个主题包含完整的颜色变量映射。")
+
+(defun my/latex-theme-header ()
+  "根据 `my/latex-theme` 生成 LaTeX 颜色覆盖命令。"
+  (let* ((theme-name my/latex-theme)
+         (colors (cdr (assq theme-name my/latex-themes))))
+    (if (null colors)
+        (progn
+          (message "Warning: 未知主题 '%s'，使用默认 ocean" theme-name)
+          "")
+      (mapconcat
+       (lambda (pair)
+         (format "\\definecolor{%s}{HTML}{%s}" (car pair) (cdr pair)))
+       colors
+       "\n"))))
+
+(defun my/inject-latex-theme (backend)
+  "在 LaTeX 导出前注入主题颜色定义。"
+  (when (org-export-derived-backend-p backend 'latex)
+    (let ((theme-header (my/latex-theme-header)))
+      (when (> (length theme-header) 0)
+        (save-excursion
+          (goto-char (point-min))
+          ;; 在文件头部插入 LATEX_HEADER 行
+          (if (re-search-forward "^#\\+LATEX_CLASS:" nil t)
+              (progn (end-of-line) (insert "\n"))
+            (goto-char (point-min)))
+          (dolist (line (split-string theme-header "\n"))
+            (insert (format "#+LATEX_HEADER: %s\n" line))))))))
+
+(add-hook 'org-export-before-processing-functions #'my/inject-latex-theme)
+
+;; ============================================================
+;; 封面图片自动获取系统
+;; ============================================================
+;; Unsplash API + 本地目录 fallback
+;; 使用方式：导出前自动调用，或手动 M-x my/fetch-cover-image
+
+(defvar my/cover-query "nature,landscape"
+  "Unsplash 搜索关键词。可在 config.el 中自定义。")
+
+(defvar my/cover-local-dir "~/Pictures/covers/"
+  "本地封面图片目录，作为 Unsplash 不可用时的 fallback。")
+
+(defvar my/unsplash-access-key nil
+  "Unsplash API Access Key。设置后启用在线封面获取。
+获取方式：https://unsplash.com/developers 注册应用。
+设置方式：(setq my/unsplash-access-key \"your-key-here\")")
+
+(defun my/fetch-unsplash-cover (dest-path query)
+  "从 Unsplash 下载随机图片到 DEST-PATH，搜索关键词为 QUERY。"
+  (when my/unsplash-access-key
+    (let* ((url (format "https://api.unsplash.com/photos/random?query=%s&orientation=landscape&w=2400&h=1600"
+                        (url-hexify-string query)))
+           (url-request-extra-headers
+            `(("Authorization" . ,(format "Client-ID %s" my/unsplash-access-key))
+              ("Accept" . "application/json")))
+           (url-request-method "GET"))
+      (condition-case err
+          (with-current-buffer (url-retrieve-synchronously url t nil 10)
+            (goto-char (point-min))
+            (when (re-search-forward "\n\n" nil t)
+              (let* ((json-object-type 'alist)
+                     (json-array-type 'list)
+                     (data (json-read))
+                     (download-url (alist-get 'full (alist-get 'urls data))))
+                (when download-url
+                  ;; 下载实际图片
+                  (let ((img-buf (url-retrieve-synchronously download-url t nil 30)))
+                    (when img-buf
+                      (with-current-buffer img-buf
+                        (goto-char (point-min))
+                        (when (re-search-forward "\n\n" nil t)
+                          (let ((coding-system-for-write 'binary))
+                            (write-region (point) (point-max) dest-path nil 'silent))
+                          (message "封面图片已从 Unsplash 下载: %s" dest-path)
+                          t))))))))
+        (error
+         (message "Unsplash 下载失败: %s" (error-message-string err))
+         nil)))))
+
+(defun my/pick-local-cover (dest-path)
+  "从本地目录随机选取一张图片复制到 DEST-PATH。"
+  (let* ((dir (expand-file-name my/cover-local-dir))
+         (files (when (file-directory-p dir)
+                  (directory-files dir t "\\.\\(jpg\\|jpeg\\|png\\|pdf\\)$"))))
+    (when files
+      (let ((chosen (nth (random (length files)) files)))
+        (copy-file chosen dest-path t)
+        (message "封面图片已从本地选取: %s" chosen)
+        t))))
+
+(defun my/fetch-cover-image ()
+  "获取封面图片：优先 Unsplash，fallback 到本地目录。"
+  (interactive)
+  (let ((dest (expand-file-name "cover.jpg" default-directory)))
+    (unless (or (my/fetch-unsplash-cover dest my/cover-query)
+                (my/pick-local-cover dest))
+      (message "未能获取封面图片，将使用主题渐变色背景"))))
+
+(defun my/auto-fetch-cover (backend)
+  "导出前自动获取封面图片。"
+  (when (org-export-derived-backend-p backend 'latex)
+    (my/fetch-cover-image)))
+
+(add-hook 'org-export-before-processing-functions #'my/auto-fetch-cover)
+
 (provide 'org-latex-config)
-;;; org-latex-config.el ends here

@@ -1,54 +1,28 @@
-#+TITLE: LaTeX模板修复测试文档
+#+TITLE: LaTeX 模板完整功能测试
 #+AUTHOR: 测试作者
-#+DATE: 2026-02-26
+#+DATE: 2026-02-28
 #+OPTIONS: toc:t num:t
 #+LATEX_CLASS: article
 
-* 第一章：测试一级标题
+* 第一章：主题系统测试
 
-这是第一章的内容。请检查：
-- 一级标题前面应该只有一条蓝色竖线
-- 竖线应该与这段正文的左边对齐
-- 标题不应该有编号（如"1"）
+本文档用于测试优化后的 LaTeX 模板所有功能。当前使用的主题由 Elisp 变量 =my/latex-theme= 控制。
 
-** 第一节：测试二级标题
+可选主题：ocean、forest、sunset、lavender、monochrome、nord。
 
-这是第一节的内容。请检查：
-- 二级标题前面应该只有一个蓝色方块
-- 不应该同时有竖线和方块
-- 标题不应该有编号（如"1.1"）
+** 颜色层次测试
 
-*** 第一小节：测试三级标题
+一级标题应使用 ThemeText 颜色 + ThemePrimary 竖条装饰。
 
-这是第一小节的内容。请检查：
-- 三级标题前面不应该有任何装饰（无竖线、无方块）
-- 标题不应该有编号（如"1.1.1"）
-- 只有标题文字和颜色
+二级标题应使用 ThemePrimary 颜色 + ThemeSecondary 竖条装饰。
 
-* 第二章：测试目录和页码
+*** 三级标题测试
 
-这是第二章的内容。
+三级标题应使用 ThemeSecondary 颜色，无装饰。
 
-** 目录测试要点
+* 第二章：表格功能测试
 
-请检查PDF的前几页：
-1. 封面应该没有页码
-2. 目录页应该显示"目录"（不是"Content"或"Contents"）
-3. 目录页的页码应该是罗马数字：i, ii, iii...
-4. 目录中列出的各章节页码应该正确（不是都显示为1）
-5. 正文从第一章开始应该使用阿拉伯数字：1, 2, 3...
-
-** 更多内容填充
-
-这段内容用来确保文档有足够的页数，以便测试页码是否正确。
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-
-* 第三章：测试表格自动换行
-
-** 表格测试1：长文本自动换行
-
-下面的表格第一列有很长的文字，应该自动换行而不是溢出页面：
+** 短表格：tabularx 自动换行
 
 #+ATTR_LATEX: :environment tabularx :width \linewidth :align LCC
 | 描述（长文本列） | 状态 | 数量 |
@@ -57,7 +31,17 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor i
 | 另一段长文字内容，继续测试换行功能。这个功能对于包含大量文字描述的表格非常重要。 | 进行中 | 50 |
 | 第三行测试数据 | 待开始 | 0 |
 
-** 表格测试2：不同对齐方式
+** 长表格：xltabular 跨页测试
+
+使用 =longtabularx= 环境的表格可以自动跨页，并在每页重复表头。
+
+在 org-mode 中使用方式：
+
+#+begin_example
+#+ATTR_LATEX: :environment longtabularx :width \linewidth :align LCR
+#+end_example
+
+** 不同对齐方式
 
 #+ATTR_LATEX: :environment tabularx :width \linewidth :align LCR
 | 左对齐长文本 | 居中文本 | 右对齐数字 |
@@ -65,33 +49,161 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor i
 | 这段文字应该左对齐并且可以自动换行，适合用于描述性内容 | 居中显示 | 12345.67 |
 | 继续测试左对齐的长文本换行效果 | 状态 | 999.99 |
 
-* 第四章：更多内容
+* 第三章：Admonition 框测试
 
-** 第四节
+** 信息框
 
-这是第四节的内容，用来增加页数。
+#+begin_info
+这是一个信息提示框，使用蓝色左边条和淡蓝背景。适合用于补充说明。
+#+end_info
 
-** 第五节
+** 备注框
 
-这是第五节的内容。
+#+begin_note
+NOTE: 这是一个备注框，使用灰色左边条和淡黄背景。
+#+end_note
 
-*** 第五小节
+** 警告框
 
-三级标题测试。
+#+begin_warning
+WARNING: 这是一个警告框，使用橙色左边条和淡橙背景。
+#+end_warning
 
-* 第五章：最后一章
+** 危险框
 
-这是最后一章，用来确保目录中有足够的条目来测试页码。
+#+begin_danger
+DANGER: 这是一个危险框，使用红色左边条和淡红背景。
+#+end_danger
 
-** 结束语
+** 成功框
 
-测试完成。请检查以下项目：
+#+begin_success
+SUCCESS: 操作已成功完成。
+#+end_success
 
-1. [ ] 一级标题只有蓝色竖线，与正文左对齐
-2. [ ] 二级标题只有蓝色方块，没有竖线
-3. [ ] 三级标题没有编号，没有装饰
-4. [ ] 目录标题显示"目录"
-5. [ ] 目录使用罗马数字页码
-6. [ ] 目录中的页码正确（不是都显示1）
-7. [ ] 正文使用阿拉伯数字页码
+** 提示框
+
+#+begin_tip
+TIP: 这是一个小提示，使用紫色左边条。
+#+end_tip
+
+** 重要框
+
+#+begin_important
+IMPORTANT: 这是一个重要提示，使用青色左边条。
+#+end_important
+
+** 引用块
+
+#+begin_quote
+"代码是写给人看的，顺便能在机器上运行。" — Harold Abelson
+#+end_quote
+
+* 第四章：代码高亮测试
+
+** TypeScript 代码
+
+#+begin_src typescript
+interface User {
+  id: number;
+  name: string;
+  email: string;
+}
+
+async function fetchUser(id: number): Promise<User> {
+  const response = await fetch(`/api/users/${id}`);
+  if (!response.ok) {
+    throw new Error(`Failed to fetch user: ${response.statusText}`);
+  }
+  return response.json();
+}
+
+// 使用示例
+const user = await fetchUser(42);
+console.log(`Hello, ${user.name}!`);
+#+end_src
+
+** Python 代码
+
+#+begin_src python
+from dataclasses import dataclass
+from typing import Optional
+
+@dataclass
+class Config:
+    """应用配置类"""
+    host: str = "localhost"
+    port: int = 8080
+    debug: bool = False
+    secret: Optional[str] = None
+
+    def validate(self) -> bool:
+        if self.port < 0 or self.port > 65535:
+            raise ValueError(f"无效端口: {self.port}")
+        return True
+
+config = Config(host="0.0.0.0", port=3000, debug=True)
+config.validate()
+#+end_src
+
+* 第五章：列表样式测试
+
+** 无序列表
+
+- 第一级列表项，使用主题色圆点
+  - 第二级列表项，使用箭头图标
+    - 第三级列表项，使用横线图标
+- 另一个一级项目
+  - 嵌套项目
+
+** 有序列表
+
+1. 第一步：安装依赖
+   a. 安装 TeX Live
+   b. 安装 Pygments
+2. 第二步：配置 Doom Emacs
+3. 第三步：导出 PDF
+
+** 描述列表
+
+- LaTeX :: 专业排版系统
+- Org-mode :: Emacs 中的文档组织工具
+- TikZ :: LaTeX 绘图宏包
+
+* 第六章：数学公式测试
+
+欧拉公式是数学中最优美的公式之一：
+
+\begin{equation}
+e^{i\pi} + 1 = 0
+\end{equation}
+
+高斯积分：
+
+\begin{equation}
+\int_{-\infty}^{\infty} e^{-x^2} dx = \sqrt{\pi}
+\end{equation}
+
+* 第七章：脚注和链接测试
+
+这是一段包含脚注的文字[fn:1]。Org-mode 是一个强大的工具[fn:2]。
+
+访问 [[https://orgmode.org][Org-mode 官网]] 了解更多信息。
+
+[fn:1] 这是第一个脚注，测试脚注样式。
+[fn:2] 这是第二个脚注，测试脚注编号颜色。
+
+* 第八章：封面和目录检查清单
+
+请检查以下项目：
+
+1. [ ] 封面使用主题渐变色或背景图片
+2. [ ] 封面标题区域有半透明渐变遮罩
+3. [ ] 封面有金色装饰线
+4. [ ] 目录标题居中，带装饰线
+5. [ ] 目录页码使用主题强调色
+6. [ ] 页眉有主题色装饰线
+7. [ ] 页脚显示作者、页码、日期
 8. [ ] 表格长文本自动换行，不溢出
+9. [ ] 代码块有圆角阴影框
+10. [ ] 所有颜色协调统一
