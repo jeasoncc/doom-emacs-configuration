@@ -912,26 +912,19 @@
 }
 \\makeatother
 
-% ---- 目录页样式和页码切换 ----
-% 目录结束后切换到阿拉伯数字页码并启用页眉页脚
-\\AfterTOCHead{\\clearpage\\pagenumbering{arabic}\\pagestyle{scrheadings}}
+% ---- 目录页样式 ----
+% 重定义 \\tableofcontents：目录结束后自动切换到阿拉伯页码
+\\let\\origtableofcontents\\tableofcontents
+\\renewcommand{\\tableofcontents}{%
+  \\pagestyle{scrheadings}%
+  \\origtableofcontents%
+  \\clearpage%
+  \\pagenumbering{arabic}%
+}
 
 % ---- 页码编号方案 ----
 % 封面后使用罗马数字（i, ii, iii...）用于目录
-% 正文开始时切换为阿拉伯数字（1, 2, 3...）
-\\newcommand{\\mainmatter}{\\clearpage\\pagenumbering{arabic}\\pagestyle{scrheadings}}
-
-% ---- 自动化 mainmatter：第一个 section 自动切换页码 ----
-\\makeatletter
-\\let\\oldsection\\section
-\\renewcommand{\\section}{%
-  \\@ifundefined{mainmattercalled}{%
-    \\mainmatter%
-    \\global\\let\\mainmattercalled\\relax%
-  }{}%
-  \\oldsection
-}
-\\makeatother"
+% 正文开始时切换为阿拉伯数字（1, 2, 3...）"
            ("\\section{%s}" . "\\addsec{%s}")
            ("\\subsection{%s}" . "\\addsubsec{%s}")
            ("\\subsubsection{%s}" . "\\subsubsection*{%s}")
@@ -1144,7 +1137,7 @@
 (defun my/fetch-unsplash-cover (dest-path query)
   "从 Unsplash 下载随机图片到 DEST-PATH，搜索关键词为 QUERY。"
   (when my/unsplash-access-key
-    (let* ((url (format "https://api.unsplash.com/photos/random?query=%s&orientation=landscape&w=2400&h=1600"
+    (let* ((url (format "https://api.unsplash.com/photos/random?query=%s&orientation=portrait&w=1600&h=2400"
                         (url-hexify-string query)))
            (url-request-extra-headers
             `(("Authorization" . ,(format "Client-ID %s" my/unsplash-access-key))
