@@ -234,3 +234,10 @@
 (setq my/latex-theme 'ocean)  ;; 可选：ocean, forest, sunset, lavender, monochrome, nord
 (setq my/unsplash-access-key "kO03sjoVxVzXclr41CZmtbvAkpKQX-BZxlLMMFlEKYo")
 (setq my/cover-query "nature,landscape")  ;; Unsplash 搜索关键词
+
+;; 快捷键：SPC m P 快速导出 PDF（大写 P 避免冲突）
+;; 标准导出菜单仍然是 SPC m e（org-export-dispatch）
+(map! :after org
+      :map org-mode-map
+      :localleader
+      :desc "Quick export to PDF" "P" #'org-latex-export-to-pdf)
