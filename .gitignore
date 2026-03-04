@@ -2,3 +2,28 @@ node_modules/
 package-lock.json
 *.elc
 .DS_Store
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.xdv
+_minted*/
+
+# Test files
+*-test.tex
+*-test.pdf
+*-test.aux
+*-test.log
+
+# Backup files
+*.backup
+*~
+
+# Temporary files
+*.tmp
+.#*
